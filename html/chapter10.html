@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：工程控制论的视角与边界</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：建模与抽象 (Modeling and Abstraction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：反馈与稳定性 (Feedback and Stability)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：经典控制器与工程整定</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：状态空间与现代控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：估计、观测与滤波</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：系统辨识与模型校准 (System Identification & Calibration)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：最优控制与模型预测控制 (MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 12 章：网络化、分布式与多主体控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 13 章：人在回路与组织控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章：安全、可靠与工程治理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章：控制系统工程落地全流程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="10-robustness-uncertainty">第 10 章：鲁棒性与不确定性 (Robustness &amp; Uncertainty)</h1>
+<blockquote>
+<p><strong>本章核心冲突</strong>：
+控制理论教科书通常假设我们知道 $P(s)$（被控对象），并且它是不变的。
+<strong>CDI 工程现场</strong>则是：DA 的车辆模型随载重和路面变化（参数漂移），CA 的用户指令充满歧义（输入扰动），驾舱之间的通信存在随机延迟（非结构化不确定性）。</p>
+<p><strong>鲁棒性，就是当你的模型是错的时候，系统依然能工作（至少是不死机、不撞车）的能力。</strong></p>
+</blockquote>
+<hr />
+<h2 id="1">1. 开篇：从“完美世界”到“泥泞现实”</h2>
+<p>在第 2 章建模时，我们写下了 $\dot{x} = Ax + Bu$。在这一章，我们要残酷地加上所有的误差项：</p>
+<p>$$ \dot{x} = (A + \Delta A)x + (B + \Delta B)u + d(t) + w(t) $$
+$$ y = (C + \Delta C)x + n(t) $$</p>
+<ul>
+<li><strong>$\Delta A, \Delta B$ (参数不确定性)</strong>：车里坐了 1 个人还是 5 个人？轮胎是新的还是磨平的？</li>
+<li><strong>$d(t)$ (外部扰动)</strong>：横风、坡度、或者用户突然插入的一句无关闲聊。</li>
+<li><strong>$n(t)$ (测量噪声)</strong>：摄像头在逆光下的噪点，或者麦克风采集到的风噪。</li>
+<li><strong>未建模动态 (Unmodeled Dynamics)</strong>：我们在设计 DA 时把底盘当刚体，但实际底盘在 20Hz 处有弹性振动；我们在设计 CA 时假设网络延迟是恒定的，但实际它在 50ms 到 2s 之间抖动。</li>
+</ul>
+<p><strong>本章目标</strong>：</p>
+<ol>
+<li><strong>量化恐惧</strong>：学会用数学和图表描述“不知道的东西”。</li>
+<li><strong>防御性设计</strong>：在 DA 中建立安全边界，在 CA 中建立容错机制。</li>
+<li><strong>联动仲裁</strong>：当两个不可靠的系统（DA 和 CA）协作时，如何避免错误放大。</li>
+</ol>
+<hr />
+<h2 id="2">2. 不确定性的工程解剖</h2>
+<h3 id="101-the-map-of-uncertainty">10.1 不确定性地图 (The Map of Uncertainty)</h3>
+<p>我们需要区分<strong>信号的不确定性</strong>和<strong>系统本身的不确定性</strong>。</p>
+<div class="codehilite"><pre><span></span><code><span class="w">                  </span><span class="err">外部扰动</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="p">(</span><span class="n">Disturbance</span><span class="p">)</span>
+<span class="w">                  </span><span class="p">[</span><span class="err">横风</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="err">车内噪音</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="err">抢占式插话</span><span class="p">]</span>
+<span class="w">                          </span><span class="err">↓</span>
+<span class="n">Input</span><span class="w"> </span><span class="n">r</span><span class="w">    </span><span class="o">+</span><span class="w">      </span><span class="n">u</span><span class="w">   </span><span class="o">+-------+</span><span class="w">       </span><span class="n">y_true</span><span class="w">      </span><span class="o">+</span><span class="w">       </span><span class="kr">Output</span><span class="w"> </span><span class="n">y</span>
+<span class="o">-----&gt;</span><span class="p">(</span><span class="n">K</span><span class="p">)</span><span class="o">----&gt;</span><span class="p">(</span><span class="o">+</span><span class="p">)</span><span class="o">----&gt;|</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="err">Δ</span><span class="w"> </span><span class="o">|------------------&gt;</span><span class="p">(</span><span class="o">+</span><span class="p">)</span><span class="o">-----&gt;</span>
+<span class="w">               </span><span class="o">^</span><span class="w">      </span><span class="o">+-------+</span><span class="w">                   </span><span class="o">^</span>
+<span class="w">               </span><span class="o">|</span><span class="w">          </span><span class="o">^</span><span class="w">                       </span><span class="o">|</span>
+<span class="w">      </span><span class="err">执行器不确定性</span><span class="w">      </span><span class="o">|</span><span class="w">                 </span><span class="err">传感器噪声</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">(</span><span class="n">Noise</span><span class="p">)</span>
+<span class="w">      </span><span class="p">[</span><span class="err">死区</span><span class="o">/</span><span class="err">饱和</span><span class="o">/</span><span class="err">滞后</span><span class="p">]</span><span class="w">    </span><span class="o">|</span><span class="w">                 </span><span class="p">[</span><span class="err">量化误差</span><span class="o">/</span><span class="err">幻觉</span><span class="p">]</span>
+<span class="w">                    </span><span class="err">参数</span><span class="o">/</span><span class="err">结构不确定性</span><span class="w"> </span><span class="err">Δ</span>
+<span class="w">                    </span><span class="p">[</span><span class="err">载重变化</span><span class="o">/</span><span class="err">未建模高频模态</span><span class="p">]</span>
+</code></pre></div>
+
+<h4 id="a-structured-uncertainty">A. 参数不确定性 (Structured Uncertainty)</h4>
+<p>这是“已知其存在，不知其数值”的误差。</p>
+<ul>
+<li><strong>DA 案例</strong>：车辆质量 $m$ 变化范围 $\pm 20\%$，侧偏刚度 $C_\alpha$ 变化范围 $\pm 30\%$。</li>
+<li><strong>CA 案例</strong>：Edge 端 LLM 的推理速度（Tokens/sec）随 NPU 温度和背景负载在 10~50 之间波动。</li>
+</ul>
+<h4 id="b-unstructured-uncertainty">B. 非结构化不确定性 (Unstructured Uncertainty)</h4>
+<p>这是“完全没在模型里写出来”的高频动态。通常表现为<strong>高频处的相位骤降</strong>。</p>
+<ul>
+<li><strong>DA 案例</strong>：执行器的液压滞后、CAN 总线的数据包积压。</li>
+<li><strong>CA 案例</strong>：用户说话时的口误、吞音、倒装句（模型训练数据并未覆盖的语法结构）。</li>
+</ul>
+<h3 id="102-vs">10.2 鲁棒稳定 vs. 鲁棒性能</h3>
+<p>这是工程设计中最重要的权衡（Trade-off）：</p>
+<ol>
+<li>
+<p><strong>鲁棒稳定性 (Robust Stability, RS)</strong></p>
+<ul>
+<li><strong>定义</strong>：在不确定性 $\Delta$ 的最大边界内，闭环系统<strong>绝对不发散</strong>。</li>
+<li><strong>DA 铁律</strong>：无论怎么抖，车不能失控翻车。</li>
+<li><strong>CA 铁律</strong>：无论用户怎么绕弯子，对话状态机不能陷入死循环（Loop）。</li>
+</ul>
+</li>
+<li>
+<p><strong>鲁棒性能 (Robust Performance, RP)</strong></p>
+<ul>
+<li><strong>定义</strong>：在不确定性存在的情况下，依然满足性能指标（如跟踪误差、响应时间）。</li>
+<li><strong>现实妥协</strong>：为了获得 RS，我们往往不得不降低增益，从而牺牲 RP。</li>
+<li><em>例如</em>：为了防止在冰雪路面（参数不确定性大）打滑，DA 会限制转向响应速度（牺牲敏捷性）。</li>
+</ul>
+</li>
+</ol>
+<h3 id="103">10.3 裕度：工程系统的“存款”</h3>
+<p>裕度（Margin）不仅是波特图上的两条线，它是系统抵抗死亡的距离。</p>
+<ul>
+<li><strong>增益裕度 (Gain Margin, GM)</strong>：系统增益增大多少倍才会失稳？<ul>
+<li><em>CDI 经验值</em>：DA 至少 6dB（2倍）；CA 的唤醒阈值裕度需动态调整。</li>
+</ul>
+</li>
+<li><strong>相位裕度 (Phase Margin, PM)</strong>：系统能忍受多大的额外延迟？<ul>
+<li><em>CDI 经验值</em>：DA 至少 45°~60°。这直接对应了<strong>系统能忍受多少毫秒的计算/传输延迟</strong>。</li>
+<li><em>计算公式</em>：最大允许延迟 $\tau_{max} \approx \frac{PM (rad)}{\omega_c (rad/s)}$。</li>
+<li><em>警示</em>：如果带宽 $\omega_c$ 很高，哪怕很小的延迟也会吃光相位裕度，导致震荡。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="3">3. 鲁棒控制策略</h2>
+<h3 id="104-worst-case-design">10.4 “最坏情况”设计 (Worst-Case Design)</h3>
+<p>在 Consumer Electronics (手机) 中，我们关注<strong>平均体验</strong>；但在 Automotive (汽车) 中，我们关注<strong>最坏情况</strong>。</p>
+<ul>
+<li>
+<p><strong>Min-Max 策略</strong>：
+$$ J = \min_{u} \max_{\Delta} [\text{Cost}(x, u, \Delta)] $$
+    翻译成人话：假设魔鬼在控制 $\Delta$ 试图搞破坏，我要设计一个 $u$ 让即使在魔鬼得逞的情况下，损失也最小。</p>
+</li>
+<li>
+<p><strong>H-infinity ($H_\infty$) 控制思想</strong>：
+    将所有不确定性视为一个有界的“能量块”，设计控制器使得从“扰动”到“误差”的增益最小。</p>
+</li>
+</ul>
+<h3 id="105-degradation-hierarchy">10.5 冗余与降级 (Degradation Hierarchy)</h3>
+<p>鲁棒性不仅仅靠算法，更靠架构。当算法无法应对不确定性时，必须依次回退。</p>
+<p><strong>CDI 降级阶梯</strong>：</p>
+<ol>
+<li><strong>Level 0 (Nominal)</strong>：所有传感器正常，算力充足，置信度高 $\rightarrow$ <strong>功能全开</strong>。</li>
+<li><strong>Level 1 (Restricted)</strong>：<ul>
+<li><em>DA</em>：摄像头被雨遮挡 $\rightarrow$ 降速，禁用自动变道。</li>
+<li><em>CA</em>：网络弱，云端超时 $\rightarrow$ 切到 Edge 模型，仅支持车控，不支持百科问答。</li>
+</ul>
+</li>
+<li><strong>Level 2 (Fallback)</strong>：<ul>
+<li><em>DA</em>：定位丢失 $\rightarrow$ 仅保持车道保持 (LKA)，请求接管。</li>
+<li><em>CA</em>：Edge NPU 过热/被抢占 $\rightarrow$ 切到规则引擎 (Regex)，仅支持“打开/关闭”类死板指令。</li>
+</ul>
+</li>
+<li><strong>Level 3 (Fail-Safe)</strong>：<ul>
+<li><em>DA</em>：控制器失效 $\rightarrow$ 备用控制器接管，执行最小风险策略 (MRM) 靠边停车。</li>
+<li><em>CA</em>：麦克风故障 $\rightarrow$ 屏幕弹窗提示“语音不可用”，切回触控。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="4-cdi">4. CDI 专题：分层鲁棒性实战</h2>
+<h3 id="109-da">10.9 DA 专题：环境感知的概率边界</h3>
+<p>DA 的鲁棒性核心在于处理<strong>感知的不确定性</strong>。</p>
+<ul>
+<li>
+<p><strong>置信度传递 (Confidence Propagation)</strong>：
+    感知模块不能只输出 <code>Object: Car, x: 50m</code>，必须输出 <code>Covariance: $\pm 2m$</code>。</p>
+<ul>
+<li>如果方差小：控制策略激进。</li>
+<li>如果方差大（如大雾）：控制策略保守（增大跟车距离）。</li>
+<li><strong>鬼探头与误检 (False Positive)</strong>：</li>
+<li>雷达看到了一个“障碍物”，摄像头没看到。这是一个“幽灵”。</li>
+<li><strong>鲁棒策略</strong>：不能急刹（后车追尾风险），也不能无视（撞击风险）。应采取“预备刹车（Pre-fill braking）”+ 微量减速，同时高频探测。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1010-ca">10.10 CA 专题：语言回路的“反脆弱”</h3>
+<p>CA 面对的是<strong>非结构化的自然语言</strong>。用户的一句话可能有 100 种含义。</p>
+<ul>
+<li><strong>意图理解的鲁棒性</strong>：<ul>
+<li>用户说：“我觉得有点热”。</li>
+<li><em>模型 A</em>（激进）：直接把空调调低 2 度。</li>
+<li><em>模型 B</em>（鲁棒）：检查当前温度。如果已经在 18度，这可能是用户身体不适；如果是 28度，才是降温。</li>
+<li><strong>策略</strong>：<strong>Context-Aware Robustness</strong>。结合车辆状态（State）来约束 LLM 的幻觉。</li>
+</ul>
+</li>
+<li><strong>工具调用的鲁棒性</strong>：<ul>
+<li>LLM 可能会生成不存在的参数，例如 <code>set_wipers(speed=100)</code>（实际只有 1, 2, 3 档）。</li>
+<li><strong>API Gateway 校验</strong>：在 CA 与 DA 之间设立严格的“参数清洗层”，非法参数直接在这里被拦截并报错，而不是传给底层 ECU。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1011">10.11 联动专题：仲裁中的时序鲁棒性</h3>
+<p>这是 CDI 系统最容易出“怪事”的地方。</p>
+<ul>
+<li>
+<p><strong>场景：时序错位 (The Timing Mismatch)</strong></p>
+<ol>
+<li>T=0s: 用户喊“超车”。</li>
+<li>T=0.5s: CA 开始处理语音。</li>
+<li>T=1.0s: <strong>路况突变</strong>，左后方有快车接近。</li>
+<li>T=1.5s: CA 处理完毕，发出指令 <code>Overtake_Start</code>。</li>
+<li>T=1.6s: DA 收到指令。</li>
+</ol>
+</li>
+<li>
+<p><strong>如果缺乏鲁棒性</strong>：DA 盲目执行 CA 的指令 $\rightarrow$ 事故。</p>
+</li>
+<li><strong>鲁棒架构设计</strong>：<ol>
+<li><strong>TTL (Time To Live)</strong>：所有 CA 指令必须带时间戳和有效期（如 500ms）。DA 收到 T=1.5s 的指令，若当前是 T=2.1s，直接丢弃。</li>
+<li><strong>Double-Check 机制</strong>：DA 在执行 CA 指令前，必须运行一遍自己的 <strong>Safety Check</strong>。<ul>
+<li><code>if (CA_Request == Overtake &amp;&amp; DA_Safety_Check == Safe) -&gt; Execute</code></li>
+<li><code>if (CA_Request == Overtake &amp;&amp; DA_Safety_Check == Unsafe) -&gt; Reject &amp; Report_Reason</code></li>
+</ul>
+</li>
+<li><strong>CA 的反馈闭环</strong>：当 DA 拒绝时，CA 必须能解析 <code>Reason</code> 并播报：“左后方有车，暂时无法超车”，而不是仅仅失败。</li>
+</ol>
+</li>
+</ul>
+<hr />
+<h2 id="5">5. 本章小结</h2>
+<ul>
+<li><strong>不确定性不可消除，只能管理</strong>：不要试图建立完美的模型，要建立能容忍错误模型的控制器。</li>
+<li><strong>鲁棒性有代价</strong>：提高增益裕度和相位裕度通常意味着牺牲响应带宽。在 CDI 中，安全（DA）优先于灵敏，准确（CA）优先于速度。</li>
+<li><strong>降级是系统的一部分</strong>：Level 0 ~ Level 3 的降级策略必须写在需求文档的第一页，而不是出错后的补丁。</li>
+<li><strong>DA 是 CA 的物理防线</strong>：无论 CA（AI Agent）多么智能，DA（Control Barrier）拥有对执行器的最终否决权。</li>
+</ul>
+<hr />
+<h2 id="6">6. 练习题</h2>
+<h3 id="50">基础题 (50%)</h3>
+<p><strong>Q1. (概念辨析)</strong>：
+在自动驾驶中，"摄像头镜头上的泥点"和"车辆满载导致刹车距离变长"分别属于哪种类型的不确定性？（扰动、噪声、参数不确定性、非结构化不确定性）。</p>
+<details>
+<summary>Hint</summary>
+<p>泥点影响测量信号 $y$；满载改变了物理对象 $P$ 的属性。</p>
+</details>
+<p><strong>Q2. (计算 - 延迟裕度)</strong>：
+某车道保持系统的穿越频率（Crossover Frequency） $\omega_c = 5 \text{ rad/s}$。设计相位裕度为 $PM = 60^\circ$。
+问：系统理论上最多能容忍多大的纯时间延迟（Time Delay）而不失稳？</p>
+<details>
+<summary>Hint</summary>
+<p>$T_{delay} = \frac{PM}{\omega_c}$，注意要把角度换算成弧度。</p>
+</details>
+<p><strong>Q3. (CA 降级策略)</strong>：
+CA 系统依赖云端大模型进行意图理解。如果检测到 4G 信号 RSRP &lt; -110dBm（极差），请设计一个三阶段的降级策略。</p>
+<details>
+<summary>Hint</summary>
+<ol>
+<li>压缩音频/重试；2. 切 Edge 模型；3. 提示不可用。</li>
+</ol>
+</details>
+<h3 id="50_1">挑战题 (50%)</h3>
+<p><strong>Q4. (鲁棒控制设计)</strong>：
+我们要设计一个车载冰箱的温度控制器。已知冰箱空载时时间常数 $\tau=100s$，满载时 $\tau=500s$。请问：</p>
+<ol>
+<li>如果按照空载模型设计 PID 参数，满载时会出现什么问题？（超调？过慢？震荡？）</li>
+<li>如果按照满载模型设计 PID 参数，空载时会出现什么问题？</li>
+<li>如何设计一个“鲁棒”的单一参数组，或者是否必须用增益调度？</li>
+</ol>
+<details>
+<summary>Hint</summary>
+<p>时间常数变大通常意味着系统变慢。用慢模型调出的参数通常增益较大，用在快系统（空载）上容易导致超调甚至震荡。鲁棒设计通常倾向于保守（按快系统定增益，接受慢系统的调节时间长）。</p>
+</details>
+<p><strong>Q5. (联动系统分析)</strong>：
+<strong>场景</strong>：用户发令“打开车窗”，CA 识别正确并下发指令。但此时车速为 100km/h，且正处于暴雨模式（DA 识别到雨量大）。
+请用<strong>伪代码</strong>写出这一段的仲裁逻辑，体现“环境不确定性”对“用户意图执行”的压制。</p>
+<details>
+<summary>Hint</summary>
+<p>需要获取 DA 的 <code>RainLevel</code> 和 <code>VehicleSpeed</code> 作为约束条件 (Constraint)。<code>if (Speed &gt; 80 &amp;&amp; Rain &gt; Heavy) { Reject(Reason="Too dangerous"); }</code></p>
+</details>
+<p><strong>Q6. (思考题 - 开放)</strong>：
+现在流行的 End-to-End 大模型自动驾驶（输入图像，直接输出方向盘角度）备受推崇。从“鲁棒性”和“工程控制论”的角度看，这种端到端架构面临的最大挑战是什么？如何在不可解释的神经网络中植入“安全裕度”？</p>
+<details>
+<summary>Hint</summary>
+<p>非结构化不确定性极大；难以证明鲁棒稳定性。可能需要一个独立的、基于规则的 Safety Layer (Guardian) 跑在外面，做输出限幅和包络。</p>
+</details>
+<hr />
+<h2 id="7-gotchas">7. 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>相位裕度陷阱</strong>：</p>
+<ul>
+<li><em>错误</em>：在波特图上看到有 60° 裕度就觉得稳了。</li>
+<li><em>现实</em>：忽略了数字系统的<strong>采样保持延迟</strong>（ZOH）和<strong>计算延迟</strong>。这些延迟在波特图上表现为相位随频率线性下降，高频处相位裕度会迅速归零。</li>
+<li><em>Fix</em>：绘图时必须加入 $e^{-sT_{delay}}$ 环节。</li>
+</ul>
+</li>
+<li>
+<p><strong>微分项 (D项) 的滥用</strong>：</p>
+<ul>
+<li><em>错误</em>：为了提高响应速度，加大了 PID 中的 D 项。</li>
+<li><em>现实</em>：传感器信号里有很多高频噪声。D 项会把噪声放大，导致舵机疯狂抖动（Chattering），发热烧毁。</li>
+<li><em>Fix</em>：D 项必须串联低通滤波器（Low-pass filter），或者完全不使用 D 项（PI 控制）。</li>
+</ul>
+</li>
+<li>
+<p><strong>CA 的“复读机”死循环</strong>：</p>
+<ul>
+<li><em>错误</em>：ASR 听不清 $\rightarrow$ CA 问“你说啥？” $\rightarrow$ 用户重复但还是听不清 $\rightarrow$ CA 又问“你说啥？”。</li>
+<li><em>现实</em>：用户极其愤怒。</li>
+<li><em>Fix</em>：<strong>状态机计数器</strong>。连续 2 次识别失败，直接降级：“抱歉，环境太吵，请稍后再试或使用屏幕。”</li>
+</ul>
+</li>
+<li>
+<p><strong>把平均值当真理</strong>：</p>
+<ul>
+<li><em>错误</em>：测试了 100 次，99 次都成功了，觉得系统很棒。</li>
+<li><em>现实</em>：那 1 次失败发生在高速公路急弯，导致了事故。</li>
+<li><em>Fix</em>：控制工程不看平均分，<strong>只看短板</strong>。只要有一次严重失效，系统就是不可交付的。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<blockquote>
+<p><strong>Rule-of-thumb 10.1</strong>：
+在 CDI 系统中，<strong>DA 负责活下来（Survival），CA 负责活得好（Quality of Life）</strong>。
+当两者冲突时，生存法则（DA 的约束）永远高于生活法则（CA 的指令）。</p>
+<p><strong>Rule-of-thumb 10.2</strong>：
+永远假设下一秒网络会断、传感器会瞎、用户会说错话。如果你的系统能在这种假设下运行，那它才是鲁棒的。</p>
+</blockquote>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter9.html" class="nav-link prev">← 第 9 章：系统辨识与模型校准 (System Identification & Calibration)</a><a href="chapter11.html" class="nav-link next">第 11 章：最优控制与模型预测控制 (MPC) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

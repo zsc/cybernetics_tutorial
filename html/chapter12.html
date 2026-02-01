@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 12 章：网络化、分布式与多主体控制</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：工程控制论的视角与边界</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：建模与抽象 (Modeling and Abstraction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：反馈与稳定性 (Feedback and Stability)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：经典控制器与工程整定</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：状态空间与现代控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：估计、观测与滤波</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：系统辨识与模型校准 (System Identification & Calibration)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：最优控制与模型预测控制 (MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 12 章：网络化、分布式与多主体控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 13 章：人在回路与组织控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章：安全、可靠与工程治理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章：控制系统工程落地全流程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="12">第 12 章：网络化、分布式与多主体控制</h1>
+<h2 id="1">1. 开篇：跨越时空的控制回路</h2>
+<p>在经典控制理论的理想世界里，信号通过铜线瞬间传输，时钟是全局统一的，组件是紧密耦合的。但在现代智能汽车的 <strong>CDI（驾舱联动）</strong> 体系中，这个世界崩塌了。</p>
+<p>我们面对的是一个<strong>异构、异步、网络化</strong>的分布式系统：</p>
+<ul>
+<li><strong>物理隔离</strong>：DA（驾驶域控制器）通常位于 ASIL-D 安全岛（如 Infineon Aurix 或 Orin Safety Island），运行 RTOS；CA（座舱域控制器）位于高性能 SoC（如 8295），运行 Linux/Android。</li>
+<li><strong>时间扭曲</strong>：两者通过以太网/PCIe 交换数据，中间存在不确定的传输延迟、序列化开销和操作系统调度抖动。</li>
+<li><strong>认知失调</strong>：DA 活在 10ms 的“绝对实时”里，CA 活在 100ms~1s 的“事件驱动”里。</li>
+</ul>
+<p>本章的核心任务，就是要把这两个性格迥异的“主体（Agent）”，通过不可靠的网络连接起来，构成一个<strong>在工程上依然表现为“稳定单体”</strong>的控制系统。</p>
+<p><strong>本章要解决的工程问题</strong>：</p>
+<ul>
+<li><strong>网络效应</strong>：延迟（Latency）和抖动（Jitter）如何吞噬控制系统的相位裕度？</li>
+<li><strong>时间同步</strong>：当 CA 说“现在”时，DA 认为的“现在”是同一时刻吗？</li>
+<li><strong>分布式协同</strong>：如何设计一种协议，让 CA 的“概率性建议”安全地转化为 DA 的“确定性动作”？</li>
+<li><strong>一致性维护</strong>：如何避免“大脑”和“小脑”出现精神分裂（Split-brain）？</li>
+</ul>
+<hr />
+<h2 id="2">2. 网络对控制系统的侵蚀</h2>
+<h3 id="21">2.1 延迟：相位的隐形杀手</h3>
+<p>在网络化控制系统（NCS, Networked Control Systems）中，网络不仅仅是传输通道，更是一个<strong>时变延迟环节</strong>。</p>
+<p>从控制理论看，延迟 $T_d$ 在频域引入的相位滞后为：
+$$ \phi_{lag} = -\omega \cdot T_d $$
+这意味着频率 $\omega$ 越高，相位损失越严重。</p>
+<ul>
+<li><strong>DA 的视角</strong>：控制回路带宽通常在 1-5Hz。几十毫秒的延迟会导致显著的相位损失，进而导致超调甚至震荡。</li>
+<li><strong>CA 的视角</strong>：用户交互的容忍度在 200ms-500ms。看似宽裕，但若加上 ASR/LLM 的推理耗时，留给通信的预算极少。</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">[ User ] --(Voice)--&gt; [ CA Node ] --(Network)--&gt; [ DA Node ] --(Wire)--&gt; [ Actuator ]</span>
+<span class="w">  </span><span class="na">^                                                                          |</span>
+
+<span class="w">  </span><span class="na">^                                                                          |</span>
+<span class="w">  </span><span class="na">|                                                                          |</span>
+
+<span class="w">  </span><span class="na">+---------------------------( Visual/Audio Feedback )----------------------+</span>
+</code></pre></div>
+
+<p><strong>工程推论</strong>：</p>
+<ol>
+<li><strong>闭环断开</strong>：高频控制回路（如车道保持 LKA 的 100Hz 扭矩控制）<strong>绝对不能</strong>跨越网络。必须在 DA 内部闭环。</li>
+<li><strong>设定点控制</strong>：跨网（CA -&gt; DA）只能传递<strong>设定点（Setpoint）</strong>或<strong>状态机指令</strong>，不能传递原始控制量。</li>
+</ol>
+<h3 id="22">2.2 抖动：比延迟更可怕的敌人</h3>
+<p><strong>抖动（Jitter）</strong>是指延迟的变化率。</p>
+<ul>
+<li>如果延迟固定为 50ms，我们可以通过观测器（Smith Predictor）进行补偿。</li>
+<li>如果延迟在 10ms ~ 100ms 之间随机跳变（由网络拥塞或 OS 调度引起），系统相当于被注入了这就难以预测的乘性噪声。</li>
+</ul>
+<p><strong>CDI 场景中的抖动源</strong>：</p>
+<ul>
+<li><strong>非实时 OS 调度</strong>：CA 的 Android 系统因 GC（垃圾回收）或后台应用抢占，导致发包卡顿。</li>
+<li><strong>总线仲裁</strong>：以太网交换机或 CAN 网关在处理突发流量时的排队延迟。</li>
+</ul>
+<h3 id="23">2.3 丢包与时序错乱</h3>
+<p>UDP 协议（常用于 SOME/IP）不保证送达。</p>
+<ul>
+<li><strong>丢包</strong>：控制指令丢失，DA 维持上一帧状态（零阶保持）。若连续丢包，DA 需进入<strong>通信失效（Comm Loss）</strong> 保护模式。</li>
+<li><strong>乱序</strong>：CA 先发“向左变道”，后发“取消变道”。若网络导致“取消”先到，“变道”后到，DA 就会在用户取消后突然变道。这是一个极度危险的<strong>竞争条件（Race Condition）</strong>。</li>
+</ul>
+<hr />
+<h2 id="3">3. 分布式系统的基石：时间与状态</h2>
+<h3 id="31-gptp-8021as">3.1 全局时间基准（gPTP / 802.1AS）</h3>
+<p>在分布式控制中，<code>timestamp</code> 是唯一真理。</p>
+<ul>
+<li><strong>错误做法</strong>：CA 收到用户指令时，打上 <code>Local_Time</code>；DA 收到指令时，用 DA 的 <code>Local_Time</code> 计算车辆位置。<ul>
+<li><em>后果</em>：由于时钟漂移，两者的“当前时刻”可能差几秒。</li>
+</ul>
+</li>
+<li><strong>正确做法</strong>：全车部署 gPTP 协议。<ul>
+<li>所有传感器数据（摄像头、麦克风）在采集瞬间打上 <strong>gPTP 时间戳</strong>。</li>
+<li>所有跨域消息携带 <strong>gPTP 时间戳</strong>。</li>
+<li>DA 在执行时，计算 <code>Age = Current_gPTP - Message_gPTP</code>，以此判断指令的新鲜度。</li>
+</ul>
+</li>
+</ul>
+<h3 id="32">3.2 状态观测的相对性</h3>
+<p><strong>场景</strong>：用户指着窗外喊“那是什么？”
+这不仅是空间对齐问题，更是<strong>时间对齐</strong>问题。</p>
+<ol>
+<li>用户发声时刻 $t_0$。</li>
+<li>CA 识别出意图时刻 $t_1$ ($t_1 = t_0 + 1.5s$)。</li>
+<li>CA 询问 DA：“在 $t_0$ 时刻，车辆右侧摄像头的目标是什么？”</li>
+</ol>
+<p><strong>工程设计</strong>：DA 必须维护一个<strong>历史状态缓冲区（History Buffer）</strong>，能够根据时间戳回溯过去的感知状态，而不是只提供“当前帧”。</p>
+<hr />
+<h2 id="4-cdi">4. CDI 专题：驾舱联动的架构模式</h2>
+<h3 id="41">4.1 核心架构：快慢分离与安全仲裁</h3>
+<p>我们将系统显式地划分为两个域，并定义它们之间的<strong>契约</strong>。</p>
+<p>| 特征 | DA (驾驶域) | CA (座舱域) |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">特征</th>
+<th style="text-align: left;">DA (驾驶域)</th>
+<th style="text-align: left;">CA (座舱域)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>角色</strong></td>
+<td style="text-align: left;">执行者 / 安全守门员</td>
+<td style="text-align: left;">规划者 / 交互接口</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>时间观</strong></td>
+<td style="text-align: left;">硬实时 (Hard Real-time)</td>
+<td style="text-align: left;">软实时 (Soft Real-time)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>失败后果</strong></td>
+<td style="text-align: left;">事故 / 伤亡</td>
+<td style="text-align: left;">体验下降 / 吐槽</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>控制频率</strong></td>
+<td style="text-align: left;">50Hz - 1000Hz</td>
+<td style="text-align: left;">事件触发 (Event-driven)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="the-arbiter-pattern">仲裁器模式 (The Arbiter Pattern)</h4>
+<p>这是 CDI 架构中最关键的组件，部署在 DA 侧。</p>
+<div class="codehilite"><pre><span></span><code><span class="p">[</span><span class="w"> </span><span class="n">CA</span><span class="w"> </span><span class="n">Intent</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">---&gt;</span><span class="w"> </span><span class="o">+---------------------+</span>
+<span class="w">                   </span><span class="o">|</span><span class="w">      </span><span class="n">Arbiter</span><span class="w">        </span><span class="o">|</span>
+<span class="p">[</span><span class="w"> </span><span class="n">Driver</span><span class="w"> </span><span class="n">Input</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">-&gt;|</span><span class="w"> </span><span class="p">(</span><span class="n">Safety</span><span class="w"> </span><span class="n">Gateway</span><span class="p">)</span><span class="w">    </span><span class="o">|---&gt;</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="n">Motion</span><span class="w"> </span><span class="n">Planner</span><span class="w"> </span><span class="p">]</span>
+<span class="p">(</span><span class="n">Steering</span><span class="o">/</span><span class="n">Pedal</span><span class="p">)</span><span class="w">   </span><span class="o">|</span><span class="w">                     </span><span class="o">|</span>
+<span class="w">                   </span><span class="o">+----------+----------+</span>
+<span class="w">                              </span><span class="o">^</span>
+<span class="w">                              </span><span class="o">|</span>
+<span class="w">                     </span><span class="p">[</span><span class="w"> </span><span class="n">Safety</span><span class="w"> </span><span class="n">Constraints</span><span class="w"> </span><span class="p">]</span>
+<span class="w">                     </span><span class="p">(</span><span class="n">Perception</span><span class="o">/</span><span class="n">Map</span><span class="o">/</span><span class="n">Rules</span><span class="p">)</span>
+</code></pre></div>
+
+<p><strong>仲裁逻辑</strong>：</p>
+<ol>
+<li><strong>优先级抢占</strong>：驾驶员手脚操作（Hard Input） &gt; ADAS 自动策略 &gt; CA 语音指令（Soft Input）。</li>
+<li><strong>安全围栏（Safety Fence）</strong>：CA 发出的任何指令（如 <code>SetSpeed = 120km/h</code>），必须经过 DA 的安全校验（如 <code>CurrentLimit = 80km/h</code>）。DA 会执行 <code>Min(Request, Limit)</code> 并上报<strong>截断事件</strong>。</li>
+<li><strong>有效性检查</strong>：指令必须在有效窗口期内（TTL check）。</li>
+</ol>
+<h3 id="42-2pc-for-ux">4.2 交互协议：两阶段提交（2PC for UX）</h3>
+<p>为了解决“网络延迟导致的体验不一致”，我们采用类两阶段提交的模式。</p>
+<ul>
+<li><strong>问题</strong>：用户说“变道”，CA 直接回“好的”，然后发请求给 DA。结果 DA 发现旁边有车拒绝执行。用户觉得车“言而无信”。</li>
+<li><strong>解决方案</strong>：<ol>
+<li><strong>Request (CA-&gt;DA)</strong>: <code>Cmd_LaneChange_Left(ID=101)</code></li>
+<li><strong>Ack/Nack (DA-&gt;CA)</strong>: <code>Ack(ID=101, Result=Pending_Safety_Check)</code></li>
+<li><strong>Feedback (CA-&gt;User)</strong>: "收到变道请求..." (此时不给肯定答复)</li>
+<li><strong>Execution/Rejection (DA-&gt;CA)</strong>: <code>Event(ID=101, Status=Executing)</code></li>
+<li><strong>Confirmation (CA-&gt;User)</strong>: "正在变道" / "左侧有车，稍后变道"</li>
+</ol>
+</li>
+</ul>
+<p><strong>Rule-of-Thumb</strong>：CA 的 TTS（语音合成）不要把话说太满，除非收到了 DA 的明确 Ack。</p>
+<h3 id="43">4.3 僵尸请求与幂等性设计</h3>
+<p><strong>僵尸请求（Zombie Request）</strong>：
+用户喊“刹车” -&gt; CA 处理慢了 -&gt; 用户自己踩了刹车 -&gt; 危险解除用户松脚 -&gt; CA 的“刹车”指令终于到了 DA。
+若 DA 此时执行刹车，就是<strong>幽灵刹车</strong>。</p>
+<p><strong>防御机制</strong>：</p>
+<ol>
+<li><strong>TTL (Time-To-Live)</strong>：消息体中包含 <code>ExpirationTime</code>。DA 收到消息时，<code>if (Now &gt; ExpirationTime) Drop()</code>。</li>
+<li><strong>序列号与幂等性</strong>：每个指令携带递增 <code>SeqID</code>。DA 记录 <code>LastExecutedSeqID</code>。如果收到旧的 ID，直接丢弃。</li>
+<li><strong>状态机前置条件</strong>：指令携带 Context，例如 <code>Context: {Speed &gt; 30, Gear = D}</code>。如果当前状态不符，拒绝执行。</li>
+</ol>
+<hr />
+<h2 id="5">5. 工程化落地：韧性与降级</h2>
+<h3 id="51">5.1 通信链路的鲁棒性</h3>
+<ul>
+<li><strong>心跳（Heartbeat）</strong>：DA 和 CA 之间应有周期性（如 200ms）心跳。</li>
+<li><strong>超时降级</strong>：<ul>
+<li>若 CA 失去心跳：DA 保持当前驾驶模式，但屏蔽所有语音控制入口，并弹窗提示“语音助手不可用”。</li>
+<li>若 DA 失去心跳：CA 的仪表盘/中控屏必须立即切为“红/灰”状态，严禁显示过期的虚假数据（如卡死在 100km/h）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="52-event-triggered-control">5.2 事件触发控制（Event-Triggered Control）</h3>
+<p>为了节省带宽和算力，CA 不应该以 50Hz 向 DA 发送“无操作”。</p>
+<ul>
+<li><strong>On-Change</strong>：只有当意图改变时才发消息。</li>
+<li><strong>Keep-Alive</strong>：但在静默期间，需发送低频 Keep-Alive 证明自己还活着。</li>
+<li><strong>Deadband（死区）</strong>：对于连续量（如调节音量、调节巡航速度），设置死区，避免噪声导致总线洪水。</li>
+</ul>
+<hr />
+<h2 id="6">6. 本章小结</h2>
+<ol>
+<li><strong>网络即延迟</strong>：在 CDI 系统中，网络不是透明的。必须把延迟、抖动和丢包作为系统参数（而非异常）进行建模。</li>
+<li><strong>快慢解耦</strong>：DA 负责“保命”（快、稳、硬实时），CA 负责“动脑”（慢、交互、软实时）。严禁慢系统阻塞快系统。</li>
+<li><strong>仲裁为王</strong>：安全不是靠 CA “聪明”来保证的，而是靠 DA 的“仲裁器”来兜底的。DA 对 CA 永远保持“零信任”态度。</li>
+<li><strong>时序一致性</strong>：通过 gPTP 时间戳、TTL 和序列号，消灭“幽灵指令”和“僵尸请求”。</li>
+</ol>
+<hr />
+<h2 id="7">7. 练习题</h2>
+<h3 id="50">基础题 (50%)</h3>
+<ol>
+<li>
+<p><strong>TTL 计算</strong>：</p>
+<ul>
+<li>假设车辆以 120km/h ($33.3 m/s$) 行驶。CA 发送一个针对当前路标的指令。如果网络延迟 200ms，车辆移动了多少距离？如果有效操作窗口是 10 米，这个延迟是否可接受？</li>
+<li><em>Hint</em>: 计算 $\Delta d = v \cdot t$。比较 $\Delta d$ 与窗口大小。</li>
+</ul>
+</li>
+<li>
+<p><strong>消息序列图</strong>：</p>
+<ul>
+<li>绘制一个序列图：用户说“打开车窗” -&gt; CA 识别 -&gt; 发送请求 -&gt; DA 校验车速（高速禁止全开）-&gt; DA 执行部分开启 -&gt; 反馈状态 -&gt; CA 播报“车速过快，已为您开启透气模式”。</li>
+<li><em>Hint</em>: 重点体现 DA 的“修改/降级执行”逻辑。</li>
+</ul>
+</li>
+<li>
+<p><strong>心跳机制</strong>：</p>
+<ul>
+<li>设计一个简单的状态机（伪代码），用于 CA 端监测 DA 的存活状态。包含状态：<code>CONNECTED</code>, <code>UNSTABLE</code> (丢包率高), <code>DISCONNECTED</code>。</li>
+<li><em>Hint</em>: 使用计数器和定时器。</li>
+</ul>
+</li>
+</ol>
+<h3 id="50_1">挑战题 (50%)</h3>
+<ol start="4">
+<li>
+<p><strong>竞争条件分析</strong>：</p>
+<ul>
+<li><strong>场景</strong>：CA 发送 <code>SetTemp(20)</code>，0.1秒后用户在物理旋钮调节 <code>SetTemp(24)</code>。由于网络延迟，DA 先收到了物理旋钮信号，后收到了 CA 信号。</li>
+<li><strong>问题</strong>：如果 DA 简单地“后到先得”，空调会先变热再变冷。如何设计逻辑使得物理旋钮拥有“一段时间的霸权”？</li>
+<li><em>Hint</em>: 引入 <code>LastManualInteractionTime</code>，在操作后 $N$ 秒内屏蔽远程指令。</li>
+</ul>
+</li>
+<li>
+<p><strong>分布式回滚</strong>：</p>
+<ul>
+<li><strong>场景</strong>：用户语音控制“导航去公司并开启辅助驾驶”。这是一个原子操作。如果“开启辅助驾驶”失败（因下雨），导航是否应该继续？</li>
+<li><strong>任务</strong>：讨论这种跨域的“事务性（Transactional）”需求在车端是否合理？如果不合理，应如何拆解？</li>
+<li><em>Hint</em>: 车端通常不支持复杂回滚。最好设计为独立事件，分别反馈。</li>
+</ul>
+</li>
+<li>
+<p><strong>时间同步故障</strong>：</p>
+<ul>
+<li><strong>场景</strong>：gPTP 守护进程崩溃，DA 和 CA 时间不再同步。</li>
+<li><strong>任务</strong>：设计 DA 的防御策略。当收到的指令时间戳与本地时间偏差过大（比如差异 &gt; 10年，或者跳变）时，应如何处理？</li>
+<li><em>Hint</em>: 降级为“忽略时间戳但仅允许非安全关键操作”或者“完全拒绝”。</li>
+</ul>
+</li>
+</ol>
+<details>
+<summary>点击查看答案提示</summary>
+<ol>
+<li><strong>TTL 计算</strong>：$33.3 \times 0.2 = 6.66$ 米。剩余操作窗口 $10 - 6.66 = 3.34$ 米，非常极限，风险很高。</li>
+<li><strong>消息序列</strong>：关键点在于 DA 收到 <code>OpenWindow(100%)</code> 后，内部逻辑判断 <code>Speed &gt; 80</code>，于是执行 <code>OpenWindow(10%)</code> 并返回 <code>Status=PartialOpen, Reason=SpeedLimit</code>。</li>
+<li><strong>心跳</strong>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="n">now</span> <span class="o">-</span> <span class="n">last_heartbeat</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">500</span><span class="n">ms</span><span class="p">:</span> <span class="n">state</span> <span class="o">=</span> <span class="n">DISCONNECTED</span>
+<span class="k">elif</span> <span class="n">packet_loss_rate</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="o">%</span><span class="p">:</span> <span class="n">state</span> <span class="o">=</span> <span class="n">UNSTABLE</span>
+<span class="k">else</span><span class="p">:</span> <span class="n">state</span> <span class="o">=</span> <span class="n">CONNECTED</span>
+</code></pre></div>
+
+<ol start="4">
+<li>
+<p><strong>竞争条件</strong>：在 DA 端记录 <code>LastKnobTurnTime</code>。
+    <code>if (Now - LastKnobTurnTime &lt; 3.0s) Ignore(CA_Request)</code>。物理操作具有“黏性优先级”。</p>
+</li>
+<li>
+<p><strong>分布式回滚</strong>：通常不建议做事务回滚。应拆解为：1. 设导航（成功）；2. 开智驾（失败）。CA 播报：“导航已设定，但因天气原因无法开启智驾”。保持部分成功比全部回滚体验更好。</p>
+</li>
+<li><strong>时间同步故障</strong>：DA 应监测时间偏差。若偏差异常，标记 <code>TimeSyncStatus = Invalid</code>。此时丢弃所有依赖时间对齐的高级指令（如动态避让），但可能允许简单的开关指令（如果不依赖时序），或者彻底回退到手动驾驶安全状态。</li>
+</ol>
+</details>
+<hr />
+<h2 id="8-gotchas">8. 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="81-tcp">8.1 陷阱：依赖 TCP 的可靠性</h3>
+<ul>
+<li><strong>误区</strong>：认为用 TCP 就万事大吉，不会丢包。</li>
+<li><strong>现实</strong>：TCP 的重传机制（Retransmission）会带来不可预测的巨大延迟。在控制回路中，<strong>“晚到的数据比没到的数据更糟糕”</strong>。</li>
+<li><strong>建议</strong>：实时控制倾向于用 UDP/SOME-IP，应用层处理丢包（直接用新数据覆盖旧数据），而不是等待重传。</li>
+</ul>
+<h3 id="82-ca-da">8.2 陷阱：CA 缓存了 DA 的状态</h3>
+<ul>
+<li><strong>误区</strong>：CA 为了 UI 响应快，在本地缓存了 <code>CarState</code>。DA 状态变了（如故障降级），CA 没及时更新。</li>
+<li><strong>后果</strong>：用户看到智驾是“绿色 Ready”，一拨拨杆却没反应，甚至报错。</li>
+<li><strong>建议</strong>：UI 状态必须是 DA 状态的<strong>实时投影</strong>。如果通信断开，UI 必须置灰，不能显示缓存的“旧好消息”。</li>
+</ul>
+<h3 id="83">8.3 陷阱：日志没有对齐</h3>
+<ul>
+<li><strong>误区</strong>：出了事故，分别拉取 CA 和 DA 的日志，发现时间戳差了 3 秒，根本对不上是谁先发出的指令。</li>
+<li><strong>建议</strong>：所有日志必须打 gPTP 时间。如果无法对齐，调试成本将是指数级的。</li>
+</ul>
+<hr />
+<h2 id="cdi-rule-of-thumb">CDI 经验法则速记 (Rule-of-Thumb)</h2>
+<blockquote>
+<ul>
+<li><strong>DA 永远不等待</strong>：DA 的循环里永远不要写 <code>await CA_Response</code>。DA 自顾自地跑，CA 的指令只是外来的“建议”。</li>
+<li><strong>物理优先</strong>：方向盘、刹车踏板、实体按钮的权限永远高于语音和触摸屏。</li>
+<li><strong>晚到即废</strong>：给所有跨域指令设 TTL（如 500ms）。超时的指令直接扔进垃圾桶，不要试图“补偿执行”。</li>
+<li><strong>没有确认就是拒绝</strong>：UI 上不要显示“已开启”，除非收到了 DA 的 <code>Ack</code>。在这之前只能显示“正在开启...”。</li>
+<li><strong>心跳不仅是活着</strong>：心跳包里最好带上“系统状态摘要（Checksum/State Hash）”，用于快速检测双方状态是否由于丢包而不同步。</li>
+</ul>
+</blockquote>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter11.html" class="nav-link prev">← 第 11 章：最优控制与模型预测控制 (MPC)</a><a href="chapter13.html" class="nav-link next">第 13 章：人在回路与组织控制 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

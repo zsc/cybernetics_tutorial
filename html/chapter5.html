@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 5 章：经典控制器与工程整定</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：工程控制论的视角与边界</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：建模与抽象 (Modeling and Abstraction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：反馈与稳定性 (Feedback and Stability)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：经典控制器与工程整定</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：状态空间与现代控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：估计、观测与滤波</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：系统辨识与模型校准 (System Identification & Calibration)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：最优控制与模型预测控制 (MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 12 章：网络化、分布式与多主体控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 13 章：人在回路与组织控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章：安全、可靠与工程治理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章：控制系统工程落地全流程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="5">第 5 章：经典控制器与工程整定</h1>
+<h2 id="1">1. 开篇段落</h2>
+<p>在人工智能和大模型横行的时代，为什么要重讲 PID？
+因为在 <strong>CDI（车内分层 AI 系统）</strong> 中，<strong>DA（驾驶助手）</strong> 的底层执行必须绝对可靠、实时且算力廉价，而 <strong>CA（座舱助手）</strong> 的交互体验如果缺乏约束，就会变得像“发疯的诗人”。</p>
+<p>经典控制器（PID 及其变体）是工程界的“肌肉记忆”。它不依赖复杂的物理模型，仅靠 <strong>误差（Error）</strong> 的过去、现在和未来，就能把系统按在设定值上。本章不仅教你如何调 DA 的转向和油门，更要教你用控制论的视角去“调校” CA 的对话策略——如何防止对话“积分饱和”（死循环），如何增加“微分阻尼”（防止废话连篇）。</p>
+<p><strong>本章目标</strong>：</p>
+<ol>
+<li>掌握 PID 各项的物理意义与工程副作用。</li>
+<li>学会处理工程现场的“脏”问题：噪声、延迟、饱和、死区。</li>
+<li>建立 CDI 双层整定观：DA 追求<strong>确定性响应</strong>，CA 追求<strong>有界性交互</strong>。</li>
+</ol>
+<hr />
+<h2 id="2">2. 文字论述</h2>
+<h3 id="51-ppipdpid">5.1 经典控制器族谱：P/PI/PD/PID 的直觉物理学</h3>
+<p>控制器的本质是：<strong>看到误差 $e(t) = r(t) - y(t)$ 后，应该怎么行动？</strong></p>
+<h4 id="p-proportional"><strong>P (Proportional, 比例)：当下的张力</strong></h4>
+<ul>
+<li><strong>直觉</strong>：像一根弹簧。误差拉得越长，回弹力越大。</li>
+<li><strong>特性</strong>：<ul>
+<li>反应快，立竿见影。</li>
+<li><strong>硬伤</strong>：永远有“静差”（Steady-state Error）。因为当误差 $e$ 很小时，$K_p \cdot e$ 产生的力不足以克服系统的静摩擦或负载（如重力）。如果把 $K_p$ 调大来减小静差，系统就会像硬弹簧一样剧烈震荡。</li>
+</ul>
+</li>
+</ul>
+<h4 id="i-integral"><strong>I (Integral, 积分)：历史的积累</strong></h4>
+<ul>
+<li><strong>直觉</strong>：像一个记忆桶。只要误差存在，桶里的水就会一直加，输出就会越来越大，直到把误差“挤”没了为止。</li>
+<li><strong>特性</strong>：<ul>
+<li><strong>专治静差</strong>：只要还没对齐，I 就不肯罢休。它是“无差控制”的关键。</li>
+<li><strong>硬伤</strong>：它是系统不稳定的罪魁祸首。因为它不仅引入了 90 度的相位滞后，还带来了“积分饱和”这一恶性工程问题（后文详述）。</li>
+</ul>
+</li>
+</ul>
+<h4 id="d-derivative"><strong>D (Derivative, 微分)：未来的预判</strong></h4>
+<ul>
+<li><strong>直觉</strong>：像一个阻尼器（避震筒）。它不在乎误差有多大，只在乎误差变化得有多快。如果车子正在飞快地冲向目标，D 项会产生反向力（刹车），防止冲过头。</li>
+<li><strong>特性</strong>：<ul>
+<li><strong>抑制超调</strong>：增加系统的阻尼比。</li>
+<li><strong>硬伤</strong>：它是“噪声放大器”。传感器的一个尖峰毛刺，微分之后就是无限大。如果不加低通滤波，D 项会把执行器震坏。</li>
+</ul>
+</li>
+</ul>
+<h3 id="52">5.2 经典控制回路的工程解剖</h3>
+<p>教科书上的 PID 只有三个参数，但工程上的 PID 至少包含 7 个模块。</p>
+<p><strong>ASCII 图解：全功能工程 PID 结构</strong></p>
+<div class="codehilite"><pre><span></span><code>                  (前馈通路 Feedforward)
+ [ 扰动/设定值 ] --------------------[ K_ff ]-------------------------+
+                                                                    |
+ 设定值 r(t) -&gt; [设定值整形] --(+)--&gt; e(t) --&gt; [ 死区 Deadzone ]    |
+                 (Ramp/Filter)  ^                   |               |
+                                |                   v               v
+                             -------      +-------------------+   ( + )
+                             |  -  |      | P: Kp <span class="gs">* e         |     |</span>
+<span class="gs">                             |     |      +-------------------+     |</span>
+
+<span class="gs">                             |     |      +-------------------+     |</span>
+<span class="gs">                             |     |                |               |</span>
+<span class="gs">                             |     |      +-------------------+     |</span>
+<span class="gs">                             |     |      | I: Ki *</span> ∫e dt     |     |
+                             |     |      | [抗饱和 Anti-Windup]---&gt;+---&gt; [输出限幅] -&gt; u(t)
+                             |     |      +-------------------+           (Saturation)
+                             |     |                |
+                             |     |      +-------------------+
+  [ 传感器 y(t) ] ----------&gt;| (+) |-----&gt;| D: Kd * de/dt     |
+                             -------      | [低通滤波 LPF]     |
+
+                                          +-------------------+
+</code></pre></div>
+
+<h3 id="53-ziegler-nichols">5.3 工程整定：摆脱 Ziegler-Nichols</h3>
+<p>Ziegler-Nichols 等经典公式追求的是“1/4 衰减”，这种震荡在现代汽车控制中是<strong>不可接受的</strong>（乘客会晕车，机械会磨损）。</p>
+<p><strong>工程现场的整定法则 (Rule-of-Thumb):</strong></p>
+<ol>
+<li><strong>开环测试</strong>：先断开反馈，手动给执行器发指令，确认正方向是对的（别把油门接反了），确认传感器的噪声水平。</li>
+<li><strong>慢回路原则</strong>：先调内环（如电流环），再调外环（如速度环）。内环带宽应是外环的 5-10 倍。</li>
+<li><strong>参数逼近法</strong>：<ul>
+<li><strong>Step 1 (P)</strong>：仅开 P。从小到大，直到系统出现轻微超调但能快速衰减。此时系统会有静差，不管它。</li>
+<li><strong>Step 2 (D)</strong>：如果系统震荡，加一点 D 把它“按住”。如果在 DA 场景，务必先开启 D 项前端的低通滤波器（Cutoff Frequency 通常为 10-20Hz）。</li>
+<li><strong>Step 3 (I)</strong>：为了消除静差，慢慢加 I。注意！I 是破坏稳定性的，能小则小。只要能再 2-3 秒内消除误差即可，不要追求 0.1 秒消除。</li>
+</ul>
+</li>
+</ol>
+<h3 id="54-anti-windup">5.4 关键补丁一：抗积分饱和 (Anti-windup)</h3>
+<p>这是新手最容易翻车的地方。
+<strong>场景</strong>：你命令车辆加速到 120km/h，但前方有个大坡，油门已经踩到底（100%），车速只能到 100km/h。
+<strong>现象</strong>：误差始终存在，积分项（I）会持续累积，变成一个巨大的数值（比如理论上要求油门开度 500%）。
+<strong>后果</strong>：当你终于爬完坡，松开油门时，由于 I 项数值太大，它需要很长时间才能“退”回来。导致车速在平路上失控狂飙。</p>
+<p><strong>工程解法</strong>：</p>
+<ol>
+<li><strong>条件积分 (Clamping)</strong>：当 $Output \ge Max$ 且 $Error \times Output &gt; 0$（误差还要让输出更大）时，<strong>停止积分</strong>。</li>
+<li><strong>反计算 (Back-calculation)</strong>：把饱和的差值反馈给积分器，动态削减积分量。</li>
+</ol>
+<h3 id="55-setpoint-shaping">5.5 关键补丁二：设定值整形 (Setpoint Shaping)</h3>
+<p>不要给控制系统发“阶跃信号”（Step Input）。
+物理世界没有瞬移。你要求车速从 0 直接变 100，这会让误差瞬间极大，导致 PID 输出瞬间饱和，引发剧烈冲击。</p>
+<p><strong>工程解法</strong>：
+在设定值输入前加一个 <strong>Ramp（斜坡发生器）</strong> 或 <strong>Filter（低通滤波）</strong>。让目标值“平滑地”过渡过去，让控制器跟得上。</p>
+<hr />
+<h2 id="cdi">CDI 专题：分层架构下的控制落地</h2>
+<p>在 CDI 系统中，我们面对的是两个性质完全不同的控制回路。</p>
+<h3 id="59-da">5.9 DA（驾驶助手）：基于物理的确定性闭环</h3>
+<p>DA 的整定目标是：<strong>安全 &gt; 舒适 &gt; 精度</strong>。</p>
+<ul>
+<li>
+<p><strong>1. 增益调度 (Gain Scheduling)</strong></p>
+<ul>
+<li><strong>问题</strong>：汽车是非线性的。低速时转向轻，高速时转向重；空载时刹车灵，满载时刹车肉。一组 PID 参数不可能通吃。</li>
+<li><strong>解法</strong>：建立 <strong>Look-up Table (查表)</strong>。<ul>
+<li><code>if speed &lt; 20km/h: Kp = 2.0</code> (低速大增益，灵敏)</li>
+<li><code>if speed &gt; 100km/h: Kp = 0.5</code> (高速小增益，稳重，防侧翻)</li>
+<li>表之间必须做<strong>线性插值</strong>，防止参数突变导致控制跳变。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>2. 舒适性约束 (The "Jerk" Constraint)</strong></p>
+<ul>
+<li>PID 算出来的加速度可能突变，这会让乘客感到“顿挫”。</li>
+<li><strong>Rule</strong>：在 PID 输出端必须加 <strong>Jerk Limiter (加加速度限制)</strong>。通常纵向舒适性要求 Jerk &lt; $2.0 m/s^3$。</li>
+</ul>
+</li>
+<li>
+<p><strong>3. 延迟补偿</strong></p>
+<ul>
+<li>CAN 总线传输 + 转向机响应可能有 100ms 延迟。这对高速 LKA（车道保持）是致命的。</li>
+<li><strong>D 项妙用</strong>：这里的 D 不仅是阻尼，更是“预测”。适当调大 D，或者使用 Smith 预估器（高级话题），提前行动以抵消延迟。</li>
+</ul>
+</li>
+</ul>
+<h3 id="510-ca">5.10 CA（座舱助手）：基于语义的概率性闭环</h3>
+<p>虽然 CA 处理的是 Token，但我们依然可以用控制论的视角来“整定”它。我们把 <strong>LLM + Prompt + RAG</strong> 看作一个广义的被控对象。</p>
+<ul>
+<li>
+<p><strong>1. 交互的 P (敏感度/Prompt Strictness)</strong></p>
+<ul>
+<li><strong>定义</strong>：CA 对用户意图的响应阈值。</li>
+<li><strong>整定</strong>：<ul>
+<li>$K_p$ 过大（Over-sensitive）：用户只是自言自语“好热啊”，CA 马上说“已为您打开空调”。（打扰用户）</li>
+<li>$K_p$ 过小（Under-sensitive）：用户喊了两遍“开窗”，CA 还在做语义消歧，不敢执行。（智障感）</li>
+</ul>
+</li>
+<li><strong>落地</strong>：通过调整 NLU（语义理解）的 <code>Confidence Threshold</code> 来实现。</li>
+</ul>
+</li>
+<li>
+<p><strong>2. 交互的 I (上下文窗口/Context Stickiness)</strong></p>
+<ul>
+<li><strong>定义</strong>：历史对话对当前回复的影响权重。</li>
+<li><strong>积分饱和（Hallucination Windup）</strong>：<ul>
+<li><em>现象</em>：用户已经换了话题，LLM 还在强行关联之前的错误信息，或者在多轮对话中不仅没解决问题，反而把错误信息越积越多。</li>
+<li><em>抗饱和策略</em>：<strong>显式重置（Reset）</strong>。当检测到用户说“不对”、“重来”、“取消”等负反馈词时，<strong>立即清空 Context Buffer</strong>（相当于 I 项归零）。不要试图“修补”错误的上下文，直接丢弃是最安全的。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>3. 交互的 D (情绪阻尼/Interruption)</strong></p>
+<ul>
+<li><strong>定义</strong>：对用户语速、音量变化的响应。</li>
+<li><strong>现象</strong>：用户语速突然变快，音量变大（情绪变化率 $de/dt$ 大），说明用户急了。</li>
+<li><strong>动作</strong>：这时候不要讲长篇大论的道理（减少输出）。</li>
+<li><strong>落地</strong>：检测到高 $de/dt$ 时，切换到 <code>Short_Answer_Mode</code>，只回复“好的”、“明白”、“正在执行”。</li>
+</ul>
+</li>
+</ul>
+<h3 id="511">5.11 驾舱联动：仲裁器的控制逻辑</h3>
+<p>当 DA 和 CA 同时输出指令时，这实际上是一个 <strong>Switching Control (切换控制)</strong> 问题。</p>
+<ul>
+<li>
+<p><strong>1. 优先权阶梯</strong></p>
+<ul>
+<li>Level 1 (最高): 安全硬约束（AEB 刹车）。</li>
+<li>Level 2: 驾驶意图（DA 变道）。</li>
+<li>Level 3: 用户明确指令（语音控制）。</li>
+<li>Level 4: CA 主动建议（闲聊/推荐）。</li>
+</ul>
+</li>
+<li>
+<p><strong>2. 滞回比较器 (Hysteresis) 防止“乒乓效应”</strong></p>
+<ul>
+<li><strong>场景</strong>：DA 报风险等级 3.0，CA 触发语音提示。下一帧风险等级变成 2.9，语音停止。再下一帧 3.0……语音会变得断断续续。</li>
+<li><strong>解法</strong>：设置开启阈值 $T_{on} = 3.0$，关闭阈值 $T_{off} = 2.5$。只有降到 2.5 以下才停止警报。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="3">3. 本章小结</h2>
+<ol>
+<li><strong>PID 是框架</strong>：不要把 PID 看作三个参数，要把它看作一套包含<strong>前馈、死区、滤波、抗饱和、整形</strong>的完整信号处理流程。</li>
+<li><strong>先稳后快</strong>：在调试 DA 时，永远先保证不震荡（低增益），再追求响应速度。安全第一。</li>
+<li><strong>抗饱和是核心</strong>：任何有物理限制（或 Token 限制）的系统，必须设计积分抗饱和机制，否则必定会产生不可控的超调。</li>
+<li><strong>CA 也是控制器</strong>：用 PID 的思想去治理 LLM。置信度是 P，上下文是 I，情绪变化是 D。用控制参数去约束 AI 的发散性。</li>
+</ol>
+<hr />
+<h2 id="4">4. 练习题</h2>
+<p><strong>基础题（概念巩固）</strong></p>
+<ol>
+<li><strong>参数诊断</strong>：你正在调试一辆自动小车的巡线功能。发现小车在直线行驶时，总是在中心线左右呈“S”形扭动，且扭动幅度不衰减。<ul>
+<li>(a) 这是过阻尼还是欠阻尼？</li>
+<li>(b) 应该降低 $K_p$ 还是降低 $K_i$？</li>
+<li><em>Hint</em>: 持续震荡通常意味着刚度过大。</li>
+</ul>
+</li>
+<li><strong>死区理解</strong>：为什么在方向盘控制中，通常会在 0 度附近设置一个微小的死区（Deadzone，例如 $\pm 0.5$ 度）？如果不设置会发生什么？<ul>
+<li><em>Hint</em>: 考虑电机在零点附近的电流噪声和机械间隙。</li>
+</ul>
+</li>
+<li><strong>前馈作用</strong>：车辆上坡时，单纯靠 PID 控制会导致车速先下降，然后再缓慢回升。如果想让车速在爬坡瞬间保持不变，应该引入什么信号作为前馈？<ul>
+<li><em>Hint</em>: 坡度传感器或地图高程数据。</li>
+</ul>
+</li>
+</ol>
+<p><strong>挑战题（CDI 场景设计）</strong></p>
+<ol start="4">
+<li><strong>设计“语音打断”控制器</strong>：<ul>
+<li>CA 正在播报一段很长的新闻。用户突然说了一句指令。</li>
+<li>请设计一个逻辑：如何利用 VAD（语音活动检测）信号和 ASR（识别）置信度，决定是<strong>瞬间切断</strong>播报（Duck/Cut），还是<strong>暂缓执行</strong>？</li>
+<li><em>Hint</em>: 将用户的声音能量视为扰动。如果是高能量突发扰动（强指令），应立即抑制当前输出。</li>
+</ul>
+</li>
+<li><strong>增益调度的边界</strong>：<ul>
+<li>设计一个 ACC（自适应巡航）的增益调度表。</li>
+<li>变量：跟车距离误差（Distance Error）。</li>
+<li>当误差很大（前车很远）时，$K_p$ 应该大还是小？当误差很小（紧贴前车）时，$K_p$ 应该大还是小？</li>
+<li><em>Hint</em>: 远距离追求效率（快点追上去），近距离追求安全和舒适（不要顿挫）。</li>
+</ul>
+</li>
+<li><strong>上下文积分饱和的解决</strong>：<ul>
+<li>用户正通过 CA 订票，已经聊了 10 轮，Context 塞满了以前的信息。突然用户改口说“算了，帮我导航回家”。</li>
+<li>如果 LLM 此时因为 Context 也就是 I 项过大，依然试图在导航指令里寻找订票信息（产生幻觉），你作为系统工程师，应该在 Prompt 构架层面做什么“抗饱和”设计？</li>
+<li><em>Hint</em>: 检测到意图槽位（Slot）发生领域级跳变（Domain Shift）时，强制触发 Context Clear。</li>
+</ul>
+</li>
+</ol>
+<details>
+<summary>点击查看参考答案思路</summary>
+<ol>
+<li>(a) 欠阻尼（临界稳定）。(b) 降低 $K_p$。如果存在 $K_i$，也应适当减小，因为积分滞后会助推震荡。</li>
+<li>为了避免执行器在 0 点附近因为传感器噪声而高频抖动（Jitter），保护电机和机械结构。</li>
+<li>重力分量前馈。$u_{total} = u_{PID} + mg \cdot \sin(\theta)$。</li>
+<li>设计一个阈值逻辑：若 (VAD能量 &gt; 阈值A) 且 (ASR 实时流置信度 &gt; 阈值B)，则立即触发 <code>Audio_Focus_Steal</code>。如果置信度低，则混音（Side-chaining）而不是切断。</li>
+<li>误差大时 $K_p$ 适中（限制加速度峰值），误差小时 $K_p$ 较小（柔和跟车，避免画龙）。注意：实际上往往使用非线性 P 曲线。</li>
+<li>在对话管理层（DM）增加“意图切换检测”。当 Classify 出的新意图属于 Nav（导航）且原意图属于 Booking（订票）时，执行 <code>Context.clear()</code> 或 <code>Context.archive()</code>，仅保留最新的 User Query 进入 LLM，切断历史 Token 的干扰。</li>
+</ol>
+</details>
+<hr />
+<h2 id="5-gotchas">5. 常见陷阱与错误 (Gotchas)</h2>
+<p>| 现象 | 可能原因 (DA 视角) | 可能原因 (CA/交互 视角) | 调试/应对技巧 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">现象</th>
+<th style="text-align: left;">可能原因 (DA 视角)</th>
+<th style="text-align: left;">可能原因 (CA/交互 视角)</th>
+<th style="text-align: left;">调试/应对技巧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>“发疯”/震荡</strong></td>
+<td style="text-align: left;"><strong>P 增益过大</strong>；采样频率过低（Nyquist 频率不足）；执行器延迟未被考虑。</td>
+<td style="text-align: left;"><strong>Prompt 约束太弱</strong>；LLM 温度（Temperature）过高；未做重复惩罚。</td>
+<td style="text-align: left;"><strong>DA</strong>: 降 P，加 D 滤波。 <br> <strong>CA</strong>: 降 Temperature，增加 Frequency Penalty。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>“死鱼”/反应慢</strong></td>
+<td style="text-align: left;"><strong>P 增益过小</strong>；积分 I 项缺失；死区设置过大导致小信号被吞。</td>
+<td style="text-align: left;"><strong>唤醒灵敏度太低</strong>；VAD 尾点判定太长（说完话 2 秒才理我）。</td>
+<td style="text-align: left;"><strong>DA</strong>: 加大 P，检查死区。 <br> <strong>CA</strong>: 缩短 VAD <code>post_silence</code> 参数，使用流式 ASR。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>超调/冲过头</strong></td>
+<td style="text-align: left;"><strong>积分饱和 (Windup)</strong>；缺乏微分 D 阻尼；设定值阶跃变化过大。</td>
+<td style="text-align: left;"><strong>过度联想</strong>；在不需要的时候强行推荐；无法停止的播报。</td>
+<td style="text-align: left;"><strong>DA</strong>: 启用抗饱和（Clamping）；加 Setpoint Ramp。 <br> <strong>CA</strong>: 增加“打断”机制；Prompt 增加“简洁”约束。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>高频噪声/抖动</strong></td>
+<td style="text-align: left;"><strong>微分 D 项在放大传感器噪声</strong>；机械共振频率被激发。</td>
+<td style="text-align: left;"><strong>语音误触发</strong>；车内噪音（风噪、胎噪）被当成指令。</td>
+<td style="text-align: left;"><strong>DA</strong>: 在 D 项前加 LPF（低通滤波）；避开共振频点。 <br> <strong>CA</strong>: 开启车载降噪（ANC/ENC）；设置指令置信度门限。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>稳态误差消不掉</strong></td>
+<td style="text-align: left;"><strong>I 增益太小或为 0</strong>；系统存在未建模的巨大阻力（如手刹没松）。</td>
+<td style="text-align: left;"><strong>总是听不懂特定词</strong>（如地名）；ASR 模型缺乏该领域的泛化能力。</td>
+<td style="text-align: left;"><strong>DA</strong>: 加大 I；检查机械故障。 <br> <strong>CA</strong>: 热词注入（Hotword Boosting）；使用 fuzzy matching（模糊匹配）。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CDI 特别提示：</strong>
+千万不要把 CA 的输出直接连接到 DA 的输入！</p>
+<ul>
+<li><strong>错误做法</strong>：CA 识别到用户说“快点”，直接把 DA 的巡航速度 +10。</li>
+<li><strong>正确做法</strong>：CA 识别意图 -&gt; 转化为标准 API 请求 -&gt; 发送给 DA -&gt; <strong>DA 根据当前安全策略（限速、路况）仲裁</strong> -&gt; 决定是加速还是拒绝。<strong>DA 永远是那个手握“最终否决权”的守门员。</strong></li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter4.html" class="nav-link prev">← 第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</a><a href="chapter6.html" class="nav-link next">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

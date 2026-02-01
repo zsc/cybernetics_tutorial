@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 9 章：系统辨识与模型校准 (System Identification & Calibration)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：工程控制论的视角与边界</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：建模与抽象 (Modeling and Abstraction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：反馈与稳定性 (Feedback and Stability)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：经典控制器与工程整定</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：状态空间与现代控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：估计、观测与滤波</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：系统辨识与模型校准 (System Identification & Calibration)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：最优控制与模型预测控制 (MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 12 章：网络化、分布式与多主体控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 13 章：人在回路与组织控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章：安全、可靠与工程治理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章：控制系统工程落地全流程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="9-system-identification-calibration">第 9 章：系统辨识与模型校准 (System Identification &amp; Calibration)</h1>
+<h2 id="1">1. 开篇与目标</h2>
+<p><strong>“模型不是真理，模型是真理的压缩与投影。”</strong></p>
+<p>在前几章中，我们的讨论往往建立在 $x_{k+1} = Ax_k + Bu_k$ 这一确定的数学结构之上。然而，工程现场的残酷现实是：<strong>$A$ 和 $B$ 从来都不是常数</strong>。</p>
+<ul>
+<li>一辆标定好的车，装了 5 个大汉和 300kg 行李后，刹车距离和转向响应全变了。</li>
+<li>一个在安静实验室里调教完美的语音助手，在 120km/h 的高速风噪和胎噪下，识别率呈非线性衰减。</li>
+<li>系统的延迟（Delay）不是固定的 50ms，而是一个随网络负载波动的随机变量。</li>
+</ul>
+<p><strong>系统辨识（System ID）</strong>是从输入输出数据中“反推”系统数学描述的过程。<strong>模型校准（Calibration）</strong>则是指在已知结构下，通过实时数据修正参数，使模型与当前物理现实对齐。</p>
+<p><strong>本章学习目标</strong>：</p>
+<ol>
+<li><strong>工程辨识观</strong>：理解为什么“离线拟合完美”的模型上线会失效（闭环辨识陷阱）。</li>
+<li><strong>数据与激励</strong>：掌握实验设计的核心——<strong>持续激励（Persistence of Excitation）</strong>，没有变化就没有信息。</li>
+<li><strong>残差分析</strong>：学会像医生看心电图一样看“残差序列”，诊断模型是缺阶数、缺非线性还是缺延迟。</li>
+<li><strong>CDI 深度应用</strong>：<ul>
+<li><strong>DA</strong>：动力学参数（质量、坡度、路面附着）的在线解耦与估计。</li>
+<li><strong>CA</strong>：将“模型置信度”校准为“工程可用概率”的映射方法。</li>
+<li><strong>联动</strong>：对“人机回路延迟”和“用户确认意图”的统计辨识。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="2">2. 工程辨识的核心方法论</h2>
+<h3 id="21">2.1 辨识的闭环逻辑</h3>
+<p>系统辨识不是一次性的“黑盒拟合”，而是一个迭代循环：</p>
+<div class="codehilite"><pre><span></span><code><span class="c">      </span><span class="nb">+---------------------+</span>
+<span class="c">      |   先验知识 / 物理定律   |</span>
+<span class="c">      </span><span class="nb">+----------+----------+</span>
+<span class="c">                 |</span>
+<span class="c">      </span><span class="nb">+----------</span><span class="c">v</span><span class="nb">----------+</span><span class="c">       </span><span class="nb">+-------------------+</span>
+<span class="c">      |    1</span><span class="nt">.</span><span class="c"> 实验设计       |</span><span class="nv">&lt;</span><span class="nb">------+</span><span class="c">  模型无法解释数据   |</span>
+<span class="c">      | (选择激励信号 u(t))   |       | (残差非白噪声)     |</span>
+<span class="c">      </span><span class="nb">+----------+----------+</span><span class="c">       </span><span class="nb">+-------------------+</span>
+<span class="c">                 |                            ^</span>
+<span class="c">      </span><span class="nb">+----------</span><span class="c">v</span><span class="nb">----------+</span><span class="c">                 |</span>
+<span class="c">      |    2</span><span class="nt">.</span><span class="c"> 数据采集       |       </span><span class="nb">+----------+----------+</span>
+<span class="c">      | (去噪/对齐/离群剔除)  |       |    4</span><span class="nt">.</span><span class="c"> 模型验证      |</span>
+<span class="c">      </span><span class="nb">+----------+----------+</span><span class="c">       | (残差分析/交叉验证)  |</span>
+<span class="c">                 |                  </span><span class="nb">+----------</span><span class="c">^</span><span class="nb">----------+</span>
+<span class="c">      </span><span class="nb">+----------</span><span class="c">v</span><span class="nb">----------+</span><span class="c">                  |</span>
+<span class="c">      |    3</span><span class="nt">.</span><span class="c"> 结构与参数估计  |</span><span class="nb">------------------+</span>
+<span class="c">      | (最小二乘/极大似然)   |</span>
+<span class="c">      </span><span class="nb">+---------------------+</span>
+</code></pre></div>
+
+<h3 id="22-vs">2.2 灰盒 vs. 黑盒：工程的选择</h3>
+<p>在 CDI 项目中，我们几乎总是采用<strong>灰盒辨识（Grey-box ID）</strong>：</p>
+<ul>
+<li><strong>物理骨架（白盒）</strong>：我们知道 $F=ma$，知道转向角与侧向力有关。这些物理定律构成了模型的“骨架”。</li>
+<li><strong>参数拟合（黑盒）</strong>：我们不知道具体的 $m$（质量）、$C_\alpha$（轮胎侧偏刚度）、$\tau$（执行器延迟）。这些是需要辨识的“血肉”。</li>
+</ul>
+<p><strong>为什么不用纯黑盒（如纯神经网络做控制）？</strong>
+因为纯黑盒缺乏<strong>外推能力（Extrapolation）</strong>。当遇到训练集中未出现的极端工况（如冰雪路面打滑），灰盒模型能依据物理约束给出“大概率正确”的趋势，而黑盒模型可能输出随机值。</p>
+<h3 id="23-pe">2.3 激励的艺术：持续激励条件 (PE)</h3>
+<p><strong>核心公理</strong>：如果要辨识 $n$ 个参数，输入信号必须至少包含 $n/2$ 个不同频率的正弦分量（或等效的丰富度）。</p>
+<ul>
+<li><strong>直觉</strong>：如果你一直匀速直线开车（$a=0, \delta=0$），根据 $F=ma$，你得到的是 $F_{drive} = F_{drag}$。你无法分离出质量 $m$ 和空气阻力系数 $C_d$。只有当你<strong>踩油门</strong>（产生 $\Delta a$）时，质量 $m$ 才会“暴露”出来。</li>
+<li><strong>工程矛盾</strong>：为了辨识准，需要系统“乱动”（丰富激励）；为了体验好，需要系统“不动”（平稳控制）。</li>
+<li><strong>解决方案</strong>：利用<strong>被动激励</strong>（利用自然发生的转弯、起步） + <strong>微小主动激励</strong>（Dither 信号，在人无感的频段注入扰动）。</li>
+</ul>
+<h3 id="24-residuals">2.4 残差（Residuals）：不仅是误差</h3>
+<p>残差 $\varepsilon(t) = y_{real}(t) - y_{model}(t)$。
+在工程上，我们追求的不是 $\varepsilon(t) \to 0$，而是 <strong>$\varepsilon(t) \to \text{White Noise}$</strong>。</p>
+<ul>
+<li>如果残差是均值为 0 的白噪声，说明模型已经提取了所有可提取的规律。</li>
+<li>如果残差有<strong>自相关性</strong>（今天的残差能预测明天的残差），说明模型<strong>漏掉了</strong>某种动态结构（如未建模的共振、热漂移）。</li>
+</ul>
+<hr />
+<h2 id="3">3. 数据的工程化处理</h2>
+<p><strong>“Garbage In, Garbage Out”</strong> 是系统辨识的第一定律。</p>
+<ol>
+<li><strong>时间对齐 (Time Alignment)</strong>：<ul>
+<li><strong>痛点</strong>：DA 的 CAN 信号（10ms 周期）与 CA 的 Android 日志（事件驱动）往往不在一个时钟域。</li>
+<li><strong>处理</strong>：必须基于统一的硬件时钟（如 PTP/gPTP）打戳。若无硬件同步，需通过“互相关函数（Cross-Correlation）”寻找两个信号流的最佳时延匹配 $\tau_{lag}$。</li>
+</ul>
+</li>
+<li><strong>去趋势 (Detrending)</strong>：<ul>
+<li>数据中的直流分量（如路面坡度导致的重力分量、传感器零偏）会严重破坏动态模型的辨识。辨识前通常需减去均值或拟合趋势线。</li>
+</ul>
+</li>
+<li><strong>离群点 (Outliers) 与截断</strong>：<ul>
+<li><strong>DA</strong>：车轮打滑瞬间，轮速计数据是错误的，必须基于物理合理性（如加速度 $&lt; 1g$）剔除。</li>
+<li><strong>CA</strong>：语音识别结果为空或极短的噪声误触，不应计入“用户响应模型”的训练数据。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="4-cdi">4. CDI 专题：分层辨识实战</h2>
+<h3 id="41-da">4.1 DA（驾驶助手）：物理参数的在线解耦</h3>
+<p>DA 的鲁棒性取决于对<strong>车辆状态</strong>和<strong>环境参数</strong>的准确估计。</p>
+<h4 id="m-theta">场景一：质量 $m$ 与 道路坡度 $\theta$ 的解耦</h4>
+<p>车辆纵向动力学方程简化为：
+$$F_{drive} - F_{brake} = ma + mg\sin\theta + F_{aero}(v) + F_{roll}$$
+<strong>困难</strong>：加速度计测量的 $a_{sensor}$ 本身包含了重力分量 $g\sin\theta$。如果直接用传感器数据，质量 $m$ 和坡度 $\theta$ 是完全耦合的，无法区分。</p>
+<p><strong>工程解法（两级估计算法）</strong>：</p>
+<ol>
+<li><strong>运动学估计（一级）</strong>：利用 GPS/IMU 融合（KF），纯靠运动学关系（速度微分 vs 加速度计）估算出道路坡度 $\hat{\theta}$。<ul>
+<li>原理：$v_{gps}$ 的微分是纯加速度，而 $a_{imu}$ 含重力，二者之差包含坡度信息。</li>
+</ul>
+</li>
+<li><strong>动力学估计（二级）</strong>：将 $\hat{\theta}$ 代入动力学方程，利用 <strong>递归最小二乘法 (RLS)</strong> 估计质量 $m$。<ul>
+<li><strong>触发条件</strong>：仅在 $a &gt; a_{threshold}$ （有显著加减速）时更新 $m$。</li>
+<li><strong>约束</strong>：$m$ 必须限制在 $[m_{empty}, m_{max_load}]$ 范围内，防止参数飞逸。</li>
+</ul>
+</li>
+</ol>
+<h4 id="friction-coefficient">场景二：路面附着系数 (Friction Coefficient) 估计</h4>
+<p>这是一个“救命”参数，决定了刹车距离和过弯极限。</p>
+<ul>
+<li><strong>方法</strong>：基于轮胎模型（如 Pacejka 魔术公式的简化线性段）。</li>
+<li><strong>观测方程</strong>：在缓和转向时，侧向力 $F_y$ 与侧偏角 $\alpha$ 成正比：$F_y \approx C_\alpha \cdot \alpha$。</li>
+<li><strong>辨识策略</strong>：<ul>
+<li>通过 IMU 计算侧向力 $F_y \approx m a_y$。</li>
+<li>通过运动学计算侧偏角 $\alpha$。</li>
+<li>比值 $F_y / \alpha$ 即为当前等效刚度。若该值显著下降，意味着路面变滑（雨/雪/冰）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="42-ca">4.2 CA（座舱助手）：概率与环境的校准</h3>
+<p>CA 的核心挑战不是物理定律，而是<strong>不确定性的度量</strong>。</p>
+<h4 id="asrnlu-confidence-calibration">场景一：ASR/NLU 置信度校准 (Confidence Calibration)</h4>
+<p>模型输出的 <code>softmax</code> 概率通常是“虚高”的（Over-confident）。模型说 99% 确定，实际上只有 80% 准确。
+<strong>工程方法</strong>：建立 <strong>可靠性图 (Reliability Diagram)</strong> 与校准映射。</p>
+<ol>
+<li><strong>数据收集</strong>：收集 <code>(predicted_prob, ground_truth)</code> 对。</li>
+<li><strong>分桶 (Binning)</strong>：将预测概率分成区间（如 0.8-0.9）。</li>
+<li><strong>计算 ECE (Expected Calibration Error)</strong>：桶内平均置信度与平均准确率的差。</li>
+<li>
+<p><strong>校准模型</strong>：训练一个轻量级的逻辑回归（Platt Scaling）或等张回归（Isotonic Regression），将 <code>raw_score</code> 映射为 <code>calibrated_prob</code>。
+$$ P_{real} = \sigma(a \cdot \text{score} + b) $$</p>
+<ul>
+<li><strong>CDI 联动</strong>：这个 $a, b$ 参数不是固定的，而是<strong>当前信噪比 (SNR)</strong> 的函数。高速风噪大时，校准曲线必须压低，迫使 CA 更倾向于发起“澄清对话”而非盲目执行。</li>
+</ul>
+</li>
+</ol>
+<h4 id="_1">场景二：声学环境指纹辨识</h4>
+<p>CA 需要知道自己处在什么声学环境中，以决定语音交互策略。</p>
+<ul>
+<li><strong>特征</strong>：麦克风底噪能量谱、混响时间 (RT60) 估计。</li>
+<li><strong>聚类</strong>：将环境辨识为 <code>[静止, 低速市区, 高速, 开窗/天窗, 暴雨]</code>。</li>
+<li><strong>策略映射</strong>：<ul>
+<li><code>静止</code> -&gt; 允许长难句，ASR 阈值低。</li>
+<li><code>高速/开窗</code> -&gt; 启用“简短模式”，ASR 阈值高，TTS 音量提升，启用多模态（屏幕文字）辅助。</li>
+</ul>
+</li>
+</ul>
+<h3 id="43">4.3 驾舱联动：回路延迟与人因辨识</h3>
+<h4 id="_2">场景一：端到端延迟分布辨识</h4>
+<p>用户指令发出到 DA 执行，链路极长：<code>Mic -&gt; ASR -&gt; NLU -&gt; CA Policy -&gt; DA Interface -&gt; Planner -&gt; Controller</code>。</p>
+<ul>
+<li><strong>辨识对象</strong>：延迟 $T_{e2e}$ 的概率密度函数 (PDF)。</li>
+<li><strong>工程意义</strong>：<ul>
+<li>我们不关心平均延迟，我们关心 <strong>P99 延迟</strong>（长尾）。</li>
+<li>如果 P99 延迟 &gt; 500ms，DA 的规划器（Planner）必须采用<strong>保守策略</strong>，因为此刻 CA 发来的指令是“过时”的（车辆已驶过路口）。</li>
+<li><strong>在线监测</strong>：实时计算滑动窗口内的 P99 延迟，作为“系统健康度”指标输入给 DA 的仲裁器。</li>
+</ul>
+</li>
+</ul>
+<h4 id="_3">场景二：用户确认意图的代价模型</h4>
+<p>用户有多讨厌被问“你确定吗？”</p>
+<ul>
+<li><strong>隐式反馈辨识</strong>：<ul>
+<li>如果用户在 CA 提问 <code>0.5s</code> 内打断（Barge-in）并大声重复指令 -&gt; <strong>代价极高 (High Cost)</strong>。</li>
+<li>如果用户平静回答“是” -&gt; <strong>代价低 (Low Cost)</strong>。</li>
+</ul>
+</li>
+<li><strong>自适应策略</strong>：系统维护一个 <code>User_Patience_Level</code>（用户耐心值）状态。每次高代价交互都会扣减耐心值。当耐心值低时，CA 应降低确认频率，宁可不做（保守）也不要烦人，或者切换为非阻塞式提示（仅屏幕弹窗）。</li>
+</ul>
+<hr />
+<h2 id="5">5. 本章小结</h2>
+<ol>
+<li><strong>辨识是控制的前提</strong>：不知道 $m$ 就没法做精确的 $F=ma$ 控制；不知道置信度的真实含义，就没法做可靠的语音决策。</li>
+<li><strong>数据 &gt; 算法</strong>：数据的同步、清洗、激励丰富度（PE 条件），比选择是用 RLS 还是 Kalman 滤波更重要。</li>
+<li><strong>灰盒思想</strong>：在工程中，永远优先使用物理定律（DA）或先验结构（CA）来约束辨识过程。不要让算法拟合出“负质量”或“超光速延迟”。</li>
+<li><strong>动态校准</strong>：CDI 系统的参数不是出厂烧死的，而是随<strong>工况</strong>（车速、天气、用户情绪）动态呼吸的。</li>
+</ol>
+<hr />
+<h2 id="6-exercises">6. 练习题 (Exercises)</h2>
+<h3 id="_4">基础题</h3>
+<ol>
+<li><strong>[辨识逻辑]</strong> 为什么在闭环控制系统（已有 PID 在工作）中直接采集输入输出数据进行辨识，容易得到错误的模型？应该如何操作？</li>
+<li><strong>[数据预处理]</strong> 你采集了一段车辆行驶数据用于辨识纵向阻力。发现数据中包含一段长下坡。如果不处理坡度直接拟合，得到的空气阻力系数 $C_d$ 会偏大还是偏小？为什么？</li>
+<li><strong>[校准曲线]</strong> 绘制一张 ASR 的可靠性图（Reliability Diagram）。X轴为置信度区间，Y轴为实际准确率。请画出“完美校准”、“过度自信（Over-confident）”和“不够自信（Under-confident）”的三条曲线。</li>
+</ol>
+<h3 id="cdi">挑战题 (CDI 场景)</h3>
+<ol start="4">
+<li><strong>[质量估计算法]</strong> 设计一个基于 RLS（递归最小二乘）的伪代码框架，用于在线估计车辆质量。<ul>
+<li><strong>要求</strong>：包含遗忘因子 $\lambda$（应对燃油消耗导致的缓慢质量变化），并包含“数据有效性检查”（避免在停车或倒车时更新）。</li>
+<li><strong>Hint</strong>: $y(t) = \phi^T(t) \theta$。什么是 $\phi$，什么是 $\theta$？</li>
+</ul>
+</li>
+<li><strong>[延迟抖动处理]</strong> 在驾舱联动中，发现语音控制变道的延迟 $T_{delay}$ 在 [200ms, 1200ms] 之间剧烈抖动。作为 DA 的控制工程师，你不能改变这个延迟，但你可以在控制策略上做什么来保证安全？（提示：时域预瞄与有效性窗口）。</li>
+<li><strong>[开放思考：用户模型]</strong> 假设你想辨识“当前驾驶员是否是新手”。你会选取哪些可观测的信号（DA端和CA端）作为特征输入？</li>
+</ol>
+<details>
+<summary>点击查看答案提示</summary>
+<ol>
+<li><strong>提示</strong>：闭环中 $u(t)$ 与 $y(t)$ 相关（因为 $u = -Ky$）。直接辨识可能会辨识出控制器的逆函数 $1/K$，而非对象模型。<strong>操作</strong>：需在控制输出上叠加一个独立的探测信号（Dither Signal），或使用专门的闭环辨识算法（如两步法）。</li>
+<li><strong>提示</strong>：长下坡时，重力分量 $mg\sin\theta$ 充当了驱动力。如果忽略坡度，模型会认为“较小的驱动力 $F_{engine}$ 维持了较高的速度 $v$”，从而错误地认为阻力很小。因此 $C_d$ 会<strong>偏小</strong>（甚至为负）。</li>
+<li><strong>提示</strong>：<ul>
+<li>完美校准：$y=x$ 对角线。</li>
+<li>过度自信：曲线位于对角线<strong>下方</strong>（预测 0.9，实际只有 0.6）。这是最危险的。</li>
+<li>不够自信：曲线位于对角线<strong>上方</strong>。</li>
+</ul>
+</li>
+<li><strong>提示</strong>：<ul>
+<li>模型：$F_{net} = m \cdot a$。</li>
+<li>$\phi(t) = a(t)$ (回归向量)，$\theta = m$ (待估参数)，$y(t) = F_{drive} - F_{resist}$。</li>
+<li>检查：<code>if abs(a) &gt; 0.5 m/s² and v &gt; 5 m/s: Update RLS</code>.</li>
+</ul>
+</li>
+<li><strong>提示</strong>：<ul>
+<li>DA 应要求 CA 在指令中携带<strong>时间戳</strong> $T_{cmd}$。</li>
+<li>DA 收到指令时，计算 $\Delta T = T_{now} - T_{cmd}$。</li>
+<li>若 $\Delta T &gt; T_{valid}$（例如 500ms），则<strong>丢弃</strong>指令或要求二次确认。</li>
+<li>在 MPC 中，根据 $\Delta T$ 的统计分布，增大对周围障碍物的<strong>预测膨胀半径</strong>，以应对执行时刻的不确定性。</li>
+</ul>
+</li>
+<li><strong>提示</strong>：<ul>
+<li><strong>DA 信号</strong>：刹车急促度（新手常急刹）、方向盘微调频率（新手修正多）、跟车距离方差。</li>
+<li><strong>CA 信号</strong>：对导航指令的确认频率（新手常问“是这个路口吗”）、多媒体使用率（新手通常不敢在大流量路段操作屏幕）。</li>
+<li><strong>辨识方法</strong>：逻辑回归或简单的加权打分。</li>
+</ul>
+</li>
+</ol>
+</details>
+<hr />
+<h2 id="7-gotchas">7. 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="71">7.1 “零输入”辨识的荒谬</h3>
+<ul>
+<li><strong>现象</strong>：车停在路边，工程师试图根据怠速抖动辨识整车空气阻力系数。</li>
+<li><strong>原理</strong>：$F_{aero} \propto v^2$。$v=0$ 时，关于 $C_d$ 的信息量为 0（矩阵奇异）。</li>
+<li><strong>Rule-of-thumb</strong>：<strong>参数的可辨识性取决于工况</strong>。只在参数起主导作用的工况下更新该参数（高速更新阻力，加速更新质量，转弯更新侧偏刚度）。</li>
+</ul>
+<h3 id="72-forgetting-factor">7.2 遗忘因子 (Forgetting Factor) 的双刃剑</h3>
+<ul>
+<li><strong>设定</strong>：RLS 中 $\lambda=0.9$（记忆短）vs $\lambda=0.999$（记忆长）。</li>
+<li><strong>坑</strong>：<ul>
+<li>$\lambda$ 太小：参数由于测量噪声剧烈跳动，系统不稳定。</li>
+<li>$\lambda$ 太大：当真实参数突变（如卸货、路面结冰）时，估计值收敛太慢，导致控制失效。</li>
+</ul>
+</li>
+<li><strong>对策</strong>：使用<strong>变遗忘因子 (Variable Forgetting Factor)</strong>。当检测到预测误差（Prediction Error）突然增大时，暂时调小 $\lambda$ 以快速适应，随后调大以保持平稳。</li>
+</ul>
+<h3 id="73">7.3 过拟合高阶动态</h3>
+<ul>
+<li><strong>现象</strong>：用 10 阶传递函数拟合车辆横向动态，残差极小。</li>
+<li><strong>后果</strong>：该模型包含了传感器的高频噪声模态。用于控制器设计时，会导致高频振荡。</li>
+<li><strong>Rule-of-thumb</strong>：<strong>奥卡姆剃刀</strong>。在残差白噪声化可接受的前提下，阶数越低越好。DA 动力学通常不超过 2-3 阶（二自由度自行车模型通常足够）。</li>
+</ul>
+<h3 id="74">7.4 混淆“相关性”与“因果性”</h3>
+<ul>
+<li><strong>CDI 案例</strong>：数据显示“打开音乐”与“发生接管”高度正相关。</li>
+<li><strong>错误推断</strong>：认为音乐导致分心，于是 CA 自动关音乐。</li>
+<li><strong>真相</strong>：可能是因为“进入复杂路段（这就是接管原因）”，用户紧张所以试图调整音乐（或之前刚打开）。</li>
+<li><strong>对策</strong>：因果辨识需要<strong>干预实验 (A/B Test)</strong>，或者基于严格的时间先后顺序和机理分析。</li>
+</ul>
+<hr />
+<h2 id="8-rule-of-thumb">8. Rule-of-thumb (经验法则速记)</h2>
+<ol>
+<li><strong>先定结构，后定参数</strong>：不要试图用参数辨识去修正错误的物理假设（如把非线性摩擦当线性处理）。</li>
+<li><strong>激励必须“足够脏”</strong>：太干净、平滑的输入数据辨识不出好模型。在测试阶段，偶尔要在方向盘上“抖一抖”。</li>
+<li><strong>看残差，别只看方差</strong>：残差的<strong>频谱特性</strong>比<strong>均方误差(MSE)</strong>更能告诉你模型错在哪里。</li>
+<li><strong>DA 辨识要设“栅栏”</strong>：物理参数估计值必须限制在物理可行的上下界内（如 $0 &lt; \text{摩擦系数} \le 1.2$）。</li>
+<li><strong>CA 校准要分“场景”</strong>：不要指望一套阈值走天下。至少区分 <code>High_Noise</code> 和 <code>Low_Noise</code> 两套校准参数。</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter8.html" class="nav-link prev">← 第 8 章：估计、观测与滤波</a><a href="chapter10.html" class="nav-link next">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

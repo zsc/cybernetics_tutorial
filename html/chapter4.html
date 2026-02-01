@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：工程控制论的视角与边界</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：建模与抽象 (Modeling and Abstraction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：反馈与稳定性 (Feedback and Stability)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：经典控制器与工程整定</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：状态空间与现代控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：估计、观测与滤波</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：系统辨识与模型校准 (System Identification & Calibration)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：最优控制与模型预测控制 (MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 12 章：网络化、分布式与多主体控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 13 章：人在回路与组织控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章：安全、可靠与工程治理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章：控制系统工程落地全流程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="4-performance-specifications-and-trade-offs">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</h1>
+<blockquote>
+<p><strong>本章核心问题</strong>：
+控制系统设计永远不是在“好”与“坏”之间选择，而是在<strong>“相互冲突的目标”</strong>之间做交易。</p>
+<ul>
+<li>想响应快（高带宽），就会引入高频噪声。</li>
+<li>想超调小（安全），调节时间往往就会变长（迟钝）。</li>
+<li>想座舱语音交互灵敏（低拒识），就会导致误触发（吵闹）。</li>
+</ul>
+<p>本章的目标是将这些“感觉”转化为可计算、可测量、可验收的<strong>工程指标</strong>，并掌握在 CDI（驾舱联动）复杂系统中进行多目标优化的方法论。</p>
+</blockquote>
+<hr />
+<h2 id="41">4.1 开篇：工程指标的三个维度</h2>
+<p>在工程落地中，我们通常从三个维度来验收一个控制系统：</p>
+<ol>
+<li><strong>指令跟随（Command Tracking）</strong>：叫你往东，你多久能往东？走得直不直？（主要看时域）</li>
+<li><strong>抗扰能力（Disturbance Rejection）</strong>：路不平、有风、麦克风有噪点，你能多大程度上无视它们？（主要看频域）</li>
+<li><strong>鲁棒性（Robustness）</strong>：如果车变重了、轮胎磨损了、模型参数不准了，系统会疯掉吗？（主要看裕度）</li>
+</ol>
+<hr />
+<h2 id="42">4.2 时域指标：瞬态与稳态的“物理意义”</h2>
+<p>时域指标最直观，通常通过<strong>阶跃响应（Step Response）</strong>来定义。</p>
+<h3 id="421">4.2.1 阶跃响应全景图</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">Amplitude</span>
+<span class="w">    </span><span class="o">^</span>
+<span class="w">    </span><span class="o">|</span><span class="w">          </span><span class="p">[</span><span class="err">最大超调量</span><span class="w"> </span><span class="n">M_p</span><span class="p">]</span>
+
+<span class="w">    </span><span class="o">|</span><span class="w">          </span><span class="p">[</span><span class="err">最大超调量</span><span class="w"> </span><span class="n">M_p</span><span class="p">]</span>
+<span class="w">    </span><span class="o">|</span><span class="w">             </span><span class="o">|</span>
+
+<span class="w">  </span><span class="mf">1.2</span><span class="o">+</span><span class="w">            </span><span class="n">v</span><span class="w">   </span><span class="n">_</span><span class="o">--</span><span class="n">_</span>
+<span class="w">    </span><span class="o">|</span><span class="w">           </span><span class="n">_</span><span class="w"> </span><span class="o">-</span><span class="w">  </span><span class="o">-</span><span class="w">    </span><span class="o">-</span><span class="w"> </span><span class="n">_</span>
+<span class="w">  </span><span class="mf">1.0</span><span class="o">+---------/-------------</span><span class="err">\</span><span class="o">----------/~~~~~~~~~----</span><span class="w"> </span><span class="p">(</span><span class="err">设定值</span><span class="w"> </span><span class="n">Target</span><span class="p">)</span>
+<span class="w">    </span><span class="o">|</span><span class="w">         </span><span class="o">/</span><span class="w">               </span><span class="err">\</span><span class="w">        </span><span class="o">/</span><span class="w">      </span><span class="o">^</span>
+<span class="w">    </span><span class="o">|</span><span class="w">        </span><span class="o">/</span><span class="w">                 </span><span class="err">\</span><span class="w">      </span><span class="o">/</span><span class="w">       </span><span class="o">|</span><span class="w"> </span><span class="n">e_ss</span><span class="w"> </span><span class="p">(</span><span class="err">稳态误差</span><span class="p">)</span>
+<span class="w">    </span><span class="o">|</span><span class="w">       </span><span class="o">/</span><span class="w">                   </span><span class="err">\</span><span class="n">____</span><span class="o">/</span><span class="w">        </span><span class="n">v</span>
+<span class="w">    </span><span class="o">|</span><span class="w">      </span><span class="o">/</span>
+<span class="w">  </span><span class="mf">0.5</span><span class="o">+</span><span class="w">    </span><span class="o">/</span>
+<span class="w">    </span><span class="o">|</span><span class="w">   </span><span class="o">|</span>
+
+<span class="w">    </span><span class="o">|</span><span class="w">   </span><span class="o">|</span>
+<span class="w">    </span><span class="o">|</span><span class="w">  </span><span class="o">|</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="o">/</span>
+
+<span class="w">  </span><span class="mf">0.0</span><span class="o">+----------------------------------------------------&gt;</span><span class="w"> </span><span class="n">Time</span>
+<span class="w">     </span><span class="n">t</span><span class="o">=</span><span class="mi">0</span><span class="w">    </span><span class="n">t_r</span><span class="w">      </span><span class="n">t_p</span><span class="w">           </span><span class="n">t_s</span>
+<span class="w">         </span><span class="p">(</span><span class="err">上升时间</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="err">峰值时间</span><span class="p">)</span><span class="w">   </span><span class="p">(</span><span class="err">调节时间</span><span class="p">)</span>
+</code></pre></div>
+
+<ol>
+<li><strong>上升时间 ($t_r$, Rise Time)</strong>：响应从 10% 到 90% 所需时间。<ul>
+<li><em>物理意义</em>：<strong>爆发力</strong>。在 DA 中，代表 AEB（自动紧急制动）起压的速度；在 CA 中，代表语音助手“张嘴”的速度。</li>
+</ul>
+</li>
+<li><strong>超调量 ($M_p$, Percent Overshoot)</strong>：$(y_{max} - y_{target}) / y_{target} \times 100\%$。<ul>
+<li><em>物理意义</em>：<strong>刹不住车的风险</strong>。</li>
+<li><em>DA 案例</em>：ACC 巡航时，如果目标车速是 80km/h，超调 10% 意味着你会加速到 88km/h，这不仅违章，还可能追尾。<strong>DA 系统通常要求过阻尼（Over-damped）或极小超调。</strong></li>
+</ul>
+</li>
+<li><strong>调节时间 ($t_s$, Settling Time)</strong>：进入并保持在 $\pm 2\%$ 误差带的时间。<ul>
+<li><em>物理意义</em>：<strong>收敛能力</strong>。如果 $t_s$ 太长，你会感觉到车辆一直在“拉风箱”式地前后修正。</li>
+</ul>
+</li>
+<li><strong>稳态误差 ($e_{ss}$, Steady-state Error)</strong>：<ul>
+<li><em>物理意义</em>：<strong>精度</strong>。积分器（Integrator）的主要作用就是消除这个误差。</li>
+</ul>
+</li>
+</ol>
+<h3 id="422-jerk">4.2.2 高阶平顺性指标：Jerk (加加速度)</h3>
+<p>在载人交通工具中，二阶导数（加速度）决定推背感，三阶导数（Jerk，加加速度）决定<strong>舒适感与晕车感</strong>。</p>
+<ul>
+<li><strong>位置 ($p$)</strong> -&gt; <strong>速度 ($v$)</strong> -&gt; <strong>加速度 ($a$)</strong> -&gt; <strong>加加速度 ($j$)</strong></li>
+<li><strong>工程约束</strong>：优秀的纵向控制算法，会将 Jerk 限制在 $|j| &lt; 2 \sim 3 m/s^3$。</li>
+<li><strong>权衡</strong>：限制 Jerk 意味着物理上限制了加速度的变化率，这必然导致 $t_r$ 变长。<strong>为了舒适，必须牺牲响应速度。</strong></li>
+</ul>
+<hr />
+<h2 id="43">4.3 频域指标与“水床效应”</h2>
+<p>频域通过<strong>波特图（Bode Plot）</strong>描述系统对不同频率信号的增益和相位变化。</p>
+<h3 id="431">4.3.1 核心指标</h3>
+<ol>
+<li><strong>带宽 ($\omega_b$, Bandwidth)</strong>：闭环增益下降到 -3dB 的频率。<ul>
+<li><em>Rule-of-thumb</em>：带宽 $\approx \frac{1}{t_r}$。带宽越高，响应越快，但对高频噪声越敏感。</li>
+<li><em>工程经验</em>：车辆纵向控制带宽通常在 0.5Hz ~ 1Hz，横向控制在 2Hz ~ 4Hz。如果设得太高（如 10Hz），方向盘会因为传感器噪声而发生高频抖动（Shimmy）。</li>
+</ul>
+</li>
+<li><strong>相位裕度 (PM, Phase Margin)</strong>：<ul>
+<li><em>物理意义</em>：<strong>延迟容忍度</strong>。PM = 45° 意味着系统还能容忍 $T_{delay} = \frac{\pi/4}{\omega_c}$ 秒的额外延迟而不失稳。PM 越大，超调越小，系统越稳。</li>
+</ul>
+</li>
+</ol>
+<h3 id="432-waterbed-effect">4.3.2 灵敏度函数与水床效应 (Waterbed Effect)</h3>
+<p>这是控制理论中最深刻的哲学：<strong>你无法消除所有频段的误差，你只能转移它们。</strong></p>
+<p>定义灵敏度函数 $S(j\omega)$ 和 补灵敏度函数 $T(j\omega)$，且恒满足 $S + T = 1$。</p>
+<ul>
+<li><strong>$S(j\omega)$</strong>：描述对扰动的抑制能力。</li>
+<li>
+<p><strong>波特积分定理（Bode Integral Theorem）</strong>：
+    $$ \int_{0}^{\infty} \ln|S(j\omega)| d\omega = 0 $$
+    这就好比一个水床。你在低频段（0~10Hz）用力往下压（降低 $S$ 以获得高精度跟踪），高频段的水包（$S$）必然会鼓起来（放大噪声，甚至导致 $|S|&gt;1$）。</p>
+</li>
+<li>
+<p><strong>CDI 启示</strong>：不要试图让系统对“所有频率”的指令都敏锐。</p>
+<ul>
+<li><strong>DA</strong>：必须对低频（路面曲率）敏锐，对高频（摄像头噪点）迟钝。</li>
+<li><strong>CA</strong>：必须对人声频率（85Hz~255Hz 基频）敏锐，对风噪/胎噪（宽带白噪）抑制。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="44">4.4 常见陷阱：多目标冲突的直觉</h2>
+<p>| 指标 A (想要...) | 指标 B (代价是...) | 物理原因 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标 A (想要...)</th>
+<th style="text-align: left;">指标 B (代价是...)</th>
+<th style="text-align: left;">物理原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>上升时间短</strong> (快)</td>
+<td style="text-align: left;"><strong>超调量大</strong> / <strong>噪声放大</strong></td>
+<td style="text-align: left;">能量注入过快，惯性导致冲过头；高带宽引入高频噪声。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>稳态误差小</strong> (准)</td>
+<td style="text-align: left;"><strong>稳定性变差</strong> (易振荡)</td>
+<td style="text-align: left;">高增益或强积分作用会削弱相位裕度。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>鲁棒性强</strong> (皮实)</td>
+<td style="text-align: left;"><strong>性能保守</strong> (慢)</td>
+<td style="text-align: left;">留出的裕度（Margin）本质上是“未被使用的性能空间”。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>交互误触率低</strong> (静)</td>
+<td style="text-align: left;"><strong>拒识率高</strong> (聋)</td>
+<td style="text-align: left;">阈值提升导致弱信号（如后排乘客轻声说话）被过滤。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="45-cdi-da">4.5 CDI 专题：DA (驾驶助手) 的安全关键指标</h2>
+<p>在 DA 侧，我们不再谈论“平均表现”，而是谈论<strong>边界</strong>和<strong>最坏情况</strong>。</p>
+<h3 id="451-deterministic-latency">4.5.1 确定性延迟 (Deterministic Latency)</h3>
+<ul>
+<li><strong>指标</strong>：End-to-End Loop Latency (感知 -&gt; 规控 -&gt; 动作)。</li>
+<li><strong>验收标准</strong>：必须小于 <strong>100ms</strong>（对于 L2+ 高速场景）。</li>
+<li><strong>P99 约束</strong>：平均延迟 50ms 没有意义，只要有一次 200ms 的延迟（P99），在 120km/h 车速下就意味着车辆盲开了 6.6 米。</li>
+<li><strong>Jitter (抖动)</strong>：控制周期的抖动必须 $&lt; 10\%$。抖动过大会导致微分器噪声爆炸。</li>
+</ul>
+<h3 id="452-safety-floor">4.5.2 安全下限 (Safety Floor)</h3>
+<ul>
+<li><strong>TTC (Time To Collision)</strong>：绝对硬约束。任何规划算法的输出轨迹，其预测 TTC 不得低于 0.8s（除非处于 AEB 激活状态）。</li>
+<li><strong>距离保持精度</strong>：在跟车工况下，距离误差 $\Delta d &lt; 2m$。</li>
+<li><strong>横向控制精度</strong>：在直线道路上，偏离车道中心线 $&lt; 15cm$；在弯道中 $&lt; 30cm$。</li>
+</ul>
+<hr />
+<h2 id="46-cdi-ca">4.6 CDI 专题：CA (座舱助手) 的体验指标</h2>
+<p>CA 的指标关注“认知流”和“交互效率”。</p>
+<h3 id="461-voice-loop-specs">4.6.1 语音交互链路指标 (Voice Loop Specs)</h3>
+<ul>
+<li><strong>V2V 延迟 (Voice-to-Voice Latency)</strong>：用户停止说话 -&gt; 系统开始播报声音。<ul>
+<li><em>优秀</em>：&lt; 800ms</li>
+<li><em>及格</em>：&lt; 1.5s</li>
+<li><em>不可接受</em>：&gt; 2.0s（用户会怀疑系统死机，开始重复指令，导致“双重触发”Bug）。</li>
+</ul>
+</li>
+<li><strong>首字延迟 (TTF, Time to First-byte)</strong>：在流式处理中，屏幕显示第一个识别文字的时间。<ul>
+<li><em>指标</em>：&lt; 400ms。<strong>让用户看到“我在听”，比“我听懂了”更重要。</strong></li>
+</ul>
+</li>
+</ul>
+<h3 id="462-cost-of-correction">4.6.2 纠错成本 (Cost of Correction)</h3>
+<p>这是一个 CDI 特有的复合指标。</p>
+<ul>
+<li><strong>定义</strong>：用户修正一个系统错误所需的<strong>操作步数</strong>或<strong>时间</strong>。</li>
+<li><strong>场景</strong>：用户说“导航到火车站”，CA 导去了“货车站”。</li>
+<li><strong>计算</strong>：<ul>
+<li>如果在 DA 界面上可以直接点“取消”：成本低。</li>
+<li>如果必须说“退出导航”，等待，再说“导航到火车（chē）站”：成本极高。</li>
+</ul>
+</li>
+<li><strong>设计原则</strong>：对于高误识率的指令，必须提供<strong>低纠错成本</strong>的交互模态（如 One-shot 语音修改或实体按键）。</li>
+</ul>
+<hr />
+<h2 id="47-cdi">4.7 CDI 专题：驾舱联动的“握手”指标</h2>
+<p>最复杂的指标发生在 DA 和 CA 的交界处。</p>
+<h3 id="471-arbitration-window">4.7.1 仲裁响应窗口 (Arbitration Window)</h3>
+<ul>
+<li><strong>问题</strong>：用户对 CA 说“向左变道”。CA 发送请求给 DA。DA 需要检查路况。</li>
+<li><strong>指标</strong>：<strong>Pending Time Limit = 200ms</strong>。<ul>
+<li>DA 必须在 200ms 内返回 <code>ACK</code>（接受）、<code>NACK</code>（拒绝，带原因）或 <code>WAIT</code>（正在计算）。</li>
+<li>若超时，CA 必须立即播报“智驾系统未响应”，而不能让用户干等。</li>
+</ul>
+</li>
+</ul>
+<h3 id="472-vs-far-vs-attention-budget">4.7.2 误报率 vs. 注意力预算 (FAR vs. Attention Budget)</h3>
+<ul>
+<li><strong>背景</strong>：DA 会频繁产生低级别警报（如“车道偏离”、“前车减速”）。如果 CA 每次都语音播报，驾驶员会产生“警报疲劳”并关掉系统。</li>
+<li><strong>指标：信息过滤比 (Filtering Ratio)</strong>。<ul>
+<li>$R = \frac{\text{CA语音播报数}}{\text{DA触发事件数}}$。</li>
+<li><em>常规路况</em>：$R &lt; 1\%$。</li>
+<li><em>高危路况</em>：$R \to 100\%$（AEB 触发时）。</li>
+</ul>
+</li>
+<li><strong>Rule-of-thumb</strong>：<strong>“狼来了”额度</strong>。每个驾驶行程（Drive Cycle）中，误报的高级警报（红色级别）不得超过 1 次。</li>
+</ul>
+<h3 id="473">4.7.3 模式一致性延迟</h3>
+<ul>
+<li><strong>指标</strong>：当 DA 退出智驾模式（由机器 -&gt; 人），CA 的 UI 界面（颜色/图标变化）和语音提示（“已退出”）的<strong>同步延迟</strong>必须 $&lt; 100ms$。</li>
+<li><strong>风险</strong>：如果车已经把控制权交还给人，但屏幕还显示是“自动驾驶中”，这是最致命的<strong>模式混淆（Mode Confusion）</strong>。</li>
+</ul>
+<hr />
+<h2 id="48">4.8 本章小结</h2>
+<ol>
+<li><strong>没有免费的午餐</strong>：时域的快速性往往以超调为代价；频域的低频精度往往以高频噪声敏感度为代价（水床效应）。</li>
+<li><strong>指标分级</strong>：<ul>
+<li><strong>DA 指标是硬约束</strong>：TTC、Jerk、P99 延迟，触犯即失效。</li>
+<li><strong>CA 指标是软约束</strong>：V2V 延迟、识别率，目标是降低认知负荷。</li>
+<li><strong>联动指标是契约</strong>：仲裁窗口期、模式一致性，决定了系统的可信度。</li>
+</ul>
+</li>
+<li><strong>舒适性也是性能</strong>：在车上，让乘客“不晕车”（低 Jerk）比“跑得快”更难做。</li>
+<li><strong>工程落地</strong>：不要只盯着平均值看，<strong>长尾（P99）</strong>和<strong>最坏情况（Worst Case）</strong>才是验收的关键。</li>
+</ol>
+<hr />
+<h2 id="49">4.9 练习题</h2>
+<h3 id="50">基础题 (50%)</h3>
+<p><strong>Q1. 阻尼比与超调</strong>
+在二阶系统中，阻尼比 $\zeta$ 如何影响超调量 $M_p$ 和调节时间 $t_s$？如果要求系统没有任何超调（单调上升），$\zeta$ 应该取多少？</p>
+<details>
+<summary>Hint</summary>
+<p>回忆欠阻尼、临界阻尼、过阻尼的定义。</p>
+</details>
+<details>
+<summary>Answer</summary>
+<ul>
+<li>$\zeta &lt; 1$（欠阻尼）：超调量 $M_p &gt; 0$。$\zeta$ 越小，超调越大，振荡越久。</li>
+<li>$\zeta = 1$（临界阻尼）：无超调，响应最快。</li>
+<li>$\zeta &gt; 1$（过阻尼）：无超调，但响应变慢（$t_r$ 变大）。</li>
+<li>DA 的纵向控制（ACC）通常设计为 <strong>过阻尼 ($\zeta \approx 1.2 \sim 1.5$)</strong>，以绝对避免撞上前车（即避免位置超调）。</li>
+</ul>
+</details>
+<p><strong>Q2. 频域带宽与噪声</strong>
+你的方向盘控制算法带宽设为了 10Hz，而车上的扭矩传感器在 50Hz 处有很大的电磁干扰噪声。可能会发生什么现象？</p>
+<details>
+<summary>Hint</summary>
+<p>画一下波特图，看 10Hz 带宽时，50Hz 处的衰减够不够。</p>
+</details>
+<details>
+<summary>Answer</summary>
+<p>10Hz 带宽意味着在 10Hz 处增益约 -3dB。对于 50Hz（仅 5 倍频程），一阶系统的衰减可能只有 -14dB 左右。如果噪声幅度大，高带宽会将这些噪声直接馈送到电机，导致方向盘在手里<strong>高频震动（麻手）</strong>，且电机可能过热。解决方法是<strong>降低带宽</strong>或增加<strong>低通滤波器</strong>。</p>
+</details>
+<p><strong>Q3. 延迟计算</strong>
+DA 的控制周期是 20ms。感知耗时 30ms，融合耗时 10ms，规划耗时 20ms。</p>
+<ol>
+<li>计算最小的系统延迟。</li>
+<li>如果在 120km/h (33.3m/s) 行驶，这个延迟期间车走了多远？</li>
+</ol>
+<details>
+<summary>Answer</summary>
+<ol>
+<li>延迟 = 30 + 10 + 20 = 60ms。</li>
+<li>距离 = $33.3 \times 0.06 \approx 2.0$ 米。这意味着感知看到障碍物时，车实际上已经往前开了 2 米。规划算法必须考虑这个<strong>预测补偿</strong>。</li>
+</ol>
+</details>
+<h3 id="50_1">挑战题 (50%)</h3>
+<p><strong>Q4. 设计“纠错”指标</strong>
+用户想让 CA 打开“主驾车窗”，结果 CA 听成了“主驾加热”（座椅加热）。
+请设计一套评价指标，用来量化这种“听错了”对用户造成的<strong>心理挫败感</strong>。考虑不仅是“错了”，而是“后果”和“恢复难度”。</p>
+<details>
+<summary>Hint</summary>
+<p>错误后果严重性 $\times$ 恢复步骤数。</p>
+</details>
+<details>
+<summary>Answer</summary>
+<p>可以定义指标 <strong>Frustration Index (FI) = Severity $\times$ Recovery_Steps</strong>。</p>
+<ul>
+<li><strong>Severity (后果)</strong>：<ul>
+<li>低：开了个没用的功能（如打开音乐）。</li>
+<li>中：改变了环境（如座椅加热，热得难受）。</li>
+<li>高：影响驾驶（如误关大灯，极度危险，DA 应拦截）。</li>
+</ul>
+</li>
+<li><strong>Recovery (恢复)</strong>：<ul>
+<li>1步：一键取消。</li>
+<li>3步：唤醒 -&gt; “关闭座椅加热” -&gt; 确认。</li>
+</ul>
+</li>
+<li><strong>应用</strong>：对于 FI 高的操作（如涉及 DA 的变道），必须在执行前增加<strong>显式确认（Explicit Confirmation）</strong>，把 FI 降为 0（虽然增加了交互时间）。</li>
+</ul>
+</details>
+<p><strong>Q5. 驾舱联动的“死锁”解除</strong>
+DA 处于“拥堵辅助模式”，要求驾驶员每 30 秒摸一下方向盘（手力检测）。如果传感器故障，导致 DA 认为手一直没摸，DA 准备退出并刹停。
+此时 CA 应该如何介入？如何设计指标确保 CA 的介入是有效的，而不是仅仅在复读机？</p>
+<details>
+<summary>Hint</summary>
+<p>多模态交互的互补性。当 HOD (Hand Off Detection) 失效时，语音或视觉可以作为冗余确认吗？</p>
+</details>
+<details>
+<summary>Answer</summary>
+<ul>
+<li><strong>策略</strong>：当物理传感器（扭矩/电容）可能失效（判定为未握手），但车辆处于运动中，DA 不应立即急刹，而应触发 <strong>CA 强交互</strong>。</li>
+<li><strong>交互逻辑</strong>：CA 播报“请确认您在看路”，并开启车内 DMS 摄像头检测眼球，或要求用户按一下方向盘上的实体键。</li>
+<li><strong>指标</strong>：<strong>升级确认成功率</strong>。如果 99% 的 HOD 报警都能通过语音/按键解除，说明这套联动的<strong>容错性</strong>设计是成功的，避免了不必要的停车事故。</li>
+</ul>
+</details>
+<p><strong>Q6. 水床效应的实战</strong>
+在 ACC 控制中，为了提高乘坐舒适性，你在这个频段（0.5Hz ~ 2Hz，人体最敏感的晕车频率）极力压低了灵敏度函数 $S(j\omega)$。
+根据波特积分定理，这会导致什么后果？这种后果在什么工况下会暴露出来？</p>
+<details>
+<summary>Hint</summary>
+<p>压低中间，两头（低频或高频）就会翘起来。</p>
+</details>
+<details>
+<summary>Answer</summary>
+<ul>
+<li><strong>后果</strong>：如果在中频段（0.5-2Hz）压低 $S$，根据面积守恒，<strong>低频段（&lt; 0.1Hz）</strong>或<strong>高频段（&gt; 5Hz）</strong>的 $S$ 幅值会上升。</li>
+<li><strong>低频恶化</strong>：如果低频 $S$ 变大，意味着对<strong>慢速干扰</strong>（如坡度变化）的抑制变差。表现为：上坡时掉速明显，下坡时超速明显（稳态误差变大）。</li>
+<li><strong>高频恶化</strong>：如果高频 $S$ 变大，表现为对传感器噪声过度敏感，电机发热。</li>
+<li><strong>权衡</strong>：为了舒适，通常宁可牺牲一点坡道速度保持精度（低频性能），也不能让车乱抖（高频）。</li>
+</ul>
+</details>
+<hr />
+<h2 id="410-gotchas">4.10 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="1-the-flaw-of-averages">1. 均值欺骗 (The Flaw of Averages)</h3>
+<ul>
+<li><strong>误区</strong>：“我们的语音助手平均响应时间 800ms，非常快。”</li>
+<li><strong>现实</strong>：这掩盖了 10% 的长尾请求用了 5 秒。这 10% 的用户在高速上可能会因为分心看屏幕而发生事故。</li>
+<li><strong>对策</strong>：CDI 系统的 SLA（服务等级协议）必须基于 <strong>P95 或 P99</strong>。</li>
+</ul>
+<h3 id="2-actuator-saturation">2. 执行器饱和 (Actuator Saturation) 导致的“积分发散”</h3>
+<ul>
+<li><strong>误区</strong>：计算出的控制量是“加速度 5m/s²”，直接发给电机。</li>
+<li><strong>现实</strong>：普通家用车最大加速度只有 3m/s²。由于误差一直存在（因为跑不到 5），积分器会疯狂累积误差（Wind-up），导致计算出的控制量变成 100、1000... 当误差终于消失时，积分器里的巨大数值会让车继续全油门冲出去。</li>
+<li><strong>对策</strong>：所有 PID 控制器必须加 <strong>Anti-windup（抗积分饱和）</strong> 逻辑。</li>
+</ul>
+<h3 id="3">3. 过度追求“拟人”</h3>
+<ul>
+<li><strong>误区</strong>：CA 工程师希望语音助手像真人一样，有迟疑、有语气词（“嗯...让我想想”）。</li>
+<li><strong>现实</strong>：在驾驶场景，<strong>简洁（Conciseness）</strong> 是最高指标。多余的语气词增加了“听觉占用时间”，挤占了 DA 发出“前方碰撞预警”的通道。</li>
+<li><strong>对策</strong>：驾驶模式下，CA 必须切换到 <strong>Brief Mode（简报模式）</strong>。</li>
+</ul>
+<h3 id="4">4. 忽略了“不可行区域”</h3>
+<ul>
+<li><strong>误区</strong>：规划层给出了一个数学上完美的轨迹，要求横向加速度达到 0.5g。</li>
+<li><strong>现实</strong>：当前路面湿滑，轮胎最大附着力只有 0.3g。车辆发生侧滑。</li>
+<li><strong>对策</strong>：控制指标必须包含<strong>环境约束估计</strong>。DA 必须实时估算路面附着系数，并将其作为硬约束传递给规划层。</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter3.html" class="nav-link prev">← 第 3 章：反馈与稳定性 (Feedback and Stability)</a><a href="chapter5.html" class="nav-link next">第 5 章：经典控制器与工程整定 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

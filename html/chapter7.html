@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 7 章：状态空间与现代控制</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：工程控制论的视角与边界</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：建模与抽象 (Modeling and Abstraction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：反馈与稳定性 (Feedback and Stability)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：经典控制器与工程整定</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：状态空间与现代控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：估计、观测与滤波</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：系统辨识与模型校准 (System Identification & Calibration)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：最优控制与模型预测控制 (MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 12 章：网络化、分布式与多主体控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 13 章：人在回路与组织控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章：安全、可靠与工程治理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章：控制系统工程落地全流程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="7">第 7 章：状态空间与现代控制</h1>
+<h2 id="1">1. 开篇段落</h2>
+<p>在第 1-6 章中，我们主要利用传递函数和频域方法解决问题。这种方法对于单输入单输出（SISO）系统非常有效，比如控制一个电机的转速。然而，当你面对一台智能汽车时，情况变了：打方向盘不仅改变航向，还会引起侧倾；踩刹车不仅减速，还会改变轮胎的侧向抓地力（导致转向特性改变）。</p>
+<p>这就是<strong>多变量（MIMO）、强耦合</strong>系统的世界。</p>
+<p>本章标志着我们从“经典控制”跨入“现代控制”。核心转变在于：<strong>不再把系统看作一个黑盒（只关心输入输出），而是看作一个透明的白盒（关心内部状态）</strong>。我们将建立 $\dot{x} = Ax + Bu$ 的思维框架，这不仅是数学表达的转换，更是一种系统架构观的升级——它迫使工程师在设计之初就明确定义：系统到底有哪些“记忆”？哪些是可改变的？哪些是可观测的？</p>
+<p><strong>学习目标</strong>：</p>
+<ul>
+<li><strong>深度理解矩阵物理含义</strong>：$A$ 矩阵代表了系统的“惯性与性格”，$B$ 矩阵代表了你的“权力边界”。</li>
+<li><strong>工程版的可控/可观</strong>：不是求秩（Rank），而是判断传感器布局是否合理、执行器是否在关键时刻有力。</li>
+<li><strong>LQR 调参实战</strong>：如何像经济学家一样，通过“定价”（Q/R 矩阵）来平衡性能与算力/能耗。</li>
+<li><strong>CDI 融合建模</strong>：学会把 DA 的<strong>微分方程状态</strong>（如速度、偏航角）与 CA 的<strong>离散逻辑状态</strong>（如对话槽位、用户意图）放在同一个架构视图下进行管理。</li>
+</ul>
+<hr />
+<h2 id="2">2. 文字论述</h2>
+<h3 id="71">7.1 状态空间的工程意义：显式化“内部记忆”</h3>
+<p>经典控制的 PID 只有三个参数，它不关心系统内部发生了什么，只根据误差反向修补。而状态空间方法认为：<strong>如果你知道系统的当前状态（State）和未来的输入（Input），你就能完全预测未来。</strong></p>
+<p>状态（$x$）是系统能量或信息的最小完备集合。</p>
+<h4 id="_1">数学模型的物理映射</h4>
+<p>最标准的线性时不变（LTI）系统表达如下：</p>
+<p>$$
+\begin{cases}
+\dot{x}(t) = Ax(t) + Bu(t) &amp; \text{(状态方程：系统内部怎么变)} \\
+y(t) = Cx(t) + Du(t) &amp; \text{(输出方程：传感器能读到什么)}
+\end{cases}
+$$</p>
+<ul>
+<li><strong>$x$ (状态向量)</strong>：系统的“内景”。对于 DA 是 <code>[位置, 速度, 加速度]</code>；对于 CA 是 <code>[当前意图, 槽位状态, 上下文长度]</code>。</li>
+<li><strong>$A$ (系统矩阵/动态矩阵)</strong>：决定了系统在没有外力时的自然演化。特征值实部决定收敛快慢（阻尼），虚部决定振荡频率（刚度）。<strong>$A$ 矩阵坏了，系统本质就是不稳的。</strong></li>
+<li><strong>$B$ (输入矩阵)</strong>：决定了控制量 $u$ 能多大程度上改变状态 $x$。这是执行器的效能系数。</li>
+<li><strong>$C$ (输出矩阵)</strong>：决定了我们能看到多少真相。它是状态空间的投影。</li>
+<li><strong>$D$ (前馈矩阵)</strong>：输入直接影响输出。在物理系统中通常为 0（因为有惯性，输入不能瞬间改变位置），但在软件逻辑或 CA 系统中常见（输入直接触发回复）。</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="w">      </span><span class="err">扰动</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="p">(</span><span class="err">风阻</span><span class="o">/</span><span class="err">路面</span><span class="p">)</span><span class="w">      </span><span class="err">测量噪声</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="err">传感器抖动</span><span class="p">)</span>
+<span class="w">         </span><span class="o">|</span><span class="w">                       </span><span class="o">|</span>
+<span class="w">         </span><span class="n">v</span><span class="w">                       </span><span class="n">v</span>
+<span class="n">u</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="p">(</span><span class="o">+</span><span class="p">)</span><span class="w"> </span><span class="o">--</span><span class="p">.</span><span class="w">    </span><span class="p">.</span><span class="o">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="o">+</span><span class="p">)</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="err">输入</span><span class="w">    </span><span class="err">执行效能</span><span class="w">     </span><span class="o">^</span><span class="w">    </span><span class="o">|</span><span class="w">    </span><span class="o">|</span><span class="w">   </span><span class="o">^</span><span class="w">      </span><span class="err">传感器读数</span>
+<span class="w">                   </span><span class="o">|</span><span class="w">    </span><span class="n">v</span><span class="w">    </span><span class="o">|</span><span class="w">   </span><span class="o">|</span>
+<span class="w">                 </span><span class="p">[</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">积分</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="p">]</span>
+<span class="w">               </span><span class="err">系统惯性</span><span class="w">   </span><span class="n">x</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w">  </span><span class="err">传感器投影</span>
+</code></pre></div>
+
+<h3 id="72">7.2 可控性与可观性：工程可行性的判据</h3>
+<p>在教科书里，这两个概念是数学秩的计算。在工程现场，它们是<strong>硬件选型与传感器布局的根本依据</strong>。</p>
+<h4 id="controllability">可控性 (Controllability)：你的手够得着吗？</h4>
+<p><strong>定义</strong>：能否在有限时间内，用允许范围内的输入 $u$，把系统从状态 $x_0$ 推到 $x_{target}$？</p>
+<ul>
+<li><strong>工程陷阱</strong>：数学上可控 $\neq$ 工程上可控。</li>
+<li><strong>CDI 案例</strong>：车辆高速发生“甩尾”（状态 $x$ 进入非线性区），此时轮胎侧向力饱和。虽然 $B$ 矩阵数学上还在，但物理上执行器已失效（Input Saturation）。此时系统实际上是<strong>局部不可控</strong>的。<ul>
+<li><em>推论</em>：必须设计“安全包络（Safety Envelope）”，在系统接近不可控边界时，DA 必须强制降级或刹车。</li>
+</ul>
+</li>
+</ul>
+<h4 id="observability">可观性 (Observability)：你的眼看得清吗？</h4>
+<p><strong>定义</strong>：仅通过一段时间的输出 $y$，能否反推出初始状态 $x_0$？</p>
+<ul>
+<li><strong>工程意义</strong>：决定了你是否需要“观测器”或“软测量”。</li>
+<li><strong>CDI 案例</strong>：CA 系统中，用户说“把它关掉”。<ul>
+<li>输出 $y$ = "把它关掉"。</li>
+<li>如果系统不记录“上一轮对话状态”（$x_{prev}$），你就不知道“它”指代的是音乐、车窗还是导航。此时，意图状态是<strong>不可观</strong>的。</li>
+<li><em>推论</em>：CA 必须维护显式的 DST（对话状态追踪），否则无法形成闭环控制。</li>
+</ul>
+</li>
+</ul>
+<h3 id="73">7.3 极点配置与全状态反馈</h3>
+<p>现代控制最犀利的武器是<strong>全状态反馈（Full State Feedback）</strong>：
+$$ u = -Kx $$
+这意味着：我不只看误差，我盯着每一个内部细节来做决策。</p>
+<p>通过选择 $K$，我们可以任意移动闭环系统 $(A-BK)$ 的极点（特征值）。</p>
+<ul>
+<li>极点移向左半平面深处 $\rightarrow$ 响应变快，但需要巨大的控制能量（$u$ 会很大），容易让执行器饱和。</li>
+<li>极点靠近虚轴 $\rightarrow$ 响应变慢，但柔和、省能。</li>
+</ul>
+<h3 id="74-lqr">7.4 最优线性反馈 (LQR)：用代价函数做权衡</h3>
+<p>手动配置 10 个极点几乎是不可能的。工程师更喜欢用<strong>“代价（Cost）”</strong>来描述问题。我们定义一个性能指标 $J$：
+$$ J = \int_{0}^{\infty} (x^T Q x + u^T R u) dt $$
+这就是 <strong>LQR (Linear Quadratic Regulator)</strong> 的核心。</p>
+<ul>
+<li><strong>$x^T Q x$</strong>：代表<strong>“误差的代价”</strong>。你多希望能快速回到零点？</li>
+<li><strong>$u^T R u$</strong>：代表<strong>“控制的代价”</strong>。你多心疼油耗/电量/算力？或者是为了避免乘客晕车？</li>
+</ul>
+<h4 id="lqr-rule-of-thumb">LQR 调参的工程直觉（Rule-of-Thumb）</h4>
+<p>LQR 只有两个旋钮：$Q$ 和 $R$。</p>
+<ol>
+<li><strong>$Q$ (State Penalty)</strong>：<ul>
+<li>$Q$ 越大，系统越“急躁”。它容不得半点偏差，会拼命修正。</li>
+<li>对角线元素 $Q_{ii}$ 对应第 $i$ 个状态。如果你特别在乎“横向误差”而不太在乎“航向角误差”，就把横向误差对应的 $Q_{ii}$ 设得很大。</li>
+</ul>
+</li>
+<li><strong>$R$ (Control Penalty)</strong>：<ul>
+<li>$R$ 越大，系统越“吝啬/佛系”。它不愿意动用执行器，动作幅度小，变化平滑。</li>
+<li><strong>DA 场景</strong>：为了舒适性，我们会调大方向盘转角的 $R$ 值，防止车子画龙。</li>
+<li><strong>CA 场景</strong>：如果把“打断用户”看作一种昂贵的 $u$，那么 $R$ 应该设得很大，只有在 $x$（风险状态）极高时，才允许产生打断动作。</li>
+</ul>
+</li>
+</ol>
+<h3 id="75">7.5 引入积分：消除稳态误差</h3>
+<p>标准的 $u = -Kx$ 类似于 PD 控制（只有比例和微分作用），对于恒定扰动（如侧风、路面倾斜）会有稳态误差。</p>
+<p><strong>工程解法：增广状态向量</strong>
+我们人为捏造一个新状态 $x_{int}$：
+$$ \dot{x}_{int} = r - y = \text{目标} - \text{实际值} $$
+将这个新状态拼接到原状态向量中：$x_{new} = [x, x_{int}]^T$。
+对这个增广系统做 LQR 设计，就能得到具有积分特性的控制器 $K_{new} = [K_p, K_I]$，既稳又准。</p>
+<h3 id="76-mimo">7.6 MIMO 系统的解耦与耦合</h3>
+<ul>
+<li><strong>解耦 (Decoupling)</strong>：试图把多变量系统拆成几个独立的 SISO 系统。这在低速、弱耦合时有效。</li>
+<li><strong>拥抱耦合</strong>：状态空间法的优势在于它不害怕耦合。<ul>
+<li>在车辆高速转向时，侧向力会引起减速（纵向耦合）。如果用 PID 分别控制，两个环路会打架。</li>
+<li>用 MIMO 状态空间控制，矩阵运算会自动考虑这种相互影响：为了保持速度，系统在转向的同时会自动补油门。这是数学模型天然带来的协调性。</li>
+</ul>
+</li>
+</ul>
+<h3 id="77">7.7 结构约束</h3>
+<p>工程中不能随意设计 $K$。</p>
+<ul>
+<li><strong>物理约束</strong>：$|u| \le u_{max}$。LQR 算出的 $u$ 必须经过限幅（Saturation）。限幅会破坏线性特性，可能导致积分饱和（Windup），需要抗饱和设计。</li>
+<li><strong>结构约束</strong>：有些状态反馈是做不到的。例如，为了安全，DA 的某些底层控制回路（如 ESP）不允许被上层规控直接旁路或修改参数。</li>
+</ul>
+<h3 id="78">7.8 实施与验收</h3>
+<ul>
+<li><strong>离散化</strong>：计算机只能处理离散信号。必须将连续模型 $(A, B)$ 离散化为 $(A_d, B_d)$。采样时间 $T_s$ 的选择至关重要（见第2章）。</li>
+<li><strong>增益调度 (Gain Scheduling)</strong>：对于非线性车辆，不同车速下的 $A$ 矩阵是不同的。通常在不同车速点设计多组 LQR 参数 $K(v)$，运行时查表插值。</li>
+</ul>
+<hr />
+<h2 id="3">3. 本章小结</h2>
+<ol>
+<li><strong>状态空间是现代控制的通用语言</strong>：它用矩阵 $A, B, C, D$ 描述了多变量系统的内部机理。</li>
+<li><strong>$u = -Kx$ 依赖于全状态可知</strong>：如果测不到，就得估（观测器）；如果估不准，控制就会乱。</li>
+<li><strong>LQR 将调参变成了“定价游戏”</strong>：通过调整 $Q$（误差容忍度）和 $R$（动作成本），在性能与代价之间寻找最优解。</li>
+<li><strong>积分作用需要增广状态</strong>：不要指望基本的 $u=-Kx$ 能消除静差，必须手动把误差积分加入状态向量。</li>
+<li><strong>CDI 系统是混合状态系统</strong>：既包含物理连续状态（DA），也包含逻辑离散状态（CA），接口设计需关注状态的语义对齐。</li>
+</ol>
+<hr />
+<h2 id="4">4. 练习题</h2>
+<h3 id="50">基础题 (50%)</h3>
+<ol>
+<li>
+<p><strong>矩阵维度直觉</strong>：
+    一个系统有 6 个状态（位置、速度等），2 个输入（油门、方向盘），4 个传感器输出。
+    请问：</p>
+<ul>
+<li>系统矩阵 $A$ 的维度是多少？</li>
+<li>反馈增益矩阵 $K$ 的维度是多少？</li>
+<li>如果在代码中声明 $K$ 矩阵，需要多少个 float 变量？<blockquote>
+<p><em>Hint: $u = -Kx$，根据矩阵乘法规则 $(m \times 1) = (m \times n) \cdot (n \times 1)$。</em></p>
+</blockquote>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>LQR 权重调整</strong>：
+    你在调试 DA 的车道保持功能，发现车辆在直道上行驶时，方向盘左右抖动（画龙）太频繁，虽然误差很小，但乘客感觉不适。
+    你应该：
+    A. 增大 $Q$ 矩阵中对应横向误差的元素。
+    B. 增大 $R$ 矩阵中对应方向盘输入的元素。
+    &gt; <em>Hint: 抖动意味着控制能量 $u$ 变化太快、太大。你希望系统更“懒”一点。</em></p>
+</li>
+<li>
+<p><strong>可观性判断</strong>：
+    假设 CA 系统只记录了用户的最后一句话（$y_k$），而没有记录之前的对话历史。用户说：“不，是另一个”。
+    请问此时用户的意图状态是可观的吗？为什么？
+    &gt; <em>Hint: 观测 $y$ 能否唯一确定内部状态 $x$？“另一个”指代什么？</em></p>
+</li>
+</ol>
+<h3 id="50_1">挑战题 (50%)</h3>
+<ol start="4">
+<li>
+<p><strong>增广状态建模</strong>：
+    设计一个用于“自适应巡航（ACC）”的纵向控制器。
+    目标：跟踪前车速度 $v_{lead}$，并保持车距 $d_{des} = v \cdot \tau + d_0$。
+    请列出你的状态向量 $x$。为了消除稳态下的距离误差，你需要增加什么状态？写出新的增广状态向量。
+    &gt; <em>Hint: 基础状态可能包括 [本车速度, 本车位置, 前车速度, 前车位置]。增广状态通常是 [距离误差的积分]。</em></p>
+</li>
+<li>
+<p><strong>CDI 联合状态空间设计</strong>：
+    构造一个简化的“驾舱联合状态向量” $x_{joint}$，用于处理“疲劳驾驶干预”场景。
+    包含以下维度：</p>
+<ul>
+<li>DA 物理状态：车道偏离程度 (0-1)</li>
+<li>DA 生理状态：驾驶员眼皮闭合度 (0-1)</li>
+<li>CA 交互状态：当前警报等级 (Level 0-3)
+请描述当 <code>眼皮闭合度 &gt; 0.8</code> 且 <code>车道偏离 &gt; 0.5</code> 时，理想的控制输入 $u_{CA}$ (语音/警报) 和 $u_{DA}$ (接管/刹车) 应该如何变化？尝试用“状态反馈”的语言描述（如：$u$ 与 $x$ 的某种正比关系）。<blockquote>
+<p><em>Hint: 这是一个非线性开关逻辑，但在局部可以看作高增益反馈。</em></p>
+</blockquote>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>不可控的工程应对</strong>：
+    当车辆在冰面上发生严重侧滑（Side Slip Angle $\beta$ 很大），此时前轮转角 $\delta$ 对横摆角速度 $\dot{\psi}$ 的控制权（$B$ 矩阵元素）几乎降为 0。
+    从现代控制角度，这时候应该做什么？（提示：涉及改变控制目标或改变 $A$ 矩阵）。
+    &gt; <em>Hint: 当常规执行器失效，通常通过差动制动（ESP）来产生新的力矩，这相当于动态切换了 $B$ 矩阵。</em></p>
+</li>
+</ol>
+<hr />
+<h2 id="5-gotchas">5. 常见陷阱与错误 (Gotchas)</h2>
+<ul>
+<li>
+<p><strong>Gotcha 1：只调 $Q$ 不调 $R$，导致控制量爆炸。</strong></p>
+<ul>
+<li><em>现象</em>：仿真里跟踪效果极好，误差几乎为零。但在真车上，执行器疯狂打摆子，甚至烧坏电机。</li>
+<li><em>原因</em>：$R$ 太小，数学上允许使用无限大的能量去消除微小的误差。</li>
+<li><em>修正</em>：始终从较大的 $R$ 开始调试，先保稳，再求快。</li>
+</ul>
+</li>
+<li>
+<p><strong>Gotcha 2：忽略采样时间 $T_s$ 对 $A, B$ 的影响。</strong></p>
+<ul>
+<li><em>现象</em>：按连续时间设计的 $K$，直接用在 100ms 周期的 CA 决策循环里，系统震荡。</li>
+<li><em>原因</em>：采样周期越长，离散化后的相位滞后越严重，稳定域越小。</li>
+<li><em>修正</em>：必须使用 <code>c2d</code> (Continuous to Discrete) 方法转换模型，或者在设计时就考虑数字延迟。</li>
+</ul>
+</li>
+<li>
+<p><strong>Gotcha 3：DA 与 CA 的状态不同步。</strong></p>
+<ul>
+<li><em>现象</em>：DA 已经退出了自动驾驶（状态变了），CA 还在播报“系统正在自动驾驶中”。</li>
+<li><em>原因</em>：状态更新的频率不同（DA 100Hz, CA 事件驱动）。</li>
+<li><em>修正</em>：设计<strong>状态心跳包</strong>或<strong>锁存机制</strong>，确保 CA 读取的状态在当前时间窗口内是有效的。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="6-cdi-ai">6. CDI 专题：分层 AI 系统下的状态空间</h2>
+<h3 id="79-da">7.9 DA 的多模块耦合：从解耦到协同</h3>
+<p>在传统汽车工程中，横向（LKA）和纵向（ACC）是两组独立的人马开发的，互不干涉。但在 L2+ 和 L3 级自动驾驶中，这种解耦架构是瓶颈。</p>
+<ul>
+<li>
+<p><strong>耦合场景</strong>：高速过大曲率弯道。</p>
+<ul>
+<li>如果不减速（纵向不动），横向加速度可能超出轮胎极限，导致横向失控。</li>
+<li><strong>现代控制解法</strong>：建立<strong>动力学耦合模型</strong>。
+$$ \dot{x} = A(v_x) x + B u $$
+其中系统矩阵 $A$ 是纵向速度 $v_x$ 的函数。这意味着控制器增益 $K$ 必须随速度动态调整（Gain Scheduling）。</li>
+</ul>
+</li>
+<li>
+<p><strong>状态定义推荐</strong>：
+$$ x_{DA} = [y_{err}, \dot{y}_{err}, \psi_{err}, \dot{\psi}_{err}, v_x, a_x]^T $$
+(横向误差、横向误差率、航向误差、横摆角速度误差、纵向速度、纵向加速度)</p>
+</li>
+</ul>
+<h3 id="710-ca-llm">7.10 CA 的对话状态机：LLM 的“状态空间化”</h3>
+<p>大语言模型（LLM）本身是概率性的、无状态的生成器。要让它进入“工程控制论”的管辖范围，必须给它套上一个<strong>确定性的状态外壳</strong>。</p>
+<p>我们可以把 CA 定义为一个离散事件动态系统 (DEDS)：
+$$ x_{k+1} = f(x_k, u_{user}, u_{DA}) $$</p>
+<ul>
+<li><strong>$x_{CA}$ (Dialogue State)</strong>：必须是结构化的 JSON，而非自然语言历史。<ul>
+<li><code>Intent</code>: 意图分类 (Navi, Music, Chat, Control)</li>
+<li><code>Slots</code>: 关键参数 (Destination, SongName)</li>
+<li><code>Status</code>: 交互状态 (Listening, Thinking, Speaking, Confirming)</li>
+<li><code>ContextWindow</code>: 关键历史摘要</li>
+</ul>
+</li>
+<li><strong>$f(\cdot)$ (状态转移函数)</strong>：<ul>
+<li>这通常是一个混合系统：简单的跳转由规则（Rule-based）决定，复杂的意图识别由 LLM 决定。</li>
+<li><strong>关键约束</strong>：状态转移必须收敛。不能出现用户一直在纠正，系统一直在“抱歉我没听清”的死循环（Limit Cycle）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="711-da-leftrightarrow-ca">7.11 DA $\leftrightarrow$ CA 的联合状态与仲裁</h3>
+<p>这是 CDI 的核心深水区。我们要控制的是<strong>两个异构闭环的交互</strong>。</p>
+<ul>
+<li>
+<p><strong>联合状态向量 $X_{Joint}$</strong>：
+$$ X_{Joint} = \begin{bmatrix} x_{DA_Risk} \\ x_{CA_Priority} \\ x_{User_Load} \end{bmatrix} $$</p>
+</li>
+<li>
+<p><strong>仲裁控制器 (The Arbitrator)</strong>：
+    这是一个逻辑矩阵，决定谁拥有当前的“总线控制权”。</p>
+<p><strong>场景：变道时的冲突管理</strong></p>
+<ol>
+<li><strong>DA 状态</strong>：<code>x_DA = LaneChanging</code> (变道执行中，持续 3秒)。</li>
+<li><strong>CA 输入</strong>：<code>u_CA = IncomingCall</code> (来电)。</li>
+<li><strong>经典错误</strong>：直接弹窗盖住导航，或铃声掩盖盲区警报音。</li>
+<li><strong>状态空间解法</strong>：<ul>
+<li>定义代价函数 $J$。在 <code>LaneChanging</code> 状态下，驾驶员注意力分散的惩罚权重 $Q_{att}$ 极高。</li>
+<li>最优控制策略 $u^*$：暂时压制来电铃声（或转为仪表盘小图标），待 $x_{DA}$ 变回 <code>LaneKeeping</code> 后，再释放 CA 的通知事件。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<p><strong>CDI Rule-of-Thumb</strong>：</p>
+<ul>
+<li><strong>不要让 CA 直接读 DA 的原始传感器数据</strong>。DA 应该输出处理过的<strong>语义状态</strong>（如“左侧有车”、“正在变道”、“传感器被遮挡”）。</li>
+<li><strong>状态对齐是第一要务</strong>。如果 DA 的时钟是 10ms 一跳，CA 的时钟是 500ms 一跳，必须引入<strong>时间戳对齐</strong>和<strong>状态插值</strong>，否则 CA 会基于“过去的车辆状态”给用户提供“现在的建议”，这是极度危险的。</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter6.html" class="nav-link prev">← 第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</a><a href="chapter8.html" class="nav-link next">第 8 章：估计、观测与滤波 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

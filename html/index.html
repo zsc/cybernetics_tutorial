@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item active" >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：工程控制论的视角与边界</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：建模与抽象 (Modeling and Abstraction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：反馈与稳定性 (Feedback and Stability)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：经典控制器与工程整定</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：状态空间与现代控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：估计、观测与滤波</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：系统辨识与模型校准 (System Identification & Calibration)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：最优控制与模型预测控制 (MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 12 章：网络化、分布式与多主体控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 13 章：人在回路与组织控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章：安全、可靠与工程治理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章：控制系统工程落地全流程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="cdi">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</h1>
+<blockquote>
+<p>本书以“工程控制论”为主线：把<strong>系统</strong>、<strong>信息</strong>、<strong>反馈</strong>、<strong>不确定性</strong>、<strong>约束</strong>与<strong>治理</strong>统一在一个可落地的工程框架中。
+增补版将贯穿一个典型场景：<strong>CDI 车内分层 AI 系统</strong>——</p>
+<ul>
+<li><strong>Driving Assistant（驾驶助手，简称 DA）</strong>：安全关键、实时闭环的“微操作”（感知融合/规控/控制/故障降级等），强调<strong>确定性</strong>与<strong>可验证性</strong>。</li>
+<li><strong>Cockpit Assistant（座舱助手，简称 CA）</strong>：语音/多模态交互、推理决策、工具调用、本地受限知识检索；把复杂信息“过滤/整理”后呈现；必要时升级到<strong>用户确认</strong>以降低驾驶认知负担。
+  系统强调 <strong>Edge 端部署</strong>（尽量不依赖云）、<strong>语音到语音</strong>自然交互链路，并在算力/存储受限条件下避免过度复杂架构（如大规模 MoE 动态路由），优先采用<strong>可控、可部署、可度量</strong>的方案。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="_1">文件结构</h2>
+<ul>
+<li><code>index.md</code>（你正在阅读）</li>
+<li><code>chapter1.md</code> … <code>chapter16.md</code></li>
+</ul>
+<p>每章固定包含：</p>
+<ul>
+<li>本章问题清单：你要解决什么“工程问题”</li>
+<li>概念与方法：足够用的原理，不追求证明</li>
+<li>工程化落地：约束、噪声、延迟、饱和、调试、运维</li>
+<li><strong>Rule-of-thumb：经验法则速记</strong></li>
+<li>Checklist：上线/验收/复盘清单</li>
+<li><strong>CDI 专题</strong>：本章后几节聚焦 DA/CA 的闭环与联动</li>
+</ul>
+<hr />
+<h2 id="cdi_1">CDI 的三条闭环（贯穿全书）</h2>
+<ul>
+<li><strong>驾驶控制回路（DA）</strong>：环境/自车状态 → 感知融合/状态估计 → 规划/控制 → 执行器 → 新状态（强调实时性、稳定性、可验证性）</li>
+<li><strong>舱内语言回路（CA）</strong>：语音输入 → 识别/理解 → 对话状态/推理 → 工具/本地检索 → 生成 → 语音输出 → 用户反应（强调低认知负担、可恢复、可度量）</li>
+<li><strong>驾舱协同回路（DA↔CA）</strong>：DA 输出事件/约束/风险 → CA 做信息过滤与交互 → 用户意图/确认 → CA 形成可执行请求 → DA 接收并按安全策略仲裁执行（强调权限边界、时序一致、降级与审计）</li>
+</ul>
+<hr />
+<h2 id="_2">建议阅读路线</h2>
+<ul>
+<li><strong>CDI 落地优先（能上车、能验收、能运维）</strong>：第 1 → 15 → 14 → 3 → 5 → 8 → 13 → 16</li>
+<li><strong>DA（安全关键闭环）主线</strong>：第 2 → 3 → 4 → 5/6 → 8 → 10 → 11 → 14 → 15</li>
+<li><strong>CA（语言回路与决策）主线</strong>：第 1 → 4 → 8 → 13 → 15 → 16</li>
+<li><strong>驾舱联动（跨层协同与分布式）主线</strong>：第 12 → 10 → 14 → 15 → 16</li>
+</ul>
+<hr />
+<h2 id="section-cdi">章节总览（含详细 Section 列表｜每章末尾为 CDI 专题）</h2>
+<h3 id="1"><a href="chapter1.html">第 1 章：工程控制论的视角与边界</a></h3>
+<p><strong>目标</strong>：建立统一语言：系统是什么、控制要对什么负责、成功如何定义。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>1.1 工程控制论在解决什么问题：从“可控”到“可运营”</li>
+<li>1.2 系统边界：把什么纳入、把什么当扰动</li>
+<li>1.3 变量分类：输入/输出/状态/扰动/噪声/约束</li>
+<li>1.4 反馈的三种角色：稳定、抗扰、追踪</li>
+<li>1.5 控制 vs 优化 vs 规划：什么时候该用哪一类</li>
+<li>1.6 指标的工程化：KPI、SLA、风险阈值与验收条件</li>
+<li>1.7 失效模式视角：最常见的“控制失败”长什么样</li>
+<li>
+<p>1.8 全书的“闭环工作法”：需求 → 设计 → 验证 → 运行 → 复盘
+  <strong>CDI 专题 Sections（本章后几节）</strong></p>
+</li>
+<li>
+<p>1.9 CDI 分层职责：DA 的确定性闭环 vs CA 的交互与推理闭环</p>
+</li>
+<li>1.10 三条回路如何耦合：控制回路、语言回路、协同回路的接口边界</li>
+<li>1.11 何为“必要时升级用户确认”：将驾驶注意力视为稀缺资源</li>
+<li>1.12 验收口径分层：安全关键指标（DA）与体验关键指标（CA）的分离与联立</li>
+</ul>
+<p><strong>Rule-of-thumb（本章预览）</strong></p>
+<ul>
+<li>先把“系统边界 + 成功指标”写清楚，再谈算法与控制器。</li>
+<li><strong>CDI</strong>：先定清 DA/CA 的权责与仲裁规则，再谈“更聪明的模型”。</li>
+</ul>
+<hr />
+<h3 id="2"><a href="chapter2.html">第 2 章：建模与抽象</a></h3>
+<p><strong>目标</strong>：把真实对象变成可用模型，并知道模型哪里会错。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>2.1 建模的目的：不是“真”，而是“可用、可验证、可维护”</li>
+<li>2.2 从物理到数学：守恒关系、等效电路、简化假设</li>
+<li>2.3 状态空间直觉：状态为什么比输入输出更“工程”</li>
+<li>2.4 线性化与工作点：什么时候“局部线性”足够</li>
+<li>2.5 采样与离散化：采样周期如何影响可控性与噪声</li>
+<li>2.6 延迟与死区：最容易被忽略、最常导致翻车</li>
+<li>2.7 扰动与噪声：它们不是“误差”，而是系统的一部分</li>
+<li>2.8 不确定性建模：参数漂移、未建模动态、负载变化</li>
+<li>
+<p>2.9 模型验证：残差、对比实验、可解释性检查
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>2.10 DA 的“实时闭环模型”：感知融合→规控→执行链路的延迟/抖动预算</p>
+</li>
+<li>2.11 CA 的“语言回路模型”：对话状态、置信度、用户意图与纠错路径</li>
+<li>2.12 DA↔CA 接口建模：事件/约束/权限/可执行动作的最小语义集合</li>
+<li>2.13 Edge 资源模型：算力、内存、存储、热约束对架构选择的硬边界</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>工程上“80%正确 + 可迭代”常胜过“99%正确 + 难维护”。</li>
+<li><strong>CDI</strong>：把“端到端延迟预算”和“最坏情况资源占用”写成模型的一部分。</li>
+</ul>
+<hr />
+<h3 id="3"><a href="chapter3.html">第 3 章：反馈与稳定性</a></h3>
+<p><strong>目标</strong>：把“不发散”变成可验证的设计与验收条件。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>3.1 稳定的工程含义：不爆、可恢复、可预期</li>
+<li>3.2 平衡点与局部稳定：你到底在稳哪个工作点</li>
+<li>3.3 线性系统稳定：极点位置与时间常数直觉</li>
+<li>3.4 频域稳定直觉：相位滞后、增益、裕度</li>
+<li>3.5 离散系统稳定：采样带来的“额外相位滞后”</li>
+<li>3.6 饱和与积分饱和：失稳的高频诱因</li>
+<li>3.7 延迟主导问题：为什么“看起来能用”的方案一上线就抖</li>
+<li>
+<p>3.8 稳定性验证与回归：改一个参数，稳定性如何快速复核
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>3.9 DA 稳定性证据链：从仿真/台架到道路回归的分层证明</p>
+</li>
+<li>3.10 CA 语言回路的“对话稳定”：避免反复追问、循环确认与语义振荡</li>
+<li>3.11 驾舱联动的时序稳定：DA 风险事件与 CA 语音输出的抢占、打断与一致性</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>先稳定、后性能；稳定性不清楚时不要急着“调得更快”。</li>
+<li><strong>CDI</strong>：对话也有“振荡”，看到重复确认/重复建议，先按稳定性问题处理。</li>
+</ul>
+<hr />
+<h3 id="4"><a href="chapter4.html">第 4 章：性能指标与权衡</a></h3>
+<p><strong>目标</strong>：把“快、准、稳、耗”落到可以签字验收的指标体系。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>4.1 时间域指标：上升时间、超调、调节时间、稳态误差</li>
+<li>4.2 抗扰指标：扰动进入时的峰值、恢复速度、残余误差</li>
+<li>4.3 频域指标：带宽、共振峰、噪声放大</li>
+<li>4.4 灵敏度的直觉：为什么“一处变好，另一处会变差”</li>
+<li>4.5 约束与安全阈值：把“不能超过”写进设计</li>
+<li>4.6 多目标权衡：如何做指标优先级排序</li>
+<li>4.7 指标到实验：每个指标对应什么测试工况</li>
+<li>
+<p>4.8 指标到监控：上线后怎么持续证明“仍然达标”
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>4.9 DA 指标：安全裕度、控制平顺性、抗扰恢复、P99 延迟与抖动</p>
+</li>
+<li>4.10 CA 指标：端到端语音延迟、一次命中率、纠错成本、确认率与打断处理</li>
+<li>4.11 联动指标：信息过滤收益（降认知负担）、误触发代价、仲裁一致性与可解释日志</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>指标必须能被“测出来”，否则就不是工程指标。</li>
+<li><strong>CDI</strong>：把“用户确认”当作一种昂贵执行器；确认率不是越低越好，而是要在风险下自适应。</li>
+</ul>
+<hr />
+<h3 id="5"><a href="chapter5.html">第 5 章：经典控制器与工程整定</a></h3>
+<p><strong>目标</strong>：把经典方法做“工程化”：可整定、可解释、可交付。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>5.1 经典控制器族谱：P/PI/PD/PID 的角色分工</li>
+<li>5.2 为什么 PID 仍然常胜：结构简单、适配性强</li>
+<li>5.3 整定思路一：从系统响应反推参数（试验驱动）</li>
+<li>5.4 整定思路二：从指标出发的参数选择（指标驱动）</li>
+<li>5.5 抗积分饱和：什么时候必须做，怎么验收</li>
+<li>5.6 设定值处理：给“跟踪”留余地，别让“稳态”拖垮动态</li>
+<li>5.7 前馈与扰动补偿：能不用反馈硬扛就别硬扛</li>
+<li>5.8 串级控制：把快环和慢环分工，降低整体难度</li>
+<li>5.9 上线调试流程：从“保守可用”到“逐步逼近最优”</li>
+<li>
+<p>5.10 常见坑：噪声放大、采样太慢、执行器饱和、测量延迟
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>5.11 DA 控制整定的工程纪律：保守起步、分工回路、变更即回归</p>
+</li>
+<li>5.12 CA 的“策略整定”：澄清/确认/摘要粒度作为可调参数，而非隐性提示词</li>
+<li>5.13 联动的“仲裁控制器”：DA 安全栅栏 + CA 意图请求的准入与降级</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>先做一个“保守能跑”的参数集，再迭代优化；别一上来就追极致。</li>
+<li><strong>CDI</strong>：任何影响 DA 的 CA 行为，都必须有“可回退”的参数开关与明确生效边界。</li>
+</ul>
+<hr />
+<h3 id="6"><a href="chapter6.html">第 6 章：频域方法与环路整形</a></h3>
+<p><strong>目标</strong>：用频域把“稳定/噪声/鲁棒”放到一张图里谈清楚。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>6.1 频域为什么适合工程：看趋势、看裕度、看噪声</li>
+<li>6.2 增益与相位的工程直觉：谁在拖相位、谁在放大噪声</li>
+<li>6.3 带宽选择：快到什么程度才算“值得”</li>
+<li>6.4 共振与结构模态：如何识别与回避</li>
+<li>6.5 环路整形策略：低频要强、高频要收</li>
+<li>6.6 传感器噪声与量化：高频“听得太清楚”也是问题</li>
+<li>6.7 延迟预算：每一毫秒都在吃你的相位</li>
+<li>
+<p>6.8 频域验收：用统一方法做参数变更回归
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>6.9 DA 的“控制带宽 vs 舒适性”：把“平顺”当成高频约束</p>
+</li>
+<li>6.10 CA 的“语音链路噪声整形”：回声、车噪与识别置信度的工程化处理</li>
+<li>6.11 联动事件频率设计：DA 事件发布频率如何避免“信息噪声放大”</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>低频解决误差，高频解决噪声；两者不要互相伤害。</li>
+<li><strong>CDI</strong>：宁可少报关键事件，也不要高频“刷屏式提醒”造成注意力噪声。</li>
+</ul>
+<hr />
+<h3 id="7"><a href="chapter7.html">第 7 章：状态空间与现代控制</a></h3>
+<p><strong>目标</strong>：面对多变量、耦合与约束时，保持结构化与可验证。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>7.1 状态空间的工程意义：把系统“内部记忆”显式化</li>
+<li>7.2 可控与可观：不是数学名词，是工程可实现性</li>
+<li>7.3 极点配置：从目标动态到闭环结构</li>
+<li>7.4 最优线性反馈直觉：用代价函数表达“你在乎什么”</li>
+<li>7.5 引入积分：消除稳态误差但不牺牲稳定</li>
+<li>7.6 多输入多输出：耦合怎么拆、怎么管</li>
+<li>7.7 结构约束：哪些结构必须保留（物理/安全/解释性）</li>
+<li>
+<p>7.8 实施与验收：参数版本化、可回退、可诊断
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>7.9 DA 的多模块耦合：感知融合/规控/控制的状态定义与接口最小化</p>
+</li>
+<li>7.10 CA 的对话状态机：把“上下文”从隐性提示词变成显性状态</li>
+<li>7.11 DA↔CA 的联合状态：风险等级、驾驶任务、用户意图的可观测与可仲裁</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>多变量系统先解决“结构与耦合”，再谈调参。</li>
+<li><strong>CDI</strong>：对话上下文若不可观测，就无法可靠回滚与复现问题。</li>
+</ul>
+<hr />
+<h3 id="8"><a href="chapter8.html">第 8 章：估计、观测与滤波</a></h3>
+<p><strong>目标</strong>：把“看不见的状态”变成可用信息，且知道信息何时不可信。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>8.1 测量误差的类别：噪声、偏置、漂移、离群</li>
+<li>8.2 观测器的直觉：用模型补“看不到”的部分</li>
+<li>8.3 滤波的权衡：响应更快 vs 更平滑</li>
+<li>8.4 多传感器融合：不同频率、不同延迟、不同可靠性</li>
+<li>8.5 延迟与时间对齐：滤波做对齐，控制才有意义</li>
+<li>8.6 离群点处理：把异常当成“信号”而不是“麻烦”</li>
+<li>8.7 可信度输出：不仅给估计值，还要给置信信息</li>
+<li>
+<p>8.8 上线监控：估计误差如何被持续发现与定位
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>8.9 DA 的融合置信度：风险决策必须携带置信与覆盖范围</p>
+</li>
+<li>8.10 CA 的语音置信度闭环：ASR/NLU 置信度如何驱动澄清/确认</li>
+<li>8.11 联动一致性：同一事件在 DA 与 CA 的“语义对齐”与时间对齐</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>先把数据对齐、校准与离群处理做好，再谈“高级滤波”。</li>
+<li><strong>CDI</strong>：对话系统里“置信度”不是日志字段，而是决策输入与验收指标。</li>
+</ul>
+<hr />
+<h3 id="9"><a href="chapter9.html">第 9 章：系统辨识与模型校准</a></h3>
+<p><strong>目标</strong>：让模型为工程负责：能预测、能解释、能更新。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>9.1 辨识要回答什么：参数、结构、时延、噪声</li>
+<li>9.2 试验设计：激励不足会得到“看似合理的错模型”</li>
+<li>9.3 数据质量：采样、同步、饱和、死区、漂移</li>
+<li>9.4 结构选择：简单模型 vs 复杂模型的边界</li>
+<li>9.5 训练与验证：别只看拟合度，要看可迁移</li>
+<li>9.6 残差分析：模型错在哪里、错得像不像</li>
+<li>9.7 在线校准：工况变化与参数漂移怎么接</li>
+<li>
+<p>9.8 变更管理：模型更新如何影响控制与安全
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>9.9 DA：道路/车辆差异引起的参数漂移与再标定触发</p>
+</li>
+<li>9.10 CA：不同口音/噪声场景下的识别误差建模与纠错收益评估</li>
+<li>9.11 联动：把“用户确认”视为观测，如何从确认结果反推系统误差来源</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>试验激励不足时，最危险的不是“拟合差”，而是“拟合太好”。</li>
+<li><strong>CDI</strong>：对话数据的“成功样本”可能掩盖纠错成本；务必建模失败与恢复路径。</li>
+</ul>
+<hr />
+<h3 id="10"><a href="chapter10.html">第 10 章：鲁棒性与不确定性</a></h3>
+<p><strong>目标</strong>：在“模型一定会错”的现实下依然可用、可控、可交付。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>10.1 不确定性地图：参数、延迟、未建模动态、环境变化</li>
+<li>10.2 鲁棒稳定与鲁棒性能：分别在保什么</li>
+<li>10.3 裕度的工程意义：给未来变化留空间</li>
+<li>10.4 最坏情况 vs 统计意义：怎么选取设计哲学</li>
+<li>10.5 压力测试：极端工况、异常传感器、执行器退化</li>
+<li>10.6 冗余与降级：控制系统也要“优雅失败”</li>
+<li>10.7 鲁棒调参与验收：不只看平均效果，要看尾部风险</li>
+<li>
+<p>10.8 运营期的鲁棒：漂移监测与再整定触发条件
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>10.9 DA：传感器遮挡/天气/施工场景的鲁棒策略与降级等级</p>
+</li>
+<li>10.10 CA：离线/弱网假设下的工具与知识受限鲁棒（Edge-first）</li>
+<li>10.11 联动鲁棒：当 CA 误解用户、DA 又检测到风险时，仲裁如何“以安全为先且不扰民”</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>交付时不要只给“最佳表现”，要给“最坏情况下仍可接受”的证据。</li>
+<li><strong>CDI</strong>：把“误解/误触发”当作扰动；设计能吸收它，而不是靠“更聪明”侥幸。</li>
+</ul>
+<hr />
+<h3 id="11"><a href="chapter11.html">第 11 章：最优控制与模型预测控制</a></h3>
+<p><strong>目标</strong>：在约束下做权衡，把“最好”变成可计算、可解释、可实时。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>11.1 为什么需要最优控制：约束是常态，不是例外</li>
+<li>11.2 代价函数设计：把偏好写成数学但别写成玄学</li>
+<li>11.3 约束分类：硬约束、软约束、安全边界</li>
+<li>11.4 预测与滚动：为什么“每一步都重新计划”更稳</li>
+<li>11.5 可行性与退化策略：算不出来时怎么办</li>
+<li>11.6 实时性：算力预算、延迟预算、最坏情况预算</li>
+<li>11.7 调参与验收：从“可行”到“体验好”的路径</li>
+<li>
+<p>11.8 监控与告警：最优控制更需要“可解释的失败信号”
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>11.9 DA：MPC/规划在车辆约束、舒适性与安全裕度下的权衡方式</p>
+</li>
+<li>11.10 CA：“信息呈现优化”作为约束问题：少说但关键、必要时确认、避免长链推理失控</li>
+<li>11.11 Edge 端推理预算：把算力当约束写入策略（而非运行时碰运气）</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>先保证可行与安全，再追求最优；最优方案不等于最可靠方案。</li>
+<li><strong>CDI</strong>：对 CA 的“最优回答”加硬约束：短、可验证、可打断、可回退。</li>
+</ul>
+<hr />
+<h3 id="12"><a href="chapter12.html">第 12 章：网络化、分布式与多主体控制</a></h3>
+<p><strong>目标</strong>：当系统由多个节点组成，控制不仅是算法，更是通信与协同。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>12.1 网络效应：延迟、抖动、丢包如何伤害闭环</li>
+<li>12.2 时间同步：没有一致时间轴，就没有一致控制</li>
+<li>12.3 分布式估计：局部信息如何变成全局判断</li>
+<li>12.4 协同与一致性：目标一致不代表行为一致</li>
+<li>12.5 分层控制：把“快局部”与“慢全局”分开</li>
+<li>12.6 事件触发控制：不是一直发消息，而是“必要时发”</li>
+<li>12.7 异常与攻击面：网络化系统如何做韧性防护</li>
+<li>
+<p>12.8 运营与排障：从网络指标回溯控制性能
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>12.9 车内分布式计算：DA/CA 跨 ECU/SoC 的部署拓扑与通信契约</p>
+</li>
+<li>12.10 事件总线与优先级：安全关键事件抢占、语音播报排队与取消策略</li>
+<li>12.11 时钟与时间戳：让“同一风险事件”在 DA 与 CA 的解释一致</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>网络化闭环里，“延迟预算”与“可观测性”同等重要。</li>
+<li><strong>CDI</strong>：先定义消息语义与时序，再谈模型能力；否则联动只会制造幽灵问题。</li>
+</ul>
+<hr />
+<h3 id="13"><a href="chapter13.html">第 13 章：人在回路与组织控制</a></h3>
+<p><strong>目标</strong>：把操作者、团队、激励与流程也当作控制系统的一部分。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>13.1 人机分工：哪些决策必须让人做，哪些必须自动化</li>
+<li>13.2 界面与告警：告警太多等于没有告警</li>
+<li>13.3 手动接管与退出：切换瞬间往往最危险</li>
+<li>13.4 组织反馈：指标如何塑造行为（以及副作用）</li>
+<li>13.5 事故学习闭环：复盘如何真正改变系统</li>
+<li>13.6 变更管理：参数、模型、策略变更如何避免“引入新风险”</li>
+<li>13.7 训练与演练：把异常当作常态去训练</li>
+<li>
+<p>13.8 韧性工程：承认不可避免的不确定与失败
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>13.9 CA 的“最小打扰原则”：把驾驶注意力视为系统资源进行分配</p>
+</li>
+<li>13.10 确认与澄清的人因设计：何时问、问什么、怎么问才不制造风险</li>
+<li>13.11 信任校准：DA 的风险提示与 CA 的解释如何一致，避免“可信度漂移”</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>把“人”当扰动会失败；把“人”当控制器的一部分才会成功。</li>
+<li><strong>CDI</strong>：把“用户确认”当控制输入通道，必须设计抗误触发与可撤销。</li>
+</ul>
+<hr />
+<h3 id="14"><a href="chapter14.html">第 14 章：安全、可靠与工程治理</a></h3>
+<p><strong>目标</strong>：把不可接受的失败从设计里剔除，并在全生命周期持续证明。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>14.1 风险语言：危害、严重度、暴露度、可探测性</li>
+<li>14.2 失效模式：传感器/执行器/计算/通信/环境</li>
+<li>14.3 冗余策略：热备、冷备、多样性冗余与共因失效</li>
+<li>14.4 安全边界：硬限制、软限制、监测与切断</li>
+<li>14.5 验证与确认：仿真、台架、现场、回归</li>
+<li>14.6 运营期可靠性：退化检测、校准周期、阈值更新</li>
+<li>14.7 责任与审计：谁能改参数、如何追溯、如何回滚</li>
+<li>
+<p>14.8 安全案例写作框架：用证据串起结论
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>14.9 安全关键隔离：DA 与 CA 的算力/权限/故障隔离策略（避免互相拖累）</p>
+</li>
+<li>14.10 可验证性边界：哪些决策必须由 DA 完成、哪些可由 CA 辅助建议</li>
+<li>14.11 审计日志：对话、工具调用、仲裁决策与控制输出的统一追溯链</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>安全不是“更多功能”，而是“更少不可控自由度”。</li>
+<li><strong>CDI</strong>：CA 不能成为“绕过 DA 安全栅栏”的侧门；边界要靠机制，而非约定。</li>
+</ul>
+<hr />
+<h3 id="15"><a href="chapter15.html">第 15 章：控制系统工程落地全流程</a></h3>
+<p><strong>目标</strong>：把控制从“算法”变成“工程交付物”：需求、设计、调试、运维。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>15.1 需求澄清：目标、约束、验收、边界条件</li>
+<li>15.2 架构设计：传感器、执行器、计算链路与接口</li>
+<li>15.3 数据与日志：要能复盘，就要先“可观测”</li>
+<li>15.4 调试策略：从开环到闭环，从保守到优化</li>
+<li>15.5 版本与配置：参数也是产品的一部分</li>
+<li>15.6 上线策略：灰度、回滚、兜底与降级</li>
+<li>15.7 性能漂移管理：触发再整定的规则</li>
+<li>
+<p>15.8 团队协作：控制、软件、硬件、测试、运维的契约
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>15.9 语音到语音端到端链路：延迟预算、打断、重试与静默策略</p>
+</li>
+<li>15.10 DA↔CA 联调方法：事件回放、对话回放、联合仿真与场景回归</li>
+<li>15.11 Edge 部署策略：模型裁剪/量化/缓存、资源隔离与降级开关</li>
+<li>15.12 运营与迭代：用“可度量”的指标驱动小步快跑，而不是堆复杂架构</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>没有“可回滚与可复现”的控制系统，不算可运营系统。</li>
+<li><strong>CDI</strong>：对话策略/模型也必须版本化与回放；否则问题只能靠“感觉”修。</li>
+</ul>
+<hr />
+<h3 id="16"><a href="chapter16.html">第 16 章：模式库、检查表与经验法则速查</a></h3>
+<p><strong>目标</strong>：把方法沉淀成“可复用套路”，减少重复踩坑。
+<strong>通用 Sections</strong></p>
+<ul>
+<li>16.1 常见控制任务模式：跟踪、稳态、抗扰、抑振、限幅</li>
+<li>16.2 常见结构模式：前馈 + 反馈、串级、分层、限幅保护</li>
+<li>16.3 常见故障模式：延迟超预算、饱和、噪声、耦合未管住</li>
+<li>16.4 参数整定通用流程：先稳后快、先保守后激进</li>
+<li>16.5 验收测试模板：工况矩阵、边界测试、回归策略</li>
+<li>16.6 运营监控模板：指标、告警、漂移、触发再整定</li>
+<li>16.7 复盘模板：从现象到根因到改进闭环</li>
+<li>
+<p>16.8 全书术语对照与最小必备概念清单
+  <strong>CDI 专题 Sections</strong></p>
+</li>
+<li>
+<p>16.9 驾舱联动模式库：DA 出事件/约束 → CA 过滤解释 → 必要时确认 → DA 仲裁执行</p>
+</li>
+<li>16.10 语音对话模式库：短确认、渐进披露、风险优先播报、可打断与可撤销</li>
+<li>16.11 降级手册：算力紧张/传感器异常/识别低置信/高风险驾驶工况下的联动策略</li>
+<li>16.12 快速检查表：上车前 30 项（延迟/抢占/日志/回滚/仲裁/安全栅栏）</li>
+</ul>
+<p><strong>Rule-of-thumb</strong></p>
+<ul>
+<li>经验法则要能被“写成测试项”；写不成测试项的经验，多半不可复用。</li>
+<li><strong>CDI</strong>：凡是“联动”能力，必须能离线回放重现；凡是“确认”机制，必须能统计其收益与代价。</li>
+</ul>
+<hr />
+<h2 id="rule-of-thumb-cdi">全书级 Rule-of-thumb 速查（CDI 版总纲）</h2>
+<ul>
+<li><strong>分层分责优先于能力堆叠</strong>：先定义 DA/CA 边界、权限与仲裁，再优化模型效果。</li>
+<li><strong>安全关键路径要确定性</strong>：DA 的实时闭环要可验证、可回归、可解释到“为什么这样做”。</li>
+<li><strong>语言回路也要闭环可控</strong>：CA 的澄清/确认/摘要粒度必须参数化、可度量、可回滚。</li>
+<li><strong>把驾驶注意力当稀缺资源</strong>：确认、播报、提示都是“对用户的控制输入”，要有预算与优先级。</li>
+<li><strong>Edge-first：资源约束是硬约束</strong>：端到端延迟、P99 抖动、内存峰值与热约束必须进入设计与验收。</li>
+<li><strong>避免过度复杂架构</strong>：能用“分层 + 静态路由 + 明确降级”解决的，不用高复杂动态路由来赌稳定性。</li>
+<li><strong>联动必须可追溯</strong>：对话、工具调用、仲裁决策、控制输出要能串成统一证据链。</li>
+<li><strong>上线后才是开始</strong>：漂移监控、触发再整定、复盘闭环缺一不可。</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link next">第 1 章：工程控制论的视角与边界 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

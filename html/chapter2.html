@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 2 章：建模与抽象 (Modeling and Abstraction)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：工程控制论的视角与边界</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：建模与抽象 (Modeling and Abstraction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：反馈与稳定性 (Feedback and Stability)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：经典控制器与工程整定</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：状态空间与现代控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：估计、观测与滤波</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：系统辨识与模型校准 (System Identification & Calibration)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：最优控制与模型预测控制 (MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 12 章：网络化、分布式与多主体控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 13 章：人在回路与组织控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章：安全、可靠与工程治理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章：控制系统工程落地全流程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="2-modeling-and-abstraction">第 2 章：建模与抽象 (Modeling and Abstraction)</h1>
+<blockquote>
+<p><strong>"All models are wrong, but some are useful."</strong> — George Box</p>
+<p>在 CDI（Cockpit-Driving Integration）系统中，建模的本质是<strong>降维</strong>。
+我们无法在控制器中模拟每一个空气分子的撞击（风阻），也无法模拟用户大脑中的每一个神经元（意图）。</p>
+<p>本章的任务，是构建两套可对话的模型：</p>
+<ol>
+<li><strong>DA 模型</strong>：基于物理定律，追求对<strong>能量与运动</strong>的精确描述，服务于安全。</li>
+<li><strong>CA 模型</strong>：基于概率与逻辑，追求对<strong>信息与意图</strong>的结构化描述，服务于体验。</li>
+<li><strong>CDI 接口</strong>：定义两者协作的<strong>数学契约</strong>。</li>
+</ol>
+</blockquote>
+<hr />
+<h2 id="21">2.1 建模的工程目的</h2>
+<p>工程师建模与科学家建模不同。科学家为了“解释现象”，工程师为了“设计控制器”。在 CDI 项目中，我们建立模型的目的非常功利：</p>
+<ol>
+<li><strong>预测（Prediction）</strong>：如果我给方向盘施加 2Nm 的力矩，或者 CA 向用户播放一句“请确认”，系统在 $T$ 秒后的状态会是什么？</li>
+<li><strong>状态重构（State Reconstruction）</strong>：传感器（摄像头、麦克风）只能看到局部。我们需要模型来推断“看不见”的真相（如侧向摩擦系数、用户的真实焦虑程度）。</li>
+<li><strong>可验证性（Verifiability）</strong>：模型必须定义出清晰的输入输出边界，以便编写自动化测试脚本。<ul>
+<li><em>反面教材</em>：一个甚至无法复现“输入A必得输出B”的黑盒系统，是不配谈“控制”的。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="22">2.2 从物理实体到数学描述：三种盒子</h2>
+<p>在 CDI 系统中，我们混合使用三种建模范式：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[ 输入 u(t) ] --------&gt; [ 系统 System ] --------&gt; [ 输出 y(t) ]</span>
+<span class="w">                          </span><span class="na">^     ^</span>
+<span class="w">                          </span><span class="na">|     |</span>
+<span class="w">                 </span><span class="k">[ 状态 x(t) ] [ 噪声 n(t) ]</span>
+</code></pre></div>
+
+<h3 id="1-white-box-da">1. 白盒模型 (White Box) - DA 的基石</h3>
+<p>基于牛顿力学、基尔霍夫定律。结构已知，参数已知（或可测）。</p>
+<ul>
+<li><strong>应用</strong>：车辆纵向动力学（$F_{net} = ma + F_{drag} + F_{slope}$）。</li>
+<li><strong>优点</strong>：物理可解释性强，外推能力强（没跑过的路也能预测）。</li>
+<li><strong>缺点</strong>：过于理想化，忽略了如轮胎磨损、悬架老化等复杂因素。</li>
+</ul>
+<h3 id="2-black-box-ca">2. 黑盒模型 (Black Box) - CA 的核心</h3>
+<p>基于数据统计，通常是神经网络（NN）。结构不可解释，参数（权重）由训练决定。</p>
+<ul>
+<li><strong>应用</strong>：语音识别（ASR）、意图分类（NLU）、端到端自动驾驶（E2E）。</li>
+<li><strong>优点</strong>：能处理难以用公式描述的非结构化数据（音频、图像）。</li>
+<li><strong>缺点</strong>：<strong>不可控</strong>。我们不知道哪个神经元导致了它把“打开车窗”听成了“打开车灯”。</li>
+<li><strong>工程对策</strong>：在黑盒外包裹一层“白盒规则（Guardrails）”进行约束。</li>
+</ul>
+<h3 id="3-gray-box-">3. 灰盒模型 (Gray Box) - 工程主流</h3>
+<p>结构基于物理原理，参数通过数据辨识获得。</p>
+<ul>
+<li><strong>应用</strong>：二自由度车辆模型（结构固定，但侧偏刚度 $C_\alpha$ 需在线估计）；带有 Slots 约束的大模型对话管理。</li>
+</ul>
+<hr />
+<h2 id="23-state-space">2.3 状态空间（State Space）：系统是有记忆的</h2>
+<p><strong>状态（State, $x$）</strong> 是控制论中最核心的概念。它包含了系统对“过去”历史的全部总结。只要知道当前状态 $x(t_0)$ 和未来输入 $u(t)$，就能完全确定未来状态。</p>
+<h3 id="da-x_da">DA 的状态向量 $x_{da}$</h3>
+<p>描述车辆物理存在的最小集合：
+$$ x_{da} = [p_x, p_y, v, \psi, \dot{\psi}, \beta]^T $$</p>
+<ul>
+<li>$p_x, p_y$: 全局坐标</li>
+<li>$v$: 纵向速度</li>
+<li>$\psi$: 航向角</li>
+<li>$\dot{\psi}$: 横摆角速度（Yaw Rate）</li>
+<li>$\beta$: 质心侧偏角</li>
+</ul>
+<h3 id="ca-x_ca">CA 的状态向量 $x_{ca}$</h3>
+<p>描述交互上下文的最小集合：
+$$ x_{ca} = [S_{dialog}, S_{slots}, T_{silence}, N_{turns}]^T $$</p>
+<ul>
+<li>$S_{dialog}$: 对话管理状态（Idle / Listening / IntentAnalysis / Confirming / Speaking）。</li>
+<li>$S_{slots}$: 已填充的槽位表 <code>{"intent": "nav", "dest": "Beijing", "conf": 0.9}</code>。</li>
+<li>$T_{silence}$: 用户静默时长（用于判断是否结束说话）。</li>
+<li>$N_{turns}$: 当前任务已交互轮数（用于触发“人工客服”或“不再追问”的降级）。</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-thumb</strong></p>
+<p><strong>不要用“输入”直接决定“输出”</strong>。
+永远是通过 <strong>输入 + 当前状态 -&gt; 更新状态 -&gt; 产生输出</strong>。</p>
+<ul>
+<li>错误做法：<code>if (voice_cmd == "stop") { brake(); }</code></li>
+<li>正确做法：<code>if (voice_cmd == "stop") { target_speed = 0; mode = EMERGENCY_STOP; }</code> </li>
+<li>理由：状态层是做安全校验、优先级仲裁和去抖动的唯一场所。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="24-operating-points">2.4 线性化与工作点 (Operating Points)</h2>
+<p>DA 和 CA 都是高度非线性的，工程上我们需要将其在<strong>工作点</strong>附近线性化或分段处理。</p>
+<h3 id="da-gain-scheduling">DA 的增益调度 (Gain Scheduling)</h3>
+<p>车辆在 20km/h 和 120km/h 时，对方向盘转角的响应灵敏度完全不同。</p>
+<ul>
+<li><strong>模型簇</strong>：我们不建立一个通用模型，而是建立一组模型 $M_{20}, M_{40}, ... M_{120}$。</li>
+<li><strong>工程实现</strong>：查表法。控制器参数 $K$ 是速度 $v$ 的函数 $K(v)$。</li>
+</ul>
+<h3 id="ca-scenario-slicing">CA 的场景切片 (Scenario Slicing)</h3>
+<p>通用大模型（LLM）难以控制，我们通过 Prompt Engineering 将其“线性化”为特定场景的有限状态机。</p>
+<ul>
+<li><strong>工作点 A：导航设置模式</strong>。状态空间被限制在“地点、路线偏好”维度。</li>
+<li><strong>工作点 B：闲聊模式</strong>。状态空间开放，但控制权（Action Space）被锁定（不能调用车辆控制接口）。</li>
+<li><strong>切换</strong>：通过意图分类器（Gating Network）在不同工作点间硬切换。</li>
+</ul>
+<hr />
+<h2 id="25">2.5 采样、离散化与多速率系统</h2>
+<p>计算机系统本质是离散的。CDI 的难点在于<strong>多速率（Multi-rate）协同</strong>。</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[ DA Loop: 100Hz ] --(Fast)--&gt; [ Shared Memory ] &lt;--(Slow)-- [ CA Loop: ~0.5Hz ]</span>
+<span class="w">     </span><span class="na">| 10ms                          |                         | 2000ms</span>
+<span class="w">     </span><span class="na">v                               v                         v</span>
+<span class="k">[ 车辆物理层 ]                  [ 状态快照 ]               [ 推理与生成 ]</span>
+</code></pre></div>
+
+<ol>
+<li>
+<p><strong>零阶保持 (Zero-Order Hold, ZOH)</strong>：</p>
+<ul>
+<li>CA 发出一个指令“设为 24 度”，这个指令在 CA 下一次发出指令前一直有效。</li>
+<li><strong>风险</strong>：如果 CA 卡死，最后一条指令可能一直保持。</li>
+<li><strong>对策</strong>：所有跨层指令必须带有 <code>TTL</code> (Time-To-Live) 或 <code>Heartbeat</code>。</li>
+</ul>
+</li>
+<li>
+<p><strong>混叠与抖动</strong>：</p>
+<ul>
+<li>DA 无法等待 CA。DA 每 10ms 必须输出一次控制量。</li>
+<li>如果 CA 需要 500ms 才能确认用户的“取消变道”指令，这 500ms 内 DA 已经执行了变道动作的一半。</li>
+<li><strong>模型修正</strong>：在 DA 模型中，必须引入一个<strong>反应延迟 $\tau_{human+ca}$</strong>，并在规划层预留安全余量。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="26">2.6 延迟与死区：工程大敌</h2>
+<p>在数学课本里 $y(t) = u(t)$。在工程里 $y(t) = u(t-\tau) \cdot I(|u|&gt;\delta)$。</p>
+<h3 id="1-pure-time-delay-tau">1. 纯滞后 (Pure Time Delay, $\tau$)</h3>
+<ul>
+<li><strong>来源</strong>：<ul>
+<li>摄像头曝光 + ISP 处理：~30-50ms</li>
+<li>CAN 总线传输：~5-10ms</li>
+<li>语音 VAD + ASR + NLU + TTS：~800ms - 2000ms</li>
+</ul>
+</li>
+<li><strong>建模</strong>：在传递函数中引入 $e^{-\tau s}$。</li>
+<li><strong>后果</strong>：相位滞后（Phase Lag）。相位滞后 180 度时，负反馈变成正反馈，系统震荡（Pilot-Induced Oscillation）。</li>
+<li><strong>CDI 铁律</strong>：<strong>延迟必须显式建模</strong>。DA 规划轨迹时，起跑点不是“当前位置”，而是“当前位置 + 速度 $\times$ 延迟”。</li>
+</ul>
+<h3 id="2-dead-zone-hysteresis">2. 死区 (Dead Zone) 与 滞回 (Hysteresis)</h3>
+<ul>
+<li><strong>现象</strong>：方向盘转动 2 度以内车轮不动；语音置信度 0.6 以下不响应。</li>
+<li><strong>目的</strong>：滤除噪声，防止系统过于敏感（神经过敏）。</li>
+<li><strong>滞回设计</strong>：为了防止在阈值附近反复跳变（Chattering），设置双阈值。<ul>
+<li>进入确认模式阈值：Conf &gt; 0.7</li>
+<li>退出确认模式阈值：Conf &lt; 0.6</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="27">2.7 扰动与噪声：模型的一部分</h2>
+<p>不要把噪声当成“误差”，要把它当成“输入”。</p>
+<ul>
+<li><strong>DA 扰动</strong>：侧风、路面坡度、轮胎抓地力突变。<ul>
+<li>建模：$\dot{x} = Ax + Bu + Bd \cdot d_{ext}$</li>
+</ul>
+</li>
+<li><strong>CA 扰动</strong>：车内背景人声、音乐干扰、网络丢包。<ul>
+<li>建模：信噪比（SNR）作为一个状态变量，影响 ASR 的置信度分布。</li>
+</ul>
+</li>
+<li><strong>观测噪声</strong>：传感器本身的抖动。需要卡尔曼滤波（Kalman Filter）处理。</li>
+</ul>
+<hr />
+<h2 id="28-uncertainty">2.8 不确定性建模 (Uncertainty)</h2>
+<p>我们必须量化“我们不知道什么”。</p>
+<ul>
+<li><strong>参数不确定性</strong>：<ul>
+<li>车重 $m \in [1500, 2000]$ kg。</li>
+<li>用户语速 $\in [2, 8]$ 字/秒。</li>
+</ul>
+</li>
+<li><strong>非结构化不确定性</strong>：<ul>
+<li>未建模的车辆弹性形变。</li>
+<li>LLM 的“幻觉”：模型可能会一本正经地胡说八道。在工程上，我们将“幻觉率”建模为系统的<strong>故障概率 $P_{fail}$</strong>，并据此设计冗余确认机制。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="cdi">CDI 专题：分层架构下的实战建模</h2>
+<h3 id="29-da">2.9 DA 的“实时闭环模型”</h3>
+<p>驾驶助手（DA）的建模核心是<strong>时间预算（Timing Budget）</strong>和<strong>运动学约束</strong>。</p>
+<ol>
+<li><strong>端到端延迟链</strong>：
+$$ T_{total} = T_{cam} + T_{perception} + T_{fusion} + T_{plan} + T_{control} + T_{can} + T_{actuator} $$</li>
+</ol>
+<ul>
+<li>DA 算法必须保证在 $T_{plan}$ 时间窗内（如 20ms）给出解，否则就是“超时故障”。
+2.  <strong>车辆运动学约束</strong>：<ul>
+<li>$|a| \le a_{max}$ (舒适性/物理极限)</li>
+<li>$|\dot{\kappa}| \le \dot{\kappa}_{max}$ (曲率变化率限制，防方向盘猛打)</li>
+<li>这些约束是<strong>硬约束</strong>，写入 MPC（模型预测控制）的求解器中。</li>
+</ul>
+</li>
+</ul>
+<h3 id="210-ca">2.10 CA 的“语言回路模型”</h3>
+<p>座舱助手（CA）被建模为一个<strong>概率有限状态机 (Probabilistic FSM)</strong>。</p>
+<ul>
+<li><strong>输入</strong>：$u_{ca} = \{ \text{Text}, \text{AudioFeature}, \text{TouchEvents} \}$</li>
+<li>
+<p><strong>状态转移</strong>：
+$$ P(S_{t+1} | S_t, u_t) $$
+    不同于 DA 的确定性转移，CA 的转移是概率的。</p>
+<ul>
+<li>如果 $P(\text{Intent=Nav} | \text{"去..."}) = 0.4$，系统不应直接执行，而应转移到 <code>Ask_Clarification</code> 状态。</li>
+<li><strong>输出动作空间</strong>：</li>
+<li><code>Speak(text)</code></li>
+<li><code>Show_Card(data)</code></li>
+<li><code>Call_Vehicle_API(cmd)</code> (这是最危险的输出，必须经过权限校验)</li>
+</ul>
+</li>
+</ul>
+<h3 id="211-da-leftrightarrow-ca">2.11 DA $\leftrightarrow$ CA 接口建模</h3>
+<p>这是 CDI 的灵魂。接口不仅仅是数据传输，更是<strong>语义映射</strong>。</p>
+<ol>
+<li>
+<p><strong>事件 (Event) - DA to CA</strong></p>
+<ul>
+<li>模型：$E = \{ \text{Type}, \text{Level}, \text{TTL}, \text{Payload} \}$</li>
+<li><strong>TTL (Time To Live)</strong>：关键参数。一个“前方有行人”的报警，如果 3 秒后才报出来，不仅无用，反而吓人。模型规定：若 <code>CurrentTime - GenTime &gt; TTL</code>，CA 必须静默丢弃该事件。</li>
+</ul>
+</li>
+<li>
+<p><strong>请求 (Request) - CA to DA</strong></p>
+<ul>
+<li>模型：$R = \{ \text{Intent}, \text{TargetValues}, \text{Urgency}, \text{SourceAuth} \}$</li>
+<li><strong>SourceAuth</strong>：鉴权标记。来自“副驾语音”的变道请求，在模型层直接被 DA 的 <code>SecurityFilter</code> 状态拦截。</li>
+</ul>
+</li>
+<li>
+<p><strong>仲裁 (Arbitration)</strong></p>
+<ul>
+<li>当 DA 处于 <code>Critical</code> 状态（如 AEB 触发），系统进入<strong>安全霸权模式</strong>。</li>
+<li>建模：$u_{speaker} = \text{Switch}(S_{da} \in \text{Critical}, \text{Mute}, u_{tts})$。即物理安全状态直接 override 语音输出。</li>
+</ul>
+</li>
+</ol>
+<h3 id="212-edge">2.12 Edge 资源模型：硬约束</h3>
+<p>在嵌入式端（SoC），算力和内存也是系统状态的一部分。</p>
+<ul>
+<li><strong>算力模型</strong>：$C_{load}(t) = C_{da}(t) + C_{ca}(t) \le 100\%$。<ul>
+<li>DA 优先级最高。</li>
+<li>CA 的模型推理深度 $L$ 是动态可调的：$L \propto (100\% - C_{da}(t))$。</li>
+</ul>
+</li>
+<li><strong>热模型</strong>：$T_{chip}(t)$。温度过高时，首先限制 CA 的 Token 生成速度，其次降低屏幕亮度，最后才会降低 DA 的频率（因为 DA 关乎生命）。</li>
+</ul>
+<hr />
+<h2 id="213">2.13 本章小结</h2>
+<ol>
+<li><strong>建模即降维</strong>：DA 忽略化学反应专注动力学，CA 忽略神经元专注意图槽位。</li>
+<li><strong>状态是核心</strong>：所有控制逻辑必须基于“状态”，而非瞬时“输入”。状态提供了记忆、滤波和去抖能力。</li>
+<li><strong>时间是敌人</strong>：延迟（Latency）和死区（Deadtime）必须在模型中显式表达，否则系统必将震荡。</li>
+<li><strong>CDI 统一视角</strong>：将 DA 视为确定性的快回路，CA 视为概率性的慢回路，通过带有 TTL 和置信度的接口进行异步耦合。</li>
+<li><strong>资源即约束</strong>：在车端，算力、散热、内存带宽都是限制控制策略的物理边界。</li>
+</ol>
+<hr />
+<h2 id="214">2.14 练习题</h2>
+<h3 id="_1">基础题（熟悉概念）</h3>
+<ol>
+<li><strong>状态定义</strong>：设计一个“智能车窗控制器”的状态向量。不仅是开/关，要考虑防夹、初始化等情况。<ul>
+<li><em>Hint: 位置、电机电流、运动方向、校准状态。</em></li>
+</ul>
+</li>
+<li><strong>采样影响</strong>：假设 DA 运行在 10Hz，CA 运行在 0.5Hz。用户喊出“停车”，DA 最快多久能收到指令？最慢多久？<ul>
+<li><em>Hint: 考虑 CA 处理时间 + 跨进程通信 + DA 的采样对齐。</em></li>
+</ul>
+</li>
+<li><strong>工作点线性化</strong>：为什么在低速泊车时，方向盘转角可以很大，而在高速巡航时，微小的转角都会导致剧烈横向运动？请用“侧向加速度增益”概念解释。<ul>
+<li><em>Hint: $a_y \approx v^2 \cdot \delta / L$。</em></li>
+</ul>
+</li>
+</ol>
+<h3 id="cdi_1">挑战题（CDI 场景思考）</h3>
+<ol start="4">
+<li><strong>延迟补偿</strong>：CA 收到 DA 发来的“前方施工”信号时，已经过了 200ms。TTS 合成需要 500ms。如果车速 100km/h，当用户听到声音时，车已经开出多远？这是否还来得及？<ul>
+<li><em>Hint: 计算总延迟距离。思考 TTL 的设置原则。</em></li>
+</ul>
+</li>
+<li><strong>不确定性建模</strong>：设计一个 CA 策略。当 ASR 置信度为 0.6（模糊）时，如何利用 DA 的状态（如当前是否在变道中）来辅助判断意图？<ul>
+<li><em>Hint: 贝叶斯更新。$P(Intent|Audio, VehicleState)$。</em></li>
+</ul>
+</li>
+<li><strong>资源仲裁</strong>：夏天高温，芯片降频，NPU 算力减半。此时用户要求“讲个故事”（高算力消耗）且车辆正在 NOA 自动驾驶（高算力消耗）。请设计一个基于模型的降级策略。<ul>
+<li><em>Hint: 谁是安全关键？故事可以变短吗？可以用本地小模型吗？</em></li>
+</ul>
+</li>
+</ol>
+<details>
+<summary>点击查看练习题简要答案思路</summary>
+<ol>
+<li><strong>车窗状态</strong>：$x = [pos (0-100\%), current (A), state (Idle/MovingUp/MovingDown/AntiPinch), is_calibrated (T/F)]$。</li>
+<li><strong>时序分析</strong>：最快 = CA处理完立刻赶上 DA 采样 = $T_{ca_proc} + 0$。最慢 = CA 处理完刚好错过 DA 采样 = $T_{ca_proc} + 100ms$。工程上通常按最坏情况预算。</li>
+<li><strong>增益分析</strong>：侧向加速度 $a_y$ 与速度平方成正比。在高速下，系统增益极大，必须减小控制器的比例系数（P项），否则极易失稳。</li>
+<li><strong>距离计算</strong>：总延迟 $0.2 + 0.5 = 0.7s$。$100km/h \approx 28m/s$。行驶距离 $\approx 19.6m$。如果施工标志可视距离只有 50m，留给人的反应时间极短，此交互设计不及格。应在 DA 层直接降速，语音作为解释，而非预警。</li>
+<li><strong>多模态融合</strong>：若 ASR 模糊听成“...道”，此时 DA 状态为 <code>Lane_Changing</code>，则先验概率提升，可推断用户意图为“确认变道”或“取消变道”，结合上下文消歧。</li>
+<li><strong>降级策略</strong>：<ol>
+<li>保持 DA 算力（安全底线）。</li>
+<li>CA 拒绝调用云端/大参数模型。</li>
+<li>CA 切换至本地基于规则的回复：“由于系统高温，暂时无法讲故事”。</li>
+<li>或者调用极简本地模型生成简短回复。</li>
+</ol>
+</li>
+</ol>
+</details>
+<hr />
+<h2 id="215-gotchas">2.15 常见陷阱与错误 (Gotchas)</h2>
+<ul>
+<li>
+<p><strong>陷阱 1：把“理想模型”当代码写</strong>。</p>
+<ul>
+<li><em>现象</em>：代码里写 <code>force = mass * acc</code>，忽略了执行器有一阶滞后。</li>
+<li><em>后果</em>：控制指令剧烈抖动，电机发热，车身摇晃。</li>
+<li><em>对策</em>：在仿真阶段必须串联执行器模型 $G(s) = \frac{1}{Ts+1}$。</li>
+</ul>
+</li>
+<li>
+<p><strong>陷阱 2：DA 等待 CA</strong>。</p>
+<ul>
+<li><em>现象</em>：DA 线程里有一个 <code>wait_for_voice_confirmation()</code>。</li>
+<li><em>后果</em>：<strong>看门狗复位（Watchdog Reset）</strong>。实时系统决不能等待非实时系统的信号。</li>
+<li><em>对策</em>：异步设计。DA 每一帧只查“收件箱”，有信就读，没信就按默认逻辑（保守策略）跑。</li>
+</ul>
+</li>
+<li>
+<p><strong>陷阱 3：参数硬编码</strong>。</p>
+<ul>
+<li><em>现象</em>：<code>if speed &gt; 80</code>。</li>
+<li><em>后果</em>：换个车型、换个轮胎、或者去德国高速（不限速），逻辑全乱。</li>
+<li><em>对策</em>：所有阈值必须是配置参数（Calibration Parameters），且最好基于物理量（如 $a_y &gt; 0.3g$ 而不是 $v &gt; 80$）。</li>
+</ul>
+</li>
+<li>
+<p><strong>陷阱 4：忽略状态的初始化</strong>。</p>
+<ul>
+<li><em>现象</em>：系统刚启动，微分项 $D$ 因为上一帧状态为 0 而产生一个巨大的脉冲。</li>
+<li><em>对策</em>：编写专门的 <code>Reset()</code> 或 <code>Init()</code> 函数，在闭环激活前将状态对齐到当前测量值。</li>
+</ul>
+</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link prev">← 第 1 章：工程控制论的视角与边界</a><a href="chapter3.html" class="nav-link next">第 3 章：反馈与稳定性 (Feedback and Stability) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

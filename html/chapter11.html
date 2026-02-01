@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 11 章：最优控制与模型预测控制 (MPC)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：工程控制论的视角与边界</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：建模与抽象 (Modeling and Abstraction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：反馈与稳定性 (Feedback and Stability)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：经典控制器与工程整定</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：状态空间与现代控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：估计、观测与滤波</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：系统辨识与模型校准 (System Identification & Calibration)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：最优控制与模型预测控制 (MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 12 章：网络化、分布式与多主体控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 13 章：人在回路与组织控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章：安全、可靠与工程治理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章：控制系统工程落地全流程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="11-mpc">第 11 章：最优控制与模型预测控制 (MPC)</h1>
+<blockquote>
+<p><strong>本章摘要</strong>：
+控制工程的终极问题往往不是“如何把误差降为零”，而是“<strong>在手里资源有限、外界约束重重的情况下，怎么做得最好</strong>”。</p>
+<p>传统的 PID 是“修正过去”，而最优控制（Optimal Control）是“规划未来”。本章将揭示如何将模糊的工程目标（如“老司机般的平稳”、“不抢话的语音助手”）转化为数学上的<strong>代价函数（Cost Function）</strong>，并重点解析<strong>模型预测控制（MPC）</strong>——目前工业界处理多变量、强约束问题的唯一通解。</p>
+<p><strong>CDI 场景深度聚焦</strong>：</p>
+<ul>
+<li><strong>DA（驾驶助手）</strong>：如何用 MPC 平衡“绝对安全（硬约束）”与“体感舒适（代价权重）”，并解决感知延迟带来的控制震荡。</li>
+<li><strong>CA（座舱助手）</strong>：提出“<strong>交互带宽优化</strong>”概念——将用户的认知注意力视为有限资源，将语音回复策略建模为求解“最大化信息传递效率”的优化问题。</li>
+<li><strong>Edge（端侧计算）</strong>：当求解器（Solver）本身消耗算力时，如何设计算力预算约束，防止“为了计算最佳路径而导致系统卡死”。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="111">11.1 为什么需要最优控制：从“修修补补”到“全局运筹”</h2>
+<p>经典的 PID 控制器非常优秀，但它本质上是<strong>反应式（Reactive）</strong>的。它不知道物理极限，也不知道未来的路况。面对以下工程挑战时，PID 显得力不从心，而最优控制则成为必须：</p>
+<ol>
+<li><strong>多目标冲突（Trade-offs）</strong>：<ul>
+<li>你想让车跟随轨迹更准（误差小），又想让方向盘转得更慢（更舒适）。PID 只能调参数试凑，而最优控制允许你设定一个权重比（例如 70% 准度 : 30% 舒适），数学工具会自动帮你找到那个平衡点。</li>
+</ul>
+</li>
+<li><strong>显式约束（Explicit Constraints）</strong>：<ul>
+<li>方向盘最大只能转 500 度；电机最大扭矩 300Nm；语音播报不能超过 10 秒。PID 只能靠“输出限幅（Clamping）”来截断信号，这会导致积分饱和与非线性失稳。最优控制则会在<strong>规划阶段</strong>就避开这些禁区。</li>
+</ul>
+</li>
+<li><strong>预知未来（Preview Capability）</strong>：<ul>
+<li>感知系统已经看到了前方 50 米有弯道。PID 只能等到车子真的偏了才开始打方向；最优控制可以提前 20 米轻微转向，“切弯”而入。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="112">11.2 代价函数设计：把“工程偏好”翻译成“数学语言”</h2>
+<p>最优控制的核心是定义一个标量函数 $J$（代价，Cost），系统会自动寻找控制序列 $u$，使得 $J$ 最小。</p>
+<p>通用形式（离散时域）：
+$$J = \sum_{k=0}^{N-1} \underbrace{(x_k - x_{ref})^T Q (x_k - x_{ref})}_{\text{状态偏差惩罚}} + \underbrace{u_k^T R u_k}_{\text{控制能量惩罚}} + \underbrace{(x_N - x_{ref})^T P (x_N - x_{ref})}_{\text{终端代价}}$$</p>
+<h3 id="1121-q-the-performance-knob">11.2.1 状态惩罚矩阵 $Q$ (The "Performance" Knob)</h3>
+<p>$Q$ 决定了你有多在乎“误差”。</p>
+<ul>
+<li><strong>物理意义</strong>：如果 $Q$ 很大，系统会像“强迫症”一样，只要有一点偏离就拼命拉回。</li>
+<li><strong>DA 案例</strong>：$Q_{lat}$（横向误差权重）设得极高，车辆会死死咬住车道中心线，但乘客会感觉车子非常“紧张”，方向盘不断微调。</li>
+</ul>
+<h3 id="1122-r-the-economycomfort-knob">11.2.2 控制惩罚矩阵 $R$ (The "Economy/Comfort" Knob)</h3>
+<p>$R$ 决定了你有多吝啬“动作”。</p>
+<ul>
+<li><strong>物理意义</strong>：如果 $R$ 很大，系统会像“懒汉”一样，非必要不动作，动作也是慢吞吞的。</li>
+<li><strong>DA 案例</strong>：$R_{steer}$（转向幅度权重）调大，方向盘会变得很“沉”，车辆入弯会切大圆弧，虽然跟踪误差变大了，但乘客感觉像坐大船一样平稳。</li>
+</ul>
+<h3 id="1123-p-the-stability-anchor">11.2.3 终端代价 $P$ (The "Stability" Anchor)</h3>
+<p>这是工程上常被忽略的一项。它惩罚的是预测时域终点（$N$ 步之后）的状态。</p>
+<ul>
+<li><strong>作用</strong>：强迫系统保证“不管中间怎么走，最后必须停在一个好的位置”。这对于保证 MPC 的闭环稳定性至关重要。</li>
+</ul>
+<hr />
+<h2 id="113">11.3 约束处理：硬约束、软约束与松弛变量</h2>
+<p>在工程代码中，约束比代价函数更难写，也更容易导致系统崩溃（Crash）。</p>
+<h3 id="1-hard-constraints">1. 硬约束 (Hard Constraints)</h3>
+<p>物理上不可突破的限制，或安全红线。</p>
+<ul>
+<li>$u_{min} \le u \le u_{max}$ （执行器饱和）</li>
+<li>$\Delta u_{min} \le u_k - u_{k-1} \le \Delta u_{max}$ （执行器变化率限制，如电机最大转速变化率）</li>
+</ul>
+<h3 id="2-soft-constraints">2. 软约束 (Soft Constraints)</h3>
+<p>我们<strong>希望</strong>遵守，但万一物理上做不到，<strong>允许违反</strong>，但要付出巨大的代价。</p>
+<ul>
+<li><strong>为什么需要</strong>：假设车子在极窄的道路避让障碍物，如果把“车道线保持”设为硬约束，求解器可能会发现“既不撞障碍物又不压线”的解不存在（Infeasible），于是抛出异常，控制系统下线，这非常危险。</li>
+<li><strong>工程做法</strong>：引入松弛变量 $\epsilon \ge 0$。<ul>
+<li>约束变成：$x &lt; x_{limit} + \epsilon$</li>
+<li>代价函数增加：$J_{total} = J_{original} + \rho \cdot \epsilon^2$ （其中 $\rho$ 是一个巨大的数，比如 $10^6$）。</li>
+<li><strong>效果</strong>：只要能做到，系统绝不压线；万不得已时，系统会压一点点线（$\epsilon &gt; 0$）来换取有解，虽然代价巨大，但至少程序还在运行。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="114-mpc">11.4 模型预测控制 (MPC) 的“滚动时域”机制</h2>
+<p>MPC 不是算一次就算了，它是一个<strong>高频反复规划</strong>的过程。</p>
+<h3 id="1141-the-loop">11.4.1 标准流程 (The Loop)</h3>
+<ol>
+<li><strong>状态估计</strong>：获取当前时刻 $t$ 的状态 $x(t)$（融合了定位、感知）。</li>
+<li><strong>预测与优化</strong>：求解未来 $N$ 步（比如 2 秒内）的最优控制序列 $U^* = \{u_0, u_1, ..., u_{N-1}\}$。</li>
+<li><strong>只取第一步</strong>：丢弃 $u_1$ 到 $u_{N-1}$，只把 $u_0$ 发送给执行器。</li>
+<li><strong>滚动 (Receding)</strong>：下一时刻 $t+1$，重新测量状态 $x(t+1)$，重新规划未来 $N$ 步。</li>
+</ol>
+<h3 id="1142">11.4.2 为什么要“浪费”后面的计算结果？</h3>
+<p>这是初学者的常见疑问。既然算出了 2 秒的轨迹，为什么不直接执行完？</p>
+<ul>
+<li><strong>模型失配</strong>：你的数学模型 $x_{k+1} = Ax_k + Bu_k$ 永远不等于真实物理世界。路面摩擦系数变了、风阻变了，预测到第 0.5 秒时其实已经不准了。</li>
+<li><strong>抗扰动</strong>：如果有阵风吹偏了车，下一时刻的测量值 $x(t+1)$ 会反映这个偏差，MPC 会立即基于新位置重新规划路径来纠偏。</li>
+<li><strong>本质</strong>：MPC 把一个<strong>开环最优控制</strong>问题，通过高频滚动，变成了一个<strong>闭环反馈控制</strong>系统。</li>
+</ul>
+<hr />
+<h2 id="115-edge">11.5 可行性与实时性：Edge 端落地的生死线</h2>
+<p>在服务器上跑优化可能只需 1ms，但在车端嵌入式芯片（如 Orin, 8155, 甚至 MCU）上，计算资源极其紧张。</p>
+<h3 id="1151-solver-timeout">11.5.1 求解器超时 (Solver Timeout)</h3>
+<p>优化算法（如 QP, SQP）是迭代的。如果规定时间内（例如 10ms）没收敛怎么办？</p>
+<ul>
+<li><strong>错误做法</strong>：等待收敛（导致控制周期延误，系统抖动）。</li>
+<li><strong>工程做法</strong>：限制最大迭代次数（Max Iterations）。如果超时，直接输出当前的次优解（Sub-optimal solution）。通常次优解也比没有解要好。</li>
+</ul>
+<h3 id="1152-warm-start">11.5.2 热启动 (Warm Start)</h3>
+<p>利用上一帧的解来加速。</p>
+<ul>
+<li>时刻 $k$ 算出的解是 $\{u_0, u_1, ..., u_{N-1}\}$。</li>
+<li>时刻 $k+1$ 求解时，不要从零猜，而是把 $\{u_1, u_2, ..., u_{N-1}, u_{N-1}\}$ 作为初值喂给求解器。</li>
+<li><strong>效果</strong>：可以将迭代次数减少 50%-80%。</li>
+</ul>
+<h3 id="1153-ltv-mpc">11.5.3 线性化技巧 (LTV-MPC)</h3>
+<p>非线性 MPC（NMPC）太慢。工程上常采用 <strong>LTV-MPC（线性时变 MPC）</strong>：</p>
+<ul>
+<li>在参考轨迹点附近对非线性模型进行泰勒展开，线性化。</li>
+<li>将复杂的非线性规划转化为标准的 <strong>二次规划 (QP)</strong> 问题。</li>
+<li>QP 问题是凸优化，有成熟、快速的求解器（如 OSQP, qpOASES）。</li>
+</ul>
+<hr />
+<h2 id="116-cdi-da">11.6 CDI 专题：DA 系统中的平顺性与安全性权衡</h2>
+<p>在 DA 中，MPC 是规控的核心。我们不仅要“走得准”，还要“走得像个老司机”。</p>
+<h3 id="1">1. 代价函数中的“体感项”</h3>
+<p>除了跟踪误差，DA 的代价函数通常包含以下高阶项：</p>
+<ul>
+<li><strong>Jerk（加加速度）</strong>：$w_{jerk} \cdot (\Delta a)^2$。限制加速度突变，防止乘客前仰后合。</li>
+<li><strong>Steering Rate（打盘速率）</strong>：$w_{rate} \cdot (\Delta \delta)^2$。防止方向盘像帕金森一样抖动。</li>
+</ul>
+<h3 id="2-delay-compensation">2. 延迟补偿 (Delay Compensation)</h3>
+<p>感知和计算总有延迟 $\tau$（例如 100ms）。当前时刻 MPC 拿到的状态 $x_{measured}$ 其实是 100ms 之前的。</p>
+<ul>
+<li><strong>工程处理</strong>：在输入 MPC 之前，先用运动学模型把 $x_{measured}$ 向前积分推演 100ms，得到 $x_{curr_estimate}$，再以此为起点进行规划。</li>
+</ul>
+<h3 id="3-da">3. DA 的安全栅栏</h3>
+<p>MPC 求解器本身可能会出 Bug。DA 架构中，MPC 的输出通常要过一道 <strong>Safety Check</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">safety_guard</span><span class="p">(</span><span class="n">u_mpc</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">u_mpc</span><span class="o">.</span><span class="n">steer</span> <span class="o">&gt;</span> <span class="n">MAX_STEER</span> <span class="ow">or</span> <span class="n">u_mpc</span><span class="o">.</span><span class="n">accel</span> <span class="o">&gt;</span> <span class="n">MAX_ACCEL</span><span class="p">:</span>
+        <span class="c1"># 降级：切断 MPC，进入急停或维持现状</span>
+        <span class="k">return</span> <span class="n">fallback_controller</span><span class="p">()</span> 
+    <span class="k">return</span> <span class="n">u_mpc</span>
+</code></pre></div>
+
+<hr />
+<h2 id="117-cdi-ca">11.7 CDI 专题：CA 的“交互优化”与注意力预算</h2>
+<p>我们将最优控制思想迁移到座舱交互（Cockpit Assistant）设计中。虽然我们不会真的去解微分方程，但<strong>优化思维</strong>是通用的。</p>
+<h3 id="1_1">1. 建模：注意力是稀缺资源</h3>
+<ul>
+<li><strong>约束</strong>：驾驶员的认知负荷（Cognitive Load）有上限 $C_{max}$。</li>
+<li><strong>目标</strong>：最大化信息传递效率 $E$。</li>
+<li><strong>控制量 $u$</strong>：语音播报的时机、语速、内容详略度。</li>
+</ul>
+<h3 id="2-ca-j_ca">2. CA 的“代价函数” ($J_{CA}$)</h3>
+<p>$$J_{CA} = \alpha \cdot \text{RiskOfMisunderstanding} + \beta \cdot \text{DistractionLevel} - \gamma \cdot \text{ValueProvided}$$</p>
+<ul>
+<li><strong>场景应用</strong>：<ul>
+<li><strong>高速变道时</strong>：Distraction 的权重 $\beta$ 暴增。此时 MPC 策略会倾向于 $u=0$（闭嘴），或者 $u=\text{Short}$（极简短语）。</li>
+<li><strong>低速堵车时</strong>：Distraction 权重降低，Value 权重上升，CA 会选择详细播报长文本。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-co-optimization">3. 联动优化 (Co-Optimization)</h3>
+<p>当 DA 和 CA 联动时，存在一个联合优化问题：</p>
+<ul>
+<li>DA 规划出未来 5 秒要急刹车（预测状态）。</li>
+<li>CA 获取到该预测，将其代入自己的优化方程。</li>
+<li><strong>结果</strong>：CA 立即把当前的娱乐播报动作 $u_{ent}$ 降为 0，并生成一个高优先级的风险提示 $u_{warn}$。</li>
+</ul>
+<hr />
+<h2 id="118-cdi-edge">11.8 CDI 专题：Edge 端算力约束与动态削峰</h2>
+<p>CDI 系统往往共享一颗 SoC（如 Orin-X）。计算资源本身就是一个必须纳入 MPC 考虑的<strong>硬约束</strong>。</p>
+<h3 id="1_2">1. 算力预算方程</h3>
+<p>$$\sum_{i \in \{DA, CA, OS\}} \text{Compute}_i(t) \le \text{Total_Capacity} \cdot \eta_{\text{safety}}$$
+($\eta_{\text{safety}}$ 是安全系数，例如 0.8，预留 20% 给突发中断)</p>
+<h3 id="2">2. 动态调度策略</h3>
+<p>我们可以设计一个<strong>元控制器 (Meta-Controller)</strong> 来分配算力：</p>
+<ul>
+<li><strong>输入</strong>：当前驾驶场景风险度 $R_{drive}$。</li>
+<li><strong>规则</strong>：<ul>
+<li>当 $R_{drive} &gt; \text{Threshold}$（如暴雨、施工、高速）：DA 进程优先级提至最高，CA 的大模型推理服务被<strong>硬限流</strong>（降级为离线轻量模型或直接挂起）。</li>
+<li>当 $R_{drive}$ 低：允许 CA 占用更多 NPU 算力进行复杂的交互推理。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="119">11.9 本章小结</h2>
+<ol>
+<li><strong>最优控制</strong>是关于“权衡”的艺术，<strong>MPC</strong> 是关于“预判”的技术。</li>
+<li><strong>代价函数 ($J$)</strong> 定义了系统的性格（激进 vs 保守），<strong>约束</strong> 定义了系统的底线（安全 vs 物理）。</li>
+<li><strong>预测时域 ($N$)</strong> 越长，系统越聪明，但算力消耗呈指数级或多项式级增长。</li>
+<li>在工程落地中，<strong>软约束</strong>和<strong>热启动</strong>是保证 MPC 不会随时报错退出的关键技巧。</li>
+<li><strong>CDI 启示</strong>：不仅车辆轨迹可以优化，用户注意力的分配、端侧算力的调度，都可以建模为受约束的最优控制问题。</li>
+</ol>
+<hr />
+<h2 id="1110">11.10 练习题</h2>
+<p><strong>基础题</strong></p>
+<ol>
+<li><strong>概念辨析</strong>：为什么 MPC 在每一步只执行预测序列的第一个控制量？如果执行完整个序列会发生什么？</li>
+<li><strong>参数整定</strong>：如果你觉得 DA 的刹车太猛，导致乘客点头，你应该增大代价函数中的哪一项权重？（$Q$ 还是 $R$？具体对应哪个物理量？）</li>
+<li><strong>约束设计</strong>：在车道保持任务中，车道边界应该设为硬约束还是软约束？为什么？</li>
+<li><strong>计算量</strong>：假设 MPC 的计算复杂度与预测时域 $N$ 的立方成正比 ($O(N^3)$)。如果你把预测时间从 2s 增加到 4s，计算耗时会增加多少倍？</li>
+</ol>
+<p><strong>挑战题</strong></p>
+<ol start="5">
+<li><strong>CDI 联动设计</strong>：设计一个“超车辅助”的联合代价函数。<ul>
+<li>DA 负责变道控制，CA 负责询问用户意图。</li>
+<li>引入一个状态变量 $C_{conf}$ (用户确认状态，0=未确认，1=已确认)。</li>
+<li>请构造一个代价函数项，使得当 $C_{conf}=0$ 时，DA 即使计算出变道轨迹更优，也会因为代价过大而保持在原车道（提示：利用 Barrier Function 思想）。</li>
+</ul>
+</li>
+<li><strong>Edge 资源危机</strong>：在一个算力极度受限的 MCU 上，你的 MPC 求解器偶尔会超时（超过 10ms）。除了通过“最大迭代次数”强制截断外，请设计一种基于“控制效果监控”的动态降级策略。（提示：当路况直且平时，需要高频求解吗？）</li>
+</ol>
+<details>
+<summary>点击查看提示 (Hint)</summary>
+<ol>
+<li>因为模型有误差，环境有扰动。执行完整个序列相当于长时间“闭眼开车”（开环），会累积巨大误差。</li>
+<li>增大 $R$ 矩阵中对应“纵向加速度变化率（Jerk）”或“制动力”的权重。这会惩罚剧烈的控制动作。</li>
+<li>通常设为软约束。因为定位误差或紧急避让可能导致车辆物理上不得不短时间压线。硬约束会导致无解（Infeasible），可能导致控制器无法计算出任何输出，这比压线更危险。</li>
+<li>$4s/2s = 2$ 倍。$2^3 = 8$。计算耗时理论上增加 8 倍。</li>
+<li>$J_{lane_change} = J_{trajectory} + \frac{K}{C_{conf} + \epsilon} \cdot \mathbb{I}(\text{TargetLane} \neq \text{CurrentLane})$。当未确认时，变道代价无穷大。或者简单点：$J = ... + W_{penalty} \cdot (1-C_{conf}) \cdot |\text{LateralCmd}|$。</li>
+<li><strong>事件触发 MPC (Event-triggered MPC)</strong>：监控当前状态误差 $e$。如果 $e &lt; \text{Threshold}$ 且预测的稳态很好，可以跳过本次优化，直接复用上一时刻的解（Shifted），或者只做简单的 LQR 反馈，直到误差超过阈值再唤醒 MPC 求解器。</li>
+</ol>
+</details>
+<hr />
+<h2 id="1111-gotchas">11.11 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>离散化步长 ($dt$) 陷阱</strong>：</p>
+<ul>
+<li><em>错误</em>：为了精度，把预测步长 $dt$ 设得极小（如 10ms），为了看远 5秒，导致 $N=500$。</li>
+<li><em>后果</em>：计算量爆炸，求解器跑不动。</li>
+<li><em>对策</em>：<strong>变步长预测</strong>。近处（0-1s）用密集的点 ($dt=0.1s$)，远处（1-5s）用稀疏的点 ($dt=0.5s$)。</li>
+</ul>
+</li>
+<li>
+<p><strong>权重 $Q/R$ 的量级错误</strong>：</p>
+<ul>
+<li><em>错误</em>：位置误差是米级（~0.1），航向误差是弧度级（~0.01）。直接把权重都设为 1。</li>
+<li><em>后果</em>：优化器会为了减小 0.1 的位置误差，疯狂牺牲航向角，导致车身剧烈摆动。</li>
+<li><em>对策</em>：<strong>归一化</strong>。权重设置应考虑物理量的量纲，或者先将状态量归一化到 [-1, 1] 区间。</li>
+</ul>
+</li>
+<li>
+<p><strong>没有终点约束 (Terminal Constraint)</strong>：</p>
+<ul>
+<li><em>现象</em>：MPC 在视界内规划得很好，但刚好在视界结束时把车子导向了一个死胡同（虽暂未撞，但必死无疑）。</li>
+<li><em>对策</em>：必须加入终端代价 $P$ 或终端集约束，保证预测结束时的状态是“长期安全可控”的。</li>
+</ul>
+</li>
+<li>
+<p><strong>把 CA 的输出直接当 MPC 约束</strong>：</p>
+<ul>
+<li><em>错误</em>：用户说“靠左点”，CA 解析为“左移 1 米”，直接变成 MPC 的硬约束。</li>
+<li><em>后果</em>：如果左边有车，MPC 报错无解，或者车辆急刹。</li>
+<li><em>对策</em>：用户的意图只能改变 Cost Function 中的 $x_{ref}$（参考目标），绝不能改变硬约束。DA 的安全层级永远高于 CA 的指令层级。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<p><strong>Rule-of-thumb 速记</strong>：</p>
+<blockquote>
+<p><strong>软硬兼施，近细远粗。</strong>
+约束尽量做成软的（防崩溃），预测网格近处密远处疏（省算力）。
+<strong>MPC 的本质不是求最优解，而是求不撞墙的可行解。</strong></p>
+</blockquote>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter10.html" class="nav-link prev">← 第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</a><a href="chapter12.html" class="nav-link next">第 12 章：网络化、分布式与多主体控制 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
