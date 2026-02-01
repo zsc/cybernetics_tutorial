@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 16 章：模式库、检查表与经验法则速查</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">工程控制论：从系统思维到工程落地（目录索引｜CDI 增补版）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：工程控制论的视角与边界</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：建模与抽象 (Modeling and Abstraction)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：反馈与稳定性 (Feedback and Stability)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：性能指标与权衡 (Performance Specifications and Trade-offs)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：经典控制器与工程整定</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：频域方法与环路整形 (Frequency Domain & Loop Shaping)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：状态空间与现代控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：估计、观测与滤波</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：系统辨识与模型校准 (System Identification & Calibration)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：鲁棒性与不确定性 (Robustness & Uncertainty)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：最优控制与模型预测控制 (MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 12 章：网络化、分布式与多主体控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 13 章：人在回路与组织控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章：安全、可靠与工程治理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章：控制系统工程落地全流程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 16 章：模式库、检查表与经验法则速查</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="16">第 16 章：模式库、检查表与经验法则速查</h1>
+<h2 id="161">16.1 开篇：工程师的战地手册</h2>
+<p><strong>本章目标</strong>：
+在 SOP（量产）前夜的工程现场，理论推导往往来不及，我们需要的是“肌肉记忆”。本章将全书的核心控制思想沉淀为三个维度的工具：</p>
+<ol>
+<li><strong>模式库 (Pattern Library)</strong>：针对常见问题（如迟滞、抖动、冲突）的标准架构解法。</li>
+<li><strong>检查表 (Checklists)</strong>：用于 Code Review、架构评审和上车测试的“死刑”清单。</li>
+<li><strong>经验法则 (Rules of Thumb)</strong>：老工程师用无数次炸机换来的直觉判断。</li>
+</ol>
+<p><strong>CDI 特别视角</strong>：
+本章将重点解决 <strong>DA（强实时、高安全、确定性）</strong> 与 <strong>CA（高延迟、概率性、大模型）</strong> 在物理耦合时产生的“缝合怪”问题，提供从架构隔离到联合调试的完整套路。</p>
+<hr />
+<h2 id="162-control-task-patterns">16.2 通用控制任务模式 (Control Task Patterns)</h2>
+<p>不要重新发明轮子。识别你的问题属于哪类模式，然后直接套用解法。</p>
+<h3 id="1-setpoint-tracking">1. 设定值追踪模式 (Setpoint Tracking)</h3>
+<ul>
+<li><strong>场景</strong>：ACC 车速控制、LCC 车道居中。</li>
+<li><strong>特征</strong>：有一个明确的目标值 $r(t)$，误差 $e(t) = r(t) - y(t)$。</li>
+<li><strong>核心手段</strong>：<ul>
+<li><strong>积分器 (I)</strong>：消除稳态误差（必须有，但要注意 Windup）。</li>
+<li><strong>前馈 (FF)</strong>：如果目标值变化已知（如 CA 预告了新车速），直接给前馈，不要等误差出现了再调。</li>
+</ul>
+</li>
+<li><strong>CDI 陷阱</strong>：CA 下发的“设定值”往往是离散的、阶跃的（用户说“开到 100”）。<strong>必须在 DA 端做平滑插值（S-Curve）</strong>，绝对不能把阶跃信号直接喂给底盘控制器。</li>
+</ul>
+<h3 id="2-disturbance-rejection">2. 扰动抑制模式 (Disturbance Rejection)</h3>
+<ul>
+<li><strong>场景</strong>：侧风维持、坡道起步、ASR 降噪。</li>
+<li><strong>特征</strong>：目标值不变，但外部 $d(t)$ 在捣乱。</li>
+<li><strong>核心手段</strong>：<ul>
+<li><strong>高增益反馈</strong>：在稳定性允许范围内，P 项越大，抗扰越强。</li>
+<li><strong>观测器 (Observer)</strong>：估算扰动大小并直接补偿（如坡度估计）。</li>
+</ul>
+</li>
+<li><strong>CDI 陷阱</strong>：<strong>CA 的错误指令也是一种扰动</strong>。当 NLU 误识别导致错误的“加速”请求时，DA 的安全栅栏（Safety Guard）必须作为“抗扰控制器”将其滤除。</li>
+</ul>
+<h3 id="3-state-machine-arbitration">3. 状态机仲裁模式 (State Machine Arbitration)</h3>
+<ul>
+<li><strong>场景</strong>：变道决策、功能激活/退出、语音打断。</li>
+<li><strong>特征</strong>：系统在有限个离散状态中跳转。</li>
+<li><strong>核心手段</strong>：<ul>
+<li><strong>互斥锁</strong>：同一时间只能有一个 Controller 拥有执行器权限。</li>
+<li><strong>滞回 (Hysteresis)</strong>：进入和退出的条件要有阈值差，防止在临界点反复横跳。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="163-structural-patterns">16.3 常见结构模式 (Structural Patterns)</h2>
+<h3 id="1-cascade-control">1. 串级控制 (Cascade Control) —— 快慢分离</h3>
+<p><strong>架构图</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">[</span><span class="n">User</span><span class="o">/</span><span class="n">CA</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">Setpoint</span><span class="o">:</span><span class="w"> </span><span class="n">Desired</span><span class="w"> </span><span class="n">Temp</span><span class="p">)</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="p">[</span><span class="n">Outer</span><span class="w"> </span><span class="n">Loop</span><span class="o">:</span><span class="w"> </span><span class="n">Climate</span><span class="w"> </span><span class="n">Logic</span><span class="p">]</span><span class="w"> </span>
+<span class="w">                                                  </span><span class="o">|</span>
+<span class="w">                                          </span><span class="p">(</span><span class="n">Ref</span><span class="o">:</span><span class="w"> </span><span class="n">Compressor</span><span class="w"> </span><span class="n">RPM</span><span class="p">)</span>
+<span class="w">                                                  </span><span class="n">v</span>
+<span class="w">                                           </span><span class="p">[</span><span class="n">Inner</span><span class="w"> </span><span class="n">Loop</span><span class="o">:</span><span class="w"> </span><span class="n">Motor</span><span class="w"> </span><span class="n">PID</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">Hardware</span>
+</code></pre></div>
+
+<p><strong>CDI 应用</strong>：</p>
+<ul>
+<li><strong>外环（CA）</strong>：处理语义理解、模糊意图（“我有点热” -&gt; 目标温度 -1°C）。周期：500ms~1s。</li>
+<li><strong>内环（DA/车控）</strong>：处理物理执行（压缩机转速、风门电机位置）。周期：10ms~50ms。</li>
+<li><strong>法则</strong>：内环带宽至少要是外环的 5-10 倍。CA 不要去操心电机的电压，只管物理量的设定值。</li>
+</ul>
+<h3 id="2-gated-safety-fence">2. 门控与安全栅栏 (Gated / Safety Fence) —— 权限隔离</h3>
+<p><strong>架构图</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="o">[</span><span class="n">CA: LLM Reasoning</span><span class="o">]</span><span class="w"> </span><span class="c1">--(Request)--&gt; [Filter/Limit] --+</span>
+<span class="w">                                                    </span><span class="o">|</span>
+<span class="o">[</span><span class="n">DA: Perception</span><span class="o">]</span><span class="w"> </span><span class="c1">----(Constraint)------------------&gt; (Arbitration Gate) --&gt; [Actuator]</span>
+<span class="w">                                                    </span><span class="o">|</span>
+<span class="o">[</span><span class="n">DA: Safety Policy</span><span class="o">]</span><span class="w"> </span><span class="c1">--(Veto)------------------------+</span>
+</code></pre></div>
+
+<p><strong>CDI 应用</strong>：</p>
+<ul>
+<li><strong>场景</strong>：用户语音要求“向左变道”。</li>
+<li><strong>逻辑</strong>：CA 只是“请求发起者（Proposer）”。DA 是“校验者（Validator）”和“执行者（Executor）”。</li>
+<li><strong>法则</strong>：<strong>Safety Critical 信号流向必须是单向的</strong>。CA 可以读 DA 的状态，但不能写 DA 的控制寄存器，只能写“请求队列”。</li>
+</ul>
+<h3 id="3-parallel-feedforward-confirm">3. 平行前馈与确认 (Parallel Feedforward &amp; Confirm)</h3>
+<p><strong>CDI 应用</strong>：</p>
+<ul>
+<li><strong>场景</strong>：高风险语音指令（如“关闭 ESP”、“打开后备箱”）。</li>
+<li><strong>流程</strong>：<ol>
+<li>CA 识别意图。</li>
+<li>CA 查询 DA 当前状态（车速 &gt; 5km/h?）。</li>
+<li><strong>分支 A（低风险）</strong>：直接下发执行。</li>
+<li><strong>分支 B（高风险）</strong>：进入“确认状态机”，TTS 播报“正在行驶中，确定要打开后备箱吗？”，等待二次 Slot Filling。</li>
+</ol>
+</li>
+<li><strong>法则</strong>：永远假设 NLU 会产生幻觉。物理约束（车速信号）是最后的防线。</li>
+</ul>
+<hr />
+<h2 id="164-failure-modes-troubleshooting">16.4 常见故障模式与调试 (Failure Modes &amp; Troubleshooting)</h2>
+<p>当系统表现怪异时，按以下顺序排查：</p>
+<h3 id="1-oscillation">1. 振荡 (Oscillation)</h3>
+<ul>
+<li><strong>现象</strong>：车辆在车道内画龙，或者语音助手反复播报“正在执行-执行失败-正在执行”。</li>
+<li><strong>排查</strong>：<ul>
+<li><strong>总增益过大</strong>：DA 的 PID 参数过激？</li>
+<li><strong>延迟过大</strong>：从感知到执行的链路上，是否新增了去噪算法导致相位滞后？</li>
+<li><strong>逻辑死锁</strong>：CA 发起请求 -&gt; DA 拒绝 -&gt; CA 收到拒绝视为“未完成”重试 -&gt; DA 再次拒绝。</li>
+</ul>
+</li>
+<li><strong>对策</strong>：降低增益；检查时间戳对齐；在 CA 端设置“拒绝冷却时间”（Back-off timer）。</li>
+</ul>
+<h3 id="2">2. 稳态误差/执行不到位</h3>
+<ul>
+<li><strong>现象</strong>：用户说“空调调到 20 度”，最后停在 22 度；或者车辆过弯总是偏外。</li>
+<li><strong>排查</strong>：<ul>
+<li><strong>积分项缺失</strong>：没有 I 环节，系统靠比例增益撑着，必然有静差。</li>
+<li><strong>死区设置过大</strong>：为了防抖设置了 +/- 2 度的死区，导致无法精细调节。</li>
+<li><strong>前馈错误</strong>：模型参数（如车重、摩擦力）与实际不符。</li>
+</ul>
+</li>
+<li><strong>对策</strong>：引入积分器；减小死区；在线校准模型参数。</li>
+</ul>
+<h3 id="3-phantom-activation">3. 幽灵触发 (Phantom Activation)</h3>
+<ul>
+<li><strong>现象</strong>：没说话，窗户开了；直行中，车突然点刹。</li>
+<li><strong>排查</strong>：<ul>
+<li><strong>噪声误触发</strong>：收音机声音被 ASR 误识别。</li>
+<li><strong>感知噪声</strong>：光影变化被当成障碍物。</li>
+</ul>
+</li>
+<li><strong>对策</strong>：<ul>
+<li><strong>CA</strong>：引入声纹锁（只听驾驶员的）；提高唤醒阈值；ASR 结果必须经过 NLU 意图置信度过滤（Confidence Score &gt; 0.9）。</li>
+<li><strong>DA</strong>：多帧确认机制（连续 3 帧检测到障碍物才动作）。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="165-acceptance-test-matrix">16.5 上线验收测试模板 (Acceptance Test Matrix)</h2>
+<p><strong>这就是 SOP 前必须跑通的“生死簿”。</strong></p>
+<h3 id="a-performance-boundaries">A. 性能边界测试 (Performance Boundaries)</h3>
+<p>| ID | 测试项 | 验收标准 | 备注 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">测试项</th>
+<th style="text-align: left;">验收标准</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">P-01</td>
+<td style="text-align: left;"><strong>端到端延迟 (P99)</strong></td>
+<td style="text-align: left;">语音结束 -&gt; 执行器动作 &lt; 1.5s</td>
+<td style="text-align: left;">需在后台高负载下测试</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-02</td>
+<td style="text-align: left;"><strong>高频指令压力</strong></td>
+<td style="text-align: left;">1秒内发送 5 次“开关窗”指令</td>
+<td style="text-align: left;">系统不崩溃、不乱序、执行最后一条或报错</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-03</td>
+<td style="text-align: left;"><strong>并发冲突</strong></td>
+<td style="text-align: left;">语音调音量 + 触摸屏调音量 + 旋钮调音量同时操作</td>
+<td style="text-align: left;">最终状态一致，无跳变</td>
+</tr>
+<tr>
+<td style="text-align: left;">P-04</td>
+<td style="text-align: left;"><strong>冷启动风暴</strong></td>
+<td style="text-align: left;">上电前 10s 内密集语音指令</td>
+<td style="text-align: left;">系统丢弃或缓存，不可死锁</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b-safety-degradation">B. 安全与降级测试 (Safety &amp; Degradation)</h3>
+<p>| ID | 测试项 | 验收标准 | 备注 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">测试项</th>
+<th style="text-align: left;">验收标准</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">S-01</td>
+<td style="text-align: left;"><strong>弱网/断网测试</strong></td>
+<td style="text-align: left;">断网时，车控指令（开窗/空调）必须 100% 可用</td>
+<td style="text-align: left;">验证 Edge 模型能力</td>
+</tr>
+<tr>
+<td style="text-align: left;">S-02</td>
+<td style="text-align: left;"><strong>高噪声环境</strong></td>
+<td style="text-align: left;">80dB 噪音下（高速开窗/音乐），误触发率 &lt; 1次/小时</td>
+<td style="text-align: left;">重点测误唤醒</td>
+</tr>
+<tr>
+<td style="text-align: left;">S-03</td>
+<td style="text-align: left;"><strong>矛盾指令仲裁</strong></td>
+<td style="text-align: left;">语音喊“加速”同时脚踩“刹车”</td>
+<td style="text-align: left;"><strong>物理刹车踏板优先级最高</strong>，语音指令被忽略并播报“已取消”</td>
+</tr>
+<tr>
+<td style="text-align: left;">S-04</td>
+<td style="text-align: left;"><strong>CA 崩溃测试</strong></td>
+<td style="text-align: left;">人为 Kill 掉 CA 进程</td>
+<td style="text-align: left;">DA 功能（LCC/ACC）完全不受影响，仅失去语音交互</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="166-operational-metrics">16.6 运营监控指标 (Operational Metrics)</h2>
+<p>上线不是结束，是控制回路刚刚开始闭合。监控以下指标来发现“模型漂移”。</p>
+<ol>
+<li><strong>干预率 (Intervention Rate)</strong>：<ul>
+<li>每千公里用户接管 DA 的次数。</li>
+<li><strong>CDI 特有</strong>：用户用语音打断/取消 DA 变道的次数（意味着 DA 的变道时机让用户害怕）。</li>
+</ul>
+</li>
+<li><strong>意图-执行落差 (Intent-Execution Gap)</strong>：<ul>
+<li>CA 识别意图为“成功”，但 DA 执行状态为“失败/拒绝”的比例。</li>
+<li><em>高比例意味着：CA 答应得太快，但这事儿车根本做不到。</em></li>
+</ul>
+</li>
+<li><strong>全链路延迟分布 (Latency Histogram)</strong>：<ul>
+<li>分段监控：ASR耗时 + NLU耗时 + 业务逻辑耗时 + 通信耗时 + 执行耗时。</li>
+<li>找到那个拖后腿的长尾（Tail Latency）。</li>
+</ul>
+</li>
+<li><strong>误触率 (False Positive Rate)</strong>：<ul>
+<li>用户未唤醒但系统响应的次数（通过“无效交互后用户立刻关闭/骂人”的行为序列来挖掘）。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="167-post-mortem-template">16.7 复盘模板 (Post-Mortem Template)</h2>
+<p>当出现“控制失效”事故时，按此模板填写，杜绝甩锅。</p>
+<ul>
+<li><strong>事件描述</strong>：发生了什么？（例：用户说“打开车窗”，结果天窗开了）</li>
+<li><strong>时序图 (Timeline)</strong>：毫秒级还原。<ul>
+<li><code>T+0ms</code>: Audio Input</li>
+<li><code>T+200ms</code>: ASR Result (Text: "Open Windows")</li>
+<li><code>T+300ms</code>: NLU Intent (Slot: Type=Sunroof ??? -&gt; <strong>Root Cause Candidate</strong>)</li>
+<li><code>T+350ms</code>: Command Sent to Body Controller</li>
+</ul>
+</li>
+<li><strong>根因分析 (5 Whys)</strong>：<ul>
+<li>为什么 NLU 识别成天窗？ -&gt; 训练语料偏差。</li>
+<li>为什么语料有偏差？ -&gt; 也就是...</li>
+</ul>
+</li>
+<li><strong>改进措施</strong>：<ul>
+<li><strong>短期</strong>：回滚模型或增加规则补丁。</li>
+<li><strong>长期</strong>：建立自动化回归测试集（包含该 Case）。</li>
+</ul>
+</li>
+<li><strong>影响范围</strong>：是否有其他类似指令受影响？</li>
+</ul>
+<hr />
+<h2 id="168-glossary">16.8 术语对照与概念清单 (Glossary)</h2>
+<ul>
+<li><strong>Plant (被控对象)</strong>：车辆、电机、或者“用户的注意力”。</li>
+<li><strong>Controller (控制器)</strong>：DA 的规划算法、CA 的对话管理 (DM)。</li>
+<li><strong>Observer (观测器)</strong>：卡尔曼滤波、占据栅格网络、对话状态跟踪 (DST)。</li>
+<li><strong>Disturbance (扰动)</strong>：风阻、路面坡度、车内噪音、用户口音、网络抖动。</li>
+<li><strong>Constraint (约束)</strong>：最大加速度、道路边界、法规限制、算力上限。</li>
+<li><strong>Arbitration (仲裁)</strong>：当多个控制器想操作同一个对象时，决定谁说了算的逻辑。</li>
+<li><strong>Hysteresis (滞回)</strong>：为了防止抖动设置的“进门容易出门难”的缓冲区。</li>
+<li><strong>Windup (积分饱和)</strong>：由于执行器推不动了，导致控制器还在疯狂累积误差的危险状态。</li>
+</ul>
+<hr />
+<h2 id="169-cdi-cdi-patterns">16.9 CDI 专题：驾舱联动模式库 (CDI Patterns)</h2>
+<p>这是本增补版最核心的实战模式库。</p>
+<h3 id="a-predictive-intent-filtering">模式 A：带预判的意图过滤 (Predictive Intent Filtering)</h3>
+<p><strong>问题</strong>：用户说“我要超车”，此时左后方有快车，不能超。传统做法是 CA 说“好的” -&gt; DA 尝试 -&gt; DA 失败 -&gt; CA 说“超车失败”。体验极差。
+<strong>CDI 解法</strong>：</p>
+<ol>
+<li><strong>预判</strong>：CA 在 NLU 阶段，就实时拉取 DA 的 <code>LaneChangeFeasibility</code> 信号。</li>
+<li><strong>即时反馈</strong>：如果 DA 说不可行，CA 直接回复：“左后方有车，暂时无法超车。”</li>
+<li><strong>收益</strong>：省去了无效的控制尝试，建立了“这车真聪明”的信任感。</li>
+</ol>
+<h3 id="b-progressive-disclosure">模式 B：渐进式披露 (Progressive Disclosure)</h3>
+<p><strong>问题</strong>：DA 报了一堆故障码（雷达遮挡、摄像头脏污、GPS 信号弱），CA 一股脑播报，用户恐慌。
+<strong>CDI 解法</strong>：</p>
+<ol>
+<li><strong>信息分级</strong>：DA 输出故障等级（L1: 提示, L2: 警告, L3: 接管）。</li>
+<li><strong>呈现策略</strong>：<ul>
+<li>L1：仅在仪表盘显示小图标，语音<strong>不播报</strong>。</li>
+<li>L2：仪表盘文字提示，语音<strong>简短播报</strong>（“前雷达受阻，功能受限”）。</li>
+<li>L3：全屏弹窗，语音<strong>高优打断并重复</strong>（“立即接管！立即接管！”）。</li>
+</ul>
+</li>
+<li><strong>规则</strong>：<strong>Don't Spam.</strong> 永远不要让报警音成为背景噪音。</li>
+</ol>
+<h3 id="c-shadow-mode-alignment">模式 C：影子模式与对齐 (Shadow Mode Alignment)</h3>
+<p><strong>问题</strong>：如何让 CA 理解 DA 的“世界观”？
+<strong>CDI 解法</strong>：</p>
+<ul>
+<li>在非语音控制状态下，CA 后台默默“旁听”用户的驾驶行为和 DA 的决策。</li>
+<li><strong>对齐训练</strong>：如果用户在这个路口总是切断 NOA 自己开，CA 应该记录这个地理位置。下次经过时，CA 主动提示“前方路口复杂，建议注意”。</li>
+<li>这也是一种<strong>前馈控制</strong>。</li>
+</ul>
+<hr />
+<h2 id="1610-cdi-degradation-manual">16.10 CDI 专题：降级手册 (Degradation Manual)</h2>
+<p>当条件不满足时，系统必须优雅地退化，而不是崩溃。</p>
+<p>| 故障场景 | 影响范围 | 推荐降级策略 (Policy) | 恢复条件 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">故障场景</th>
+<th style="text-align: left;">影响范围</th>
+<th style="text-align: left;">推荐降级策略 (Policy)</th>
+<th style="text-align: left;">恢复条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>云端断连 (No Cloud)</strong></td>
+<td style="text-align: left;">NLU/LLM 失效</td>
+<td style="text-align: left;"><strong>切回离线命令词模式</strong>。仅支持固定指令（开窗/导航/空调），不支持闲聊。TTS 变为本地机械音。</td>
+<td style="text-align: left;">Ping 通云端且丢包率 &lt; 5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>高延迟 (High Latency)</strong></td>
+<td style="text-align: left;">语音响应 &gt; 3s</td>
+<td style="text-align: left;"><strong>即时响应 (Ack)</strong>。先播报“正在处理...”，避免用户重复下令。若超过 5s 仍无果，播报“网络超时”。</td>
+<td style="text-align: left;">RTT 恢复正常</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>传感器脏污 (Sensor Blind)</strong></td>
+<td style="text-align: left;">DA 无法感知周车</td>
+<td style="text-align: left;"><strong>拒绝变道指令</strong>。CA 话术：“摄像头受阻，无法执行变道，请手动操作。”</td>
+<td style="text-align: left;">传感器状态位恢复 OK</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>算力过载 (CPU &gt; 95%)</strong></td>
+<td style="text-align: left;">系统卡顿</td>
+<td style="text-align: left;"><strong>牺牲可视化</strong>。停止 SR (Scene Rendering) 渲染，保留算力给控制回路和音频流。</td>
+<td style="text-align: left;">CPU 负载降低</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>麦克风故障</strong></td>
+<td style="text-align: left;">听不到声音</td>
+<td style="text-align: left;"><strong>多模态切换</strong>。UI 提示“语音不可用”，并自动弹出快捷触摸按键。</td>
+<td style="text-align: left;">硬件自检通过</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1611-cdi-30-the-pre-flight-checklist">16.11 CDI 专题：上车前 30 项死刑检查 (The Pre-Flight Checklist)</h2>
+<p>如果这一页没打完勾，任何人都不能签字 SOP。</p>
+<p><strong>基础交互</strong></p>
+<ul>
+<li>[ ] 1. 唤醒率 &gt; 95%，误唤醒率 &lt; 1次/24h。</li>
+<li>[ ] 2. 所有车控指令（开窗/空调/灯光）均有明确的反馈音或 TTS。</li>
+<li>[ ] 3. <strong>打断测试</strong>：CA 正在说话时，用户能否随时打断？（不能变成复读机）。</li>
+</ul>
+<p><strong>安全联动 (Safety Critical)</strong></p>
+<ul>
+<li>[ ] 4. <strong>刹车优先</strong>：无论 CA 在执行什么指令，踩刹车必须能立即中断并接管。</li>
+<li>[ ] 5. <strong>速度锁</strong>：高速（&gt;80km/h）行驶时，是否已物理屏蔽“打开后备箱/天窗/折叠后视镜”等危险指令？</li>
+<li>[ ] 6. <strong>仲裁一致性</strong>：DA 的状态机与 CA 的 UI 显示状态是否严格同步？（不存在车已退出 NOA，屏幕还显示 NOA）。</li>
+<li>[ ] 7. <strong>心跳监测</strong>：DA 和 CA 之间是否有 Watchdog？断连 100ms 是否触发报警？</li>
+</ul>
+<p><strong>工程与架构</strong></p>
+<ul>
+<li>[ ] 8. <strong>日志完整性</strong>：每条语音指令是否有唯一的 TraceID 贯穿 ASR-NLU-Arbitration-Control？</li>
+<li>[ ] 9. <strong>资源隔离</strong>：CA 所在的娱乐域重启，是否会导致仪表盘黑屏或智驾域掉线？</li>
+<li>[ ] 10. <strong>版本兼容</strong>：V1.0 的 CA 是否能控制 V2.0 的 DA？接口是否有版本协商机制？</li>
+<li>[ ] 11. <strong>参数固化</strong>：所有 PID 参数、阈值是否已从 Debug 模式切为 Release 模式（不可在线随意修改）？</li>
+<li>[ ] 12. <strong>启动时间</strong>：冷启动后，语音和智驾功能是否在规定时间（如 15s）内可用？</li>
+</ul>
+<p><strong>极端工况</strong></p>
+<ul>
+<li>[ ] 13. <strong>电压波动</strong>：车载电压跌落到 9V 时，系统是否不仅不坏，还能安全降级？</li>
+<li>[ ] 14. <strong>消息风暴</strong>：CAN 总线负载 100% 时，关键控制帧是否仍有最高优先级？</li>
+</ul>
+<hr />
+<h2 id="1612-rules-of-thumb">16.12 经验法则速记 (Rules of Thumb)</h2>
+<p>把这些贴在显示器旁边。</p>
+<ol>
+<li><strong>控制不做假设</strong>：永远不要假设网络是好的，永远不要假设传感器是准的。<strong>一切输入皆有噪声。</strong></li>
+<li><strong>宁缺毋滥</strong>：对于语音控车，<strong>听不懂（不执行）比听错（乱执行）要安全一万倍</strong>。设置高置信度门槛。</li>
+<li><strong>快慢有别</strong>：DA 是毫秒级的（反射弧），CA 是秒级的（大脑）。不要用秒级的逻辑去干预毫秒级的闭环。</li>
+<li><strong>状态即真理</strong>：CA 不要自己记状态（“我认为窗户开了”），CA 必须永远查询 DA/车身的真实状态（“传感器显示窗户开了”）。</li>
+<li><strong>用户是最后一道防线，也是最大的干扰源</strong>：一定要设计好“确认（Confirm）”和“取消（Cancel）”机制。</li>
+<li><strong>可回溯性</strong>：如果不能通过日志复现一次“幽灵刹车”，那么你的系统架构就是失败的。</li>
+<li><strong>Edge First</strong>：能离线做的控制，绝不上云。速度和可靠性永远优于“大模型的聪明程度”。</li>
+<li><strong>少即是多</strong>：在危急时刻，CA 最好闭嘴，或者只说最关键的词。不要在车快撞的时候给用户讲笑话。</li>
+</ol>
+<hr />
+<blockquote>
+<p><strong>全书结语</strong></p>
+<p>工程控制论不是关于数学技巧的炫耀，而是关于<strong>在不确定的物理世界中建立确定性的秩序</strong>。</p>
+<p>无论你是 DA 算法工程师，还是 CA 交互设计师，你们都在设计同一个系统：一个要把几吨重的钢铁巨兽安全、舒适、智能地运送到目的地的系统。</p>
+<p>请记住：<strong>Safety is not a feature, it's the foundation.</strong></p>
+<p>祝你的系统：鲁棒、收敛、闭环。</p>
+</blockquote>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter15.html" class="nav-link prev">← 第 15 章：控制系统工程落地全流程</a><a href="CLAUDE.html" class="nav-link next">Untitled →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
